@@ -1,0 +1,9 @@
+# Local CMake build trees
+build*/
+# Build artifacts / local debug leftovers
+*.obj
+*.exe
+*.ilk
+*.pdb
+*.log
+*.fixed

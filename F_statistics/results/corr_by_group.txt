@@ -1,0 +1,115 @@
+Waits = implemented normal-path ordered waits, joined by case and variant.
+Pooled results are exploratory; variants reuse the same benchmark cases.
+==============================================================================
+A) WITHIN-GROUP CORRELATION: step states vs coro ordered waits
+==============================================================================
+alternation  n= 3  constant column or too few cases -> correlation undefined
+    IG-Q               case 14 redundant_pump         states=  0  waits=  0
+    DG-Q               case 14 redundant_pump         states=  1  waits=  0
+    DG-G               case 14 redundant_pump         states=  0  waits=  0
+
+counter      n= 3  constant column or too few cases -> correlation undefined
+    IG-Q               case 17 high_speed_counter     states=  0  waits=  0
+    DG-Q               case 17 high_speed_counter     states=  1  waits=  0
+    DG-G               case 17 high_speed_counter     states=  0  waits=  0
+
+interlock    n= 9  states mean= 0.78  waits mean= 0.67  pearson r=+0.231  spearman=+0.143
+    IG-Q               case  5 automated_gate         states=  2  waits=  0
+    IG-Q               case 15 escalator_control      states=  0  waits=  1
+    IG-Q               case 22 fire_alarm             states=  0  waits=  0
+    DG-Q               case  5 automated_gate         states=  1  waits=  2
+    DG-Q               case 15 escalator_control      states=  1  waits=  0
+    DG-Q               case 22 fire_alarm             states=  1  waits=  0
+    DG-G               case  5 automated_gate         states=  2  waits=  2
+    DG-G               case 15 escalator_control      states=  0  waits=  1
+    DG-G               case 22 fire_alarm             states=  0  waits=  0
+
+path         n= 6  states mean= 2.17  waits mean= 1.83  pearson r=-0.321  spearman=-0.572
+    IG-Q               case 23 asrs_crane             states=  0  waits=  3
+    IG-Q               case 24 robot_pick_place       states=  4  waits=  2
+    DG-Q               case 23 asrs_crane             states=  1  waits=  0
+    DG-Q               case 24 robot_pick_place       states=  4  waits=  1
+    DG-G               case 23 asrs_crane             states=  0  waits=  3
+    DG-G               case 24 robot_pick_place       states=  4  waits=  2
+
+pid          n=12  constant column or too few cases -> correlation undefined
+    IG-Q               case  8 boiler_level           states=  0  waits=  0
+    IG-Q               case 10 temperature_pid        states=  0  waits=  0
+    IG-Q               case 19 hvac_ahu               states=  0  waits=  0
+    IG-Q               case 25 wind_turbine           states=  0  waits=  0
+    DG-Q               case  8 boiler_level           states=  1  waits=  0
+    DG-Q               case 10 temperature_pid        states=  1  waits=  0
+    DG-Q               case 19 hvac_ahu               states=  1  waits=  0
+    DG-Q               case 25 wind_turbine           states=  1  waits=  0
+    DG-G               case  8 boiler_level           states=  0  waits=  0
+    DG-G               case 10 temperature_pid        states=  0  waits=  0
+    DG-G               case 19 hvac_ahu               states=  0  waits=  0
+    DG-G               case 25 wind_turbine           states=  0  waits=  0
+
+queue        n= 3  constant column or too few cases -> correlation undefined
+    IG-Q               case 18 elevator_control       states=  3  waits=  2
+    DG-Q               case 18 elevator_control       states=  3  waits=  2
+    DG-G               case 18 elevator_control       states=  3  waits=  2
+
+sequential   n=30  states mean= 4.10  waits mean= 2.33  pearson r=+0.689  spearman=+0.659
+    IG-Q               case  1 conveyor_belt          states=  3  waits=  0
+    IG-Q               case  3 motor_stardelta        states=  4  waits=  2
+    IG-Q               case  4 traffic_light          states=  3  waits=  3
+    IG-Q               case  6 pneumatic_cylinder     states=  4  waits=  1
+    IG-Q               case  9 packaging_machine      states=  6  waits=  4
+    IG-Q               case 11 bottle_filling         states=  4  waits=  2
+    IG-Q               case 12 batch_mixing           states=  4  waits=  3
+    IG-Q               case 13 cnc_tool_change        states=  5  waits=  3
+    IG-Q               case 20 car_wash               states=  5  waits=  4
+    IG-Q               case 21 agv_docking            states=  4  waits=  2
+    DG-Q               case  1 conveyor_belt          states=  3  waits=  0
+    DG-Q               case  3 motor_stardelta        states=  4  waits=  2
+    DG-Q               case  4 traffic_light          states=  3  waits=  3
+    DG-Q               case  6 pneumatic_cylinder     states=  4  waits=  1
+    DG-Q               case  9 packaging_machine      states=  6  waits=  4
+    DG-Q               case 11 bottle_filling         states=  4  waits=  1
+    DG-Q               case 12 batch_mixing           states=  4  waits=  3
+    DG-Q               case 13 cnc_tool_change        states=  5  waits=  3
+    DG-Q               case 20 car_wash               states=  5  waits=  3
+    DG-Q               case 21 agv_docking            states=  4  waits=  2
+    DG-G               case  1 conveyor_belt          states=  0  waits=  0
+    DG-G               case  3 motor_stardelta        states=  4  waits=  2
+    DG-G               case  4 traffic_light          states=  3  waits=  3
+    DG-G               case  6 pneumatic_cylinder     states=  4  waits=  1
+    DG-G               case  9 packaging_machine      states=  6  waits=  4
+    DG-G               case 11 bottle_filling         states=  4  waits=  2
+    DG-G               case 12 batch_mixing           states=  4  waits=  3
+    DG-G               case 13 cnc_tool_change        states=  5  waits=  3
+    DG-G               case 20 car_wash               states=  5  waits=  4
+    DG-G               case 21 agv_docking            states=  4  waits=  2
+
+speed        n= 3  constant column or too few cases -> correlation undefined
+    IG-Q               case 16 oil_separator          states=  0  waits=  0
+    DG-Q               case 16 oil_separator          states=  1  waits=  0
+    DG-G               case 16 oil_separator          states=  0  waits=  0
+
+threshold    n= 6  constant column or too few cases -> correlation undefined
+    IG-Q               case  2 tank_level             states=  0  waits=  0
+    IG-Q               case  7 silo_weighing          states=  0  waits=  0
+    DG-Q               case  2 tank_level             states=  1  waits=  0
+    DG-Q               case  7 silo_weighing          states=  1  waits=  0
+    DG-G               case  2 tank_level             states=  0  waits=  0
+    DG-G               case  7 silo_weighing          states=  0  waits=  0
+
+POOLED (all groups): n=75  pearson r=+0.787  spearman=+0.759
+
+==============================================================================
+B) GROUP DIFFERENCES IN STATE COUNT (pooled over repos)
+==============================================================================
+alternation  n= 3  states: mean= 0.33 sd= 0.58 min= 0 max= 1   waits mean=  0.0
+counter      n= 3  states: mean= 0.33 sd= 0.58 min= 0 max= 1   waits mean=  0.0
+interlock    n= 9  states: mean= 0.78 sd= 0.83 min= 0 max= 2   waits mean=  0.7
+path         n= 6  states: mean= 2.17 sd= 2.04 min= 0 max= 4   waits mean=  1.8
+pid          n=12  states: mean= 0.33 sd= 0.49 min= 0 max= 1   waits mean=  0.0
+queue        n= 3  states: mean= 3.00 sd= 0.00 min= 3 max= 3   waits mean=  2.0
+sequential   n=30  states: mean= 4.10 sd= 1.16 min= 0 max= 6   waits mean=  2.3
+speed        n= 3  states: mean= 0.33 sd= 0.58 min= 0 max= 1   waits mean=  0.0
+threshold    n= 6  states: mean= 0.33 sd= 0.52 min= 0 max= 1   waits mean=  0.0
+
+one-way ANOVA over groups: F(8,66) = 25.80  p = 1.543e-17
+Nominal, unadjusted p-value; repeated benchmark cases across variants limit inference.

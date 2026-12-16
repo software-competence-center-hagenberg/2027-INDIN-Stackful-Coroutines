@@ -1,0 +1,8 @@
+---
+Checks: "-*,readability-function-cognitive-complexity"
+WarningsAsErrors: ""
+HeaderFilterRegex: ".*"
+CheckOptions:
+  - key: readability-function-cognitive-complexity.Threshold
+    value: '0'
+...

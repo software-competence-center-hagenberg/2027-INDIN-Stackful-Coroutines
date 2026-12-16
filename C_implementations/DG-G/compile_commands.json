@@ -1,0 +1,827 @@
+[
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case01_conveyor_belt.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case01_conveyor_belt.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case01_conveyor_belt_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case01_conveyor_belt_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case02_tank_level.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case02_tank_level.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case02_tank_level_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case02_tank_level_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case03_motor_stardelta.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case03_motor_stardelta.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case03_motor_stardelta_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case03_motor_stardelta_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case04_traffic_light.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case04_traffic_light.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case04_traffic_light_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case04_traffic_light_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case05_automated_gate.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case05_automated_gate.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case05_automated_gate_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case05_automated_gate_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case06_pneumatic_cylinder.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case06_pneumatic_cylinder.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case06_pneumatic_cylinder_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case06_pneumatic_cylinder_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case07_silo_weighing.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case07_silo_weighing.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case07_silo_weighing_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case07_silo_weighing_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case08_boiler_level.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case08_boiler_level.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case08_boiler_level_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case08_boiler_level_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case09_packaging_machine.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case09_packaging_machine.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case09_packaging_machine_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case09_packaging_machine_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case10_temperature_pid.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case10_temperature_pid.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case10_temperature_pid_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case10_temperature_pid_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case11_bottle_filling.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case11_bottle_filling.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case11_bottle_filling_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case11_bottle_filling_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case12_batch_mixing.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case12_batch_mixing.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case12_batch_mixing_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case12_batch_mixing_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case13_cnc_tool_change.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case13_cnc_tool_change.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case13_cnc_tool_change_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case13_cnc_tool_change_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case14_redundant_pump.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case14_redundant_pump.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case14_redundant_pump_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case14_redundant_pump_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case15_escalator_control.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case15_escalator_control.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case15_escalator_control_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case15_escalator_control_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case16_oil_separator.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case16_oil_separator.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case16_oil_separator_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case16_oil_separator_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case17_high_speed_counter.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case17_high_speed_counter.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case17_high_speed_counter_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case17_high_speed_counter_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case18_elevator_control.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case18_elevator_control.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case18_elevator_control_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case18_elevator_control_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case19_hvac_ahu.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case19_hvac_ahu.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case19_hvac_ahu_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case19_hvac_ahu_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case20_car_wash.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case20_car_wash.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case20_car_wash_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case20_car_wash_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case21_agv_docking.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case21_agv_docking.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case21_agv_docking_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case21_agv_docking_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case22_fire_alarm.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case22_fire_alarm.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case22_fire_alarm_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case22_fire_alarm_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case23_asrs_crane.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case23_asrs_crane.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case23_asrs_crane_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case23_asrs_crane_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case24_robot_pick_place.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case24_robot_pick_place.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case24_robot_pick_place_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case24_robot_pick_place_cr.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case25_wind_turbine.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case25_wind_turbine.c"
+  },
+  {
+    "directory": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G",
+    "arguments": [
+      "C:\\Program Files\\LLVM\\bin\\clang.EXE",
+      "-std=c11",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\common",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\third_party\\sp_coroutine",
+      "-I",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples",
+      "-DUSE_COROUTINE",
+      "-c",
+      "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case25_wind_turbine_cr.c"
+    ],
+    "file": "C:\\git\\SequenceControlInfrastructure\\publications\\Coroutine Paper\\online_appendix\\C_implementations\\DG-G\\examples\\case25_wind_turbine_cr.c"
+  }
+]

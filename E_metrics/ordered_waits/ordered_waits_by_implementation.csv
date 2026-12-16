@@ -1,0 +1,26 @@
+case,IG-Q,DG-Q,DG-G,note
+1,0,0,0,Jam and restart waits are on the fault path; normal running has no ordered phase wait.
+2,0,0,0,
+3,2,2,2,
+4,3,3,3,
+5,0,2,2,IG-Q scans reactively; DG-Q and DG-G block for open and close limits on a normal open-close cycle.
+6,1,1,1,Extension or retraction waits for its matching limit; timeout recovery is excluded.
+7,0,0,0,
+8,0,0,0,
+9,4,4,4,
+10,0,0,0,Periodic PID sample gating is excluded because it does not advance a phase sequence.
+11,2,1,2,DG-Q waits for fill completion but has no bottle-clear wait before restarting; one-scan VERIFY yields are excluded.
+12,3,3,3,
+13,3,3,3,
+14,0,0,0,
+15,1,0,1,DG-Q checks brake delay every scan instead of suspending at a phase wait.
+16,0,0,0,
+17,0,0,0,
+18,2,2,2,Travel completion then door closure or timeout; idle call acquisition is excluded.
+19,0,0,0,
+20,4,3,4,DG-Q replaces the entry sensor wait with a single scan yield; one-scan yields are excluded.
+21,2,2,2,
+22,0,0,0,Fire-clear and reset waits belong to the alarm episode rather than normal monitoring.
+23,3,0,3,DG-Q recomputes X then Y then Z every scan without suspending in axis-specific waits.
+24,2,1,2,DG-Q replaces the place dwell with a single scan yield; one-scan yields are excluded.
+25,0,0,0,

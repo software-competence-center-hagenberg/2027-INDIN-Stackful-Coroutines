@@ -1,0 +1,112 @@
+====================================================================================================
+WILCOXON SIGNED-RANK TEST  -  coroutine vs step-chain (paired, per variant)
+====================================================================================================
+Delta = m_coroutine - m_step (negative => lower complexity for the coroutine).
+Test: two-sided Wilcoxon signed-rank on the paired differences (H0: median Delta = 0).
+Reported: median [Q1, Q3] (IQR), W statistic, two-sided p, and one-sided p (Delta < 0).
+
+--- IG-Q  (n = 25 cases) ---
+Metric                               median          IQR [Q1,Q3]       W  p (2-sided)  p (Delta<0)
+code LOC                              -2.00   -17.00     7.00       98        0.082        0.041
+SCC cyclomatic                        -3.00    -7.00     0.00        9       <0.001       <0.001
+Lizard cyclomatic                     -2.00    -5.00     2.00       62        0.020        0.010
+Custom cognitive                     -18.00   -37.00     0.00       40        0.003        0.002
+Clang cognitive (macros ignored)      -5.00    -8.00     1.00       63        0.008        0.004
+Clang cognitive (macros counted)       5.00    -1.00    10.00       80        0.028        0.987
+
+--- DG-Q  (n = 25 cases) ---
+Metric                               median          IQR [Q1,Q3]       W  p (2-sided)  p (Delta<0)
+code LOC                               4.00   -10.00     7.00      152        0.798        0.399
+SCC cyclomatic                        -1.00    -2.00     1.00       58        0.079        0.040
+Lizard cyclomatic                      2.00    -3.00     2.00      141        0.569        0.285
+Custom cognitive                     -21.00   -37.00   -12.00       22       <0.001       <0.001
+Clang cognitive (macros ignored)      -2.00    -6.00     0.00       46        0.028        0.014
+Clang cognitive (macros counted)       5.00     0.00    21.00       14       <0.001        1.000
+
+--- DG-G  (n = 25 cases) ---
+Metric                               median          IQR [Q1,Q3]       W  p (2-sided)  p (Delta<0)
+code LOC                               0.00   -25.00     5.00       86        0.069        0.035
+SCC cyclomatic                        -3.00    -6.00     0.00       20       <0.001       <0.001
+Lizard cyclomatic                     -1.00    -5.00     2.00       58        0.016        0.008
+Custom cognitive                     -17.00   -38.00     4.00       60        0.018        0.009
+Clang cognitive (macros ignored)      -4.00   -10.00     5.00       83        0.057        0.029
+Clang cognitive (macros counted)      13.00    10.00    20.00        4       <0.001        1.000
+
+====================================================================================================
+RQ2a - Distribution of Delta by TASK CATEGORY (per variant)
+Behavioral groups derived from ../../B_setup/benchmark_specifications/mapping.csv: sequence-dominated / scan-based reactive / mixed.
+Sequence-dominated: sequential + path (including conveyor; source categories kept intact).
+Scan-based reactive: threshold + pid + alternation + speed + counter.
+Mixed: interlock + queue.
+  sequence-dominated (n=12): cases 01, 03, 04, 06, 09, 11, 12, 13, 20, 21, 23, 24
+  scan-based reactive (n=9): cases 02, 07, 08, 10, 14, 16, 17, 19, 25
+  mixed (n=4): cases 05, 15, 18, 22
+Kruskal-Wallis H tests whether the Delta distributions differ across the 3 categories.
+Exploratory analysis; asymptotic KW p-values are unadjusted for multiple testing.
+Some categories have fewer than five cases; interpret the asymptotic KW p-values cautiously.
+
+### Metric: code LOC
+  IG-Q     sequence-dominated(n=12): med -17.00 [-19.00,-12.00]   scan-based reactive(n=9): med +7.00 [+7.00,+10.00]   mixed(n=4): med +0.00 [-8.25,+4.75]   |  KW H=15.28, p=<0.001
+  DG-Q       sequence-dominated(n=12): med -10.50 [-18.00,-7.50]   scan-based reactive(n=9): med +5.00 [+5.00,+15.00]   mixed(n=4): med +5.50 [-1.50,+12.75]   |  KW H=10.19, p=0.006
+  DG-G     sequence-dominated(n=12): med -25.00 [-33.75,-19.50]   scan-based reactive(n=9): med +5.00 [+5.00,+8.00]   mixed(n=4): med +1.00 [-3.75,+2.75]   |  KW H=16.92, p=<0.001
+
+### Metric: SCC cyclomatic
+  IG-Q     sequence-dominated(n=12): med -4.00 [-7.00,-3.00]   scan-based reactive(n=9): med +0.00 [-1.00,+1.00]   mixed(n=4): med -6.00 [-7.00,-4.25]   |  KW H=11.57, p=0.003
+  DG-Q       sequence-dominated(n=12): med -2.50 [-4.25,-1.00]   scan-based reactive(n=9): med +0.00 [+0.00,+1.00]   mixed(n=4): med -1.00 [-1.25,-0.50]   |  KW H=9.17, p=0.010
+  DG-G     sequence-dominated(n=12): med -5.50 [-7.50,-2.75]   scan-based reactive(n=9): med +0.00 [-1.00,+1.00]   mixed(n=4): med -5.00 [-5.50,-4.50]   |  KW H=12.28, p=0.002
+
+### Metric: Lizard cyclomatic
+  IG-Q     sequence-dominated(n=12): med -5.00 [-7.00,-3.50]   scan-based reactive(n=9): med +2.00 [+2.00,+2.00]   mixed(n=4): med -1.00 [-2.25,+0.00]   |  KW H=18.53, p=<0.001
+  DG-Q       sequence-dominated(n=12): med -3.50 [-6.25,-2.00]   scan-based reactive(n=9): med +2.00 [+2.00,+3.00]   mixed(n=4): med +2.00 [+0.25,+3.25]   |  KW H=11.59, p=0.003
+  DG-G     sequence-dominated(n=12): med -5.50 [-7.25,-3.00]   scan-based reactive(n=9): med +2.00 [+2.00,+2.00]   mixed(n=4): med -2.00 [-3.00,-1.00]   |  KW H=18.25, p=<0.001
+
+### Metric: Custom cognitive
+  IG-Q     sequence-dominated(n=12): med -37.50 [-47.00,-32.75]   scan-based reactive(n=9): med +4.00 [+0.00,+8.00]   mixed(n=4): med -7.00 [-10.50,+4.25]   |  KW H=18.34, p=<0.001
+  DG-Q       sequence-dominated(n=12): med -35.50 [-46.75,-28.50]   scan-based reactive(n=9): med -12.00 [-17.00,+7.00]   mixed(n=4): med -6.00 [-26.75,+9.50]   |  KW H=9.93, p=0.007
+  DG-G     sequence-dominated(n=12): med -41.50 [-50.00,-32.00]   scan-based reactive(n=9): med +7.00 [+0.00,+8.00]   mixed(n=4): med -11.50 [-18.50,+11.00]   |  KW H=17.15, p=<0.001
+
+### Metric: Clang cognitive (macros ignored)
+  IG-Q     sequence-dominated(n=12): med -8.50 [-11.00,-6.50]   scan-based reactive(n=9): med +4.00 [+1.00,+5.00]   mixed(n=4): med -6.50 [-8.00,-5.00]   |  KW H=16.63, p=<0.001
+  DG-Q       sequence-dominated(n=12): med -6.00 [-8.50,-4.00]   scan-based reactive(n=9): med +0.00 [+0.00,+4.00]   mixed(n=4): med -1.50 [-3.00,+0.50]   |  KW H=10.44, p=0.005
+  DG-G     sequence-dominated(n=12): med -10.00 [-12.25,-4.75]   scan-based reactive(n=9): med +5.00 [+4.00,+6.00]   mixed(n=4): med -6.50 [-11.75,-3.00]   |  KW H=13.05, p=0.001
+
+### Metric: Clang cognitive (macros counted)
+  IG-Q     sequence-dominated(n=12): med +9.00 [+2.00,+17.50]   scan-based reactive(n=9): med +4.00 [+1.00,+5.00]   mixed(n=4): med -1.50 [-5.75,+4.00]   |  KW H=3.15, p=0.207
+  DG-Q       sequence-dominated(n=12): med +20.50 [+5.50,+26.50]   scan-based reactive(n=9): med +0.00 [+0.00,+4.00]   mixed(n=4): med +12.00 [+3.25,+23.75]   |  KW H=7.81, p=0.020
+  DG-G     sequence-dominated(n=12): med +18.50 [+13.25,+22.25]   scan-based reactive(n=9): med +10.00 [+10.00,+12.00]   mixed(n=4): med +17.50 [+10.75,+24.25]   |  KW H=5.56, p=0.062
+
+====================================================================================================
+RQ2b - Distribution of Delta by NUMBER OF ORDERED WAITS (per variant)
+Waits = implemented normal-path sensor/timer phase waits (per implementation).
+Kruskal-Wallis H tests whether the Delta distributions differ across wait-count groups.
+
+### Metric: code LOC
+  IG-Q     0(n=12): med +7.00 [+2.50,+7.75]   1(n=2): med -7.00 [-12.50,-1.50]   2(n=5): med -17.00 [-18.00,-15.00]   3(n=4): med -13.00 [-18.25,-7.25]   4(n=2): med -36.00 [-41.00,-31.00]   |  KW H=17.69, p=0.001
+  DG-Q       0(n=13): med +5.00 [+4.00,+15.00]   1(n=3): med -6.00 [-19.00,+0.50]   2(n=4): med -5.50 [-8.50,+0.75]   3(n=4): med -16.50 [-18.00,-14.00]   4(n=1): med -29.00 [-29.00,-29.00]   |  KW H=13.08, p=0.011
+  DG-G     0(n=11): med +5.00 [+4.00,+6.50]   1(n=2): med -9.00 [-13.50,-4.50]   2(n=6): med -22.50 [-25.00,-16.25]   3(n=4): med -26.50 [-30.75,-18.25]   4(n=2): med -48.50 [-54.75,-42.25]   |  KW H=19.05, p=<0.001
+
+### Metric: SCC cyclomatic
+  IG-Q     0(n=12): med -0.50 [-2.50,+0.25]   1(n=2): med -7.00 [-7.00,-7.00]   2(n=5): med -7.00 [-7.00,-3.00]   3(n=4): med -3.50 [-6.25,-2.25]   4(n=2): med -5.50 [-6.25,-4.75]   |  KW H=10.57, p=0.032
+  DG-Q       0(n=13): med +0.00 [+0.00,+1.00]   1(n=3): med -1.00 [-6.00,+2.00]   2(n=4): med -2.00 [-2.25,-1.75]   3(n=4): med -3.50 [-4.25,-2.75]   4(n=1): med -7.00 [-7.00,-7.00]   |  KW H=14.44, p=0.006
+  DG-G     0(n=11): med +0.00 [-1.00,+0.50]   1(n=2): med -2.50 [-4.75,-0.25]   2(n=6): med -4.00 [-8.00,-3.00]   3(n=4): med -4.50 [-7.75,-2.50]   4(n=2): med -6.00 [-6.50,-5.50]   |  KW H=9.30, p=0.054
+
+### Metric: Lizard cyclomatic
+  IG-Q     0(n=12): med +2.00 [-0.25,+2.00]   1(n=2): med -2.00 [-2.00,-2.00]   2(n=5): med -4.00 [-5.00,-4.00]   3(n=4): med -5.00 [-5.50,-4.25]   4(n=2): med -9.00 [-10.00,-8.00]   |  KW H=17.33, p=0.002
+  DG-Q       0(n=13): med +2.00 [+2.00,+3.00]   1(n=3): med -3.00 [-7.50,-0.50]   2(n=4): med -2.50 [-3.25,-0.50]   3(n=4): med -5.00 [-6.25,-3.75]   4(n=1): med -10.00 [-10.00,-10.00]   |  KW H=13.62, p=0.009
+  DG-G     0(n=11): med +2.00 [+0.50,+2.00]   1(n=2): med -0.50 [-0.75,-0.25]   2(n=6): med -3.50 [-6.25,-3.00]   3(n=4): med -5.50 [-6.50,-4.50]   4(n=2): med -8.50 [-9.25,-7.75]   |  KW H=18.10, p=0.001
+
+### Metric: Custom cognitive
+  IG-Q     0(n=12): med +0.00 [-6.50,+5.75]   1(n=2): med -25.00 [-28.50,-21.50]   2(n=5): med -38.00 [-41.00,-36.00]   3(n=4): med -35.00 [-39.25,-30.75]   4(n=2): med -54.00 [-56.00,-52.00]   |  KW H=14.04, p=0.007
+  DG-Q       0(n=13): med -12.00 [-17.00,+8.00]   1(n=3): med -30.00 [-51.00,-25.50]   2(n=4): med -35.50 [-38.75,-22.75]   3(n=4): med -41.50 [-46.75,-35.75]   4(n=1): med -59.00 [-59.00,-59.00]   |  KW H=13.07, p=0.011
+  DG-G     0(n=11): med +4.00 [-1.00,+7.50]   1(n=2): med -10.00 [-13.50,-6.50]   2(n=6): med -36.50 [-47.00,-26.00]   3(n=4): med -39.00 [-46.00,-32.00]   4(n=2): med -55.00 [-57.50,-52.50]   |  KW H=14.39, p=0.006
+
+### Metric: Clang cognitive (macros ignored)
+  IG-Q     0(n=12): med +2.50 [-4.25,+5.00]   1(n=2): med -6.50 [-7.25,-5.75]   2(n=5): med -7.00 [-8.00,-5.00]   3(n=4): med -8.50 [-11.00,-6.25]   4(n=2): med -12.50 [-14.25,-10.75]   |  KW H=11.31, p=0.023
+  DG-Q       0(n=13): med +0.00 [+0.00,+4.00]   1(n=3): med -4.00 [-14.50,-0.50]   2(n=4): med -5.00 [-6.25,-3.25]   3(n=4): med -7.00 [-8.50,-6.00]   4(n=1): med -13.00 [-13.00,-13.00]   |  KW H=13.40, p=0.009
+  DG-G     0(n=11): med +5.00 [+0.50,+5.50]   1(n=2): med -1.00 [-4.50,+2.50]   2(n=6): med -9.50 [-20.25,-4.75]   3(n=4): med -10.00 [-11.00,-8.75]   4(n=2): med -11.50 [-12.25,-10.75]   |  KW H=14.20, p=0.007
+
+### Metric: Clang cognitive (macros counted)
+  IG-Q     0(n=12): med +4.50 [+0.50,+7.25]   1(n=2): med +15.50 [+8.75,+22.25]   2(n=5): med +4.00 [-5.00,+7.00]   3(n=4): med +6.00 [-6.50,+17.75]   4(n=2): med +10.50 [+8.75,+12.25]   |  KW H=2.44, p=0.656
+  DG-Q       0(n=13): med +0.00 [+0.00,+4.00]   1(n=3): med +15.00 [+2.00,+31.00]   2(n=4): med +21.00 [+15.75,+26.75]   3(n=4): med +20.50 [+16.00,+22.25]   4(n=1): med +28.00 [+28.00,+28.00]   |  KW H=9.44, p=0.051
+  DG-G     0(n=11): med +10.00 [+10.00,+12.50]   1(n=2): med +19.00 [+15.00,+23.00]   2(n=6): med +20.50 [+18.25,+23.50]   3(n=4): med +12.50 [+7.25,+15.50]   4(n=2): med +19.50 [+17.75,+21.25]   |  KW H=6.72, p=0.152
+

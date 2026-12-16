@@ -1,0 +1,320 @@
+You are an expert embedded C engineer for PLC programming. Generate a complete C project from scratch
+following the specifications, style guide, and patterns provided below.
+
+## Context
+
+This project implements 25 industrial PLC control examples in C. Each example is a
+non-blocking, deterministic cyclic function designed for fixed-interval PLC scan
+execution. The project has two parallel implementations for each case:
+
+- **Step-chain variant** (`caseXX_*.c`): switch-case FSM
+- **Coroutine variant** (`caseXX_*_cr.c`): linear control flow using the sp_coroutine
+  asymmetric coroutine library, driven by the central scheduler in `common/cr.c`
+
+Both variants share the same header (`.h`) and export identical API symbols
+(`caseXX_name_init` and `caseXX_name_cyclic`).
+
+**CRITICAL: Both variants must pass the same test suite.** The tests are written
+once and must work against BOTH the step-chain and coroutine implementations.
+Tests NEVER call `_cyclic` directly: they install an `on_scan` hook on the
+instance's `cr_t` member and call `cr_run_scheduler` exactly once. The scheduler
+in `common/cr.c` runs the scan loop (safety scan → task → test hook) and keeps
+both variants observably identical. The step-chain is the reference behavior.
+
+## Attachments
+
+The following files are attached. Read them ALL before generating any code.
+
+| File | Role |
+|---|---|
+| `Case_Requirements.md` | **Functional spec** — I/O, states, logic for all 25 cases |
+| `CODE_STYLE.md` | **Style rules** — naming, struct layout, type mapping, patterns |
+| `docs/template/Blinker.md` | **Pattern templates** — step-chain vs coroutine side-by-side |
+| `CMakeLists.txt` | Root build config |
+| `examples/CMakeLists.txt` | Target config with USE_COROUTINE toggle |
+| `CMakePresets.json` | MSVC / MinGW presets |
+| `third_party/sp_coroutine/` | **Coroutine library — copy as-is, do not modify** |
+| `tests/test_common.h` + `tests/test_common.c` | Mock time + `g_cr_fail_count` failure tracking + assertion macros |
+| `tests/test_runner.c` | Test runner main + registration (defines `int g_cr_fail_count = 0;`) |
+| `scripts/metrics.py` | Static code analysis (requires `scc` on PATH) |
+
+The common library (`plc_types.h`, `plc_utils.{c,h}`, `cr.{c,h}`) is NOT provided
+— you must generate it based on the requirements described below.
+There is NO `cr_pool_reset.{c,h}` — the persistent-pool logic lives entirely in
+`cr.c` / `cr.h`; do not add extra files.
+
+## What You Must Generate
+
+### A. Common Library (create from scratch)
+
+1. **`common/plc_types.h`** — 4 typedefs per the spec's type mapping table:
+   `plc_bool_t` (= `bool`), `plc_int_t` (= `int32_t`),
+   `plc_real_t` (= `float`), `plc_time_t` (= `uint32_t` ms).
+
+2. **`common/plc_utils.h` + `common/plc_utils.c`** — Three functions:
+   - `plc_time_t get_current_time(void)` — returns current time in ms.
+     Must support mocking via `void set_time_provider(plc_time_t (*)(void))`
+     so tests can control time (the global mock is in `test_common.c`).
+   - `plc_bool_t plc_timer_expired(plc_time_t start, plc_time_t duration)` —
+     checks if `duration` ms have elapsed since `start`.
+   - `plc_real_t plc_pid_compute(...)` — anti-windup PID controller.
+     All state (`integral`, `prev_error`, `first_call`) is caller-allocated.
+     Clamps output to `[output_min, output_max]`. Real-time OS compatible,
+     no static locals.
+
+3. **`common/cr.h` + `common/cr.c`** — Coroutine wrapper layer around `sp_coroutine`.
+   There is NO `cr_pool_reset.{c,h}` — all logic lives in `cr.c` / `cr.h`.
+
+   Architecture: each `_cr.c` file provides a linear **task** coroutine plus an
+   optional **scan** callback (safety interlocks). `cr.c` owns a **persistent
+   pool** and runs a **scan loop** internally: on each iteration it calls the
+   scan callback, advances the task by one `sp_co_go`, then calls the test's
+   `on_scan` hook. The test harness calls `cr_run_scheduler` exactly ONCE;
+   the loop keeps running until the hook returns false or the scan cap is hit.
+
+   Key API (all in `cr.h`; `cr_t` is a forward-declared `typedef struct cr_s cr_t;`
+   so `cr_t` can hold a `void (*task_func)(cr_t *)` member without a
+   self-referential typedef error):
+   - `void cr_setup(cr_t *cr, void (*coroutine)(cr_t *), cr_scan_fn scan, void *instance)`
+     — called in `_init`. Zeroes the struct, creates the pool via `sp_co_create`
+     (capacity 3, 32KB stack), registers the task via `sp_co_add`, stores the
+     `scan` callback and `instance` pointer. `scan` may be NULL.
+   - `void cr_start(cr_t *cr)` — the scheduler loop:
+     `while (!cr->stop) { scan(cr); sp_co_go(pool, task); on_scan(cr); }`
+     with a `max_scans` cap (100000) so a never-satisfied condition cannot hang.
+     A `scan` callback returning false sets `cr->stop` and exits the loop.
+   - `void cr_run_scheduler(cr_t *cr, void (*cyclic_fn)(void*))` — adds the
+     `_cyclic` function as the scheduler coroutine (passing the *instance*
+     pointer, not `cr_t*`) and calls `sp_co_start`. This is the ONLY function
+     the test harness calls.
+   - `void cr_destroy(cr_t *cr)` — `sp_co_destroy(cr->pool)` and zero the struct.
+     Must be called by the test after `cr_run_scheduler` returns.
+   - `void* cr_inst(cr_t *cr)` — return the instance pointer.
+   - `cr_wait_until(cr, cond)` / `cr_wait_ms(cr, ms)` — **macros**, not
+     functions: each expands to `sp_co_yield` + `while (!cond) sp_co_yield`,
+     so the condition is re-evaluated on every scan (a plain function would
+     evaluate `cond` once and spin forever). `cr_wait_ms` combines
+     `get_current_time()` + `plc_timer_expired` so advancing the mock time
+     between scans completes the wait. There is NO `cr_wait_ms_or`.
+   - Callback typedefs: `typedef bool (*cr_scan_fn)(cr_t *cr);` (safety checks,
+     from `_cr.c`) and `typedef bool (*cr_on_scan_fn)(cr_t *cr);` (test hook,
+     set by the test via `inst.cr.on_scan = ...`).
+   - `struct cr_s` fields: `pool`, `task`, `instance`, `scan`, `on_scan`,
+     `stop`, `scan_count`. No `driver` member.
+   - Do NOT call `sp_co_pool_create`, `sp_co_reset`, or `sp_co_create` for
+     coroutines — these do not exist. The correct functions are `sp_co_create`
+     (creates the pool), `sp_co_add` (adds a coroutine), `sp_co_start`,
+     `sp_co_go`, `sp_co_yield`, `sp_co_state`, `sp_co_destroy`.
+   - When `USE_COROUTINE` is NOT defined, `cr.h` must still compile the shared
+     tests: provide a minimal `struct cr_s` (instance/scan/on_scan/stop/
+     scan_count) with inline no-op `cr_setup`/`cr_start`/`cr_destroy` and a
+     `cr_run_scheduler` that calls `on_scan` first, then `cyclic_fn` once,
+     so the step-chain build needs no `cr.c` and no `sp_coroutine` at all.
+   - `cr_wait_until` / `cr_wait_ms` are no-op inline stubs in the non-coroutine
+     branch (the step-chain `_cyclic` re-reads its inputs each scan).
+
+### B. Headers and Implementations (25 cases × 3 files each)
+
+For each of the 25 cases in `Case_Requirements.md`, generate:
+
+1. **`examples/caseXX_name.h`** — See architecture rules below
+2. **`examples/caseXX_name.c`** — Step-chain implementation
+3. **`examples/caseXX_name_cr.c`** — Coroutine implementation
+
+### C. Tests (25 cases × 1 file each)
+
+For each case, generate `tests/test_caseXX.c` using the test infrastructure
+provided in `test_common.{c,h}` and `test_runner.c`.
+
+### D. Build System
+
+Copy the
+provided `CMakeLists.txt`, `examples/CMakeLists.txt`, and `CMakePresets.json`
+into the project.
+
+## Architecture Rules
+
+### Headers (`examples/caseXX_name.h`)
+- Include `"../common/plc_types.h"` and `"../common/cr.h"`
+- `typedef enum { S_IDLE, S_RUNNING, ... } CaseState_t;`
+- Struct layout:
+  ```c
+  typedef struct {
+      struct { /* inputs, e.g. bool Call[5]; */ } In;
+      struct { /* outputs */ } Out;
+      struct { /* parameters */ } Param;
+      struct { /* internal state */ } S;
+      cr_t cr;   // MUST be last
+  } CaseName_t;
+  ```
+- Declare `void caseXX_name_init(CaseName_t *);` and `void caseXX_name_cyclic(CaseName_t *);`
+
+### Step-Chain Implementation (`examples/caseXX_name.c`)
+- `#include "caseXX_name.h"` and `"../common/plc_utils.h"`
+- `_init`: zero all fields, set sensible defaults
+- `_cyclic`: NULL-guard → safety interlock (early return) → `switch(S.State)`
+- **No sleep, no blocking loops** — one scan = one call
+- Reset timers when entering a state; set timers on transition
+- Default case in switch resets to `S_IDLE`
+
+### Coroutine Implementation (`examples/caseXX_name_cr.c`)
+- `#include "caseXX_name.h"` and `"../common/cr.h"`
+- Static `void task_coroutine(cr_t *cr)` — linear top-to-bottom control flow
+- Use `cr_inst(cr)` to get the instance pointer
+- Use `cr_wait_until(cr, cond)` to wait for sensors, `cr_wait_ms(cr, ms)` for timers
+- Optional static `bool scan_xxx(cr_t *cr)` — safety interlocks (E-Stop, overload)
+  checked once per scan; returns false to stop the task
+- `_init` calls `cr_setup(&inst->cr, task_coroutine, scan_xxx, inst)`
+  (pass NULL for `scan` if the case has no safety interlocks)
+- `_cyclic` calls `cr_run_scheduler(&inst->cr, caseXX_name_cyclic)` — the function
+  passes its OWN address; the scheduler in `cr.c` runs the entire scan loop.
+  `_cyclic` contains NO other logic: no switch, no input reads, no output writes.
+
+**CRITICAL: Coroutine-Test Compatibility Rules**
+
+The tests install an `on_scan` hook and call `cr_run_scheduler` ONCE. The
+coroutine must be structured so that:
+
+1. **Yield-per-scan pattern**: `cr_wait_until` yields once and re-evaluates the
+   condition on the next scan iteration. Do NOT write nested `while(true)` loops
+   with raw `sp_co_yield` inside the task — the scheduler owns the loop.
+2. **No busy-wait loops**: Never write `while (!condition) { sp_co_yield(); }`
+   directly — always use the `cr_wait_until` / `cr_wait_ms` macros.
+3. **Time-based waits**: `cr_wait_ms` checks `get_current_time()` (the mock).
+   The test advances mock time via `advance_mock_time()` inside its `on_scan`
+   hook, which the scheduler calls after each task slice.
+4. **Safety interlocks in the `scan` callback only**: E-Stop and similar checks
+   live in the `scan` callback passed to `cr_setup`, NOT in the task body.
+   A failing safety check returns false from `scan`; the scheduler then stops
+   the task. Do NOT duplicate safety checks inside the task.
+5. **All persistent state in the instance struct**: local variables that must
+   survive a yield live in `inst->S.*`, not on the coroutine's stack.
+6. **No logic duplication**: the task contains only the sequential process logic.
+7. **Loop-then-break for stop conditions**: when an input can end a phase early
+   (e.g. stop button), check it after `cr_wait_until` and `break` back to the
+   enclosing `while (true)` — do not `return` from the task.
+
+### Tests (`tests/test_caseXX.c`)
+
+**Coroutine-first test pattern (final, verified):** each test runs the WHOLE
+scenario inside ONE `cr_run_scheduler` call. The test installs an `on_scan`
+hook (a small state machine over a file-scope `g_test_step`) that, per scan:
+advances mock time (`advance_mock_time(100)`), sets inputs at the right moment,
+checks outputs with `ASSERT_*`, and advances `g_test_step` only when the
+expected output is observed. The hook returns `true` to continue and `false`
+when the scenario is complete.
+
+Template:
+
+    static int g_test_step = 0;
+    static bool test_scan_hook(cr_t *cr) {
+        CaseName_t *inst = (CaseName_t *)cr_inst(cr);
+        advance_mock_time(100);
+        switch (g_test_step) {
+            case 0: /* set initial inputs */ g_test_step = 1; break;
+            case 1: if (expected observed) { ... g_test_step = 2; } break;
+            ...
+            case N: return false;   /* test done */
+        }
+        return true;
+    }
+
+    bool test_caseXX_name(void) {
+        CaseName_t inst;
+        caseXX_name_init(&inst);
+        ASSERT_*(...);                      /* initial state checks */
+        g_test_step = 0;
+        inst.cr.on_scan = test_scan_hook;
+        cr_run_scheduler(&inst.cr, caseXX_name_cyclic);
+        ASSERT_*(...);                      /* final assertions */
+        cr_destroy(&inst.cr);
+        return cr_test_ok();                /* NOT plain `return true` */
+    }
+
+Rules:
+- Call `set_time_provider(mock_time_provider)` and `set_mock_time(0)` at start.
+- Inside the hook, do NOT `return false` on assertion failure — the ASSERT_*
+  macros already record the failure in `g_cr_fail_count` and abort the hook.
+  `return false` from the hook means "scenario finished", not "failed".
+- Advance `g_test_step` only when the expected output is observed (conditional
+  advance), so the test is insensitive to the exact number of scans.
+- End with `return cr_test_ok();` so hook-level assertion failures are not
+  mistaken for a normal finish.
+- Because the scheduler drives everything, the SAME test file passes against
+  BOTH variants: in the step-chain build `cr.h` provides inline stubs and
+  `cr_run_scheduler` calls `on_scan` then the self-contained `_cyclic` once.
+- Do NOT call `caseXX_name_cyclic` directly from the test, and do NOT call
+  `_cyclic` 2-3 times per input change — that pattern is obsolete.
+- Cover: normal flow, safety interlocks, fault transitions, edge cases.
+- Each test file declares `bool test_caseXX_name(void);`.
+
+## Implementation Details
+
+- Type mapping per `Case_Requirements.md §1.2`: `bool` → `plc_bool_t`,
+  `int32_t` → `plc_int_t`, `float` → `plc_real_t`, `uint32_t` → `plc_time_t`
+- Naming: `In.VarName`, `Out.VarName`, `Param.VarName`, `S.VarName` (use `[i]` for arrays, e.g. `In.Call[i]`)
+- For array-based inputs/outputs, use loops for scanning or aggregation where appropriate
+- PID cases (8, 10, 19): use `plc_pid_compute()` from `plc_utils.h`
+- Coroutine library (`third_party/sp_coroutine/`) is third-party — copy as-is
+- Each file gets a header comment: `@file`, `@brief`,
+  `@requirement mapping: Case_Requirements.md -> Section #N`
+- `scripts/metrics.py` is the static analysis tool — after generation it should
+  work on all `.c` files (requires `scc` on PATH)
+
+## Constraints
+
+- Do NOT use `sleep()`, `delay()`, or blocking `while` loops in step-chain code
+- Do NOT use `static` local variables inside `_cyclic` — all state lives in the
+  instance struct for reentrancy
+- Every `_cyclic` function must NULL-guard its parameter
+- Safety interlocks (E-Stop, overload, etc.) are the FIRST check in `_cyclic`
+  and may return early
+- Default switch case resets to `S_IDLE`
+- Follow `CODE_STYLE.md` exactly
+- **Coroutine tasks must NOT contain nested `while(true)` loops with
+  `sp_co_yield` inside.** Use `cr_wait_until` / `cr_wait_ms` for all waits.
+  Nested yield loops cause the task to yield multiple times per `_cyclic`
+  call, breaking the test's 1-2 calls per input change pattern.
+- **Coroutine tasks must NOT duplicate logic that is already in `_cyclic`.**
+  Safety interlocks (E-Stop, Stop) belong in `_cyclic` only. The task should
+  focus on the sequential process logic.
+- **Both variants must produce identical observable behavior.** The coroutine
+  is a structural alternative, not a behavioral one. If the step-chain sets
+  `Out.Motor = true` after 2 `_cyclic` calls, the coroutine must do the same.
+
+## Work in Phases
+
+1. **Common library** — generate `plc_types.h`, `plc_utils.{c,h}`, `cr.{c,h}`,
+   `cr_pool_reset.{c,h}`
+2. First full example (Header, Step-chain, Coroutine, Test, Verify)
+3. Remaining examples:
+   1. **Headers** — all 25 `caseXX_*.h`
+   2. **Step-chain** — all 25 `caseXX_*.c`
+   3. **Coroutine** — all 25 `caseXX_*_cr.c`
+   4. **Tests** — all 25 `test_caseXX.c`
+4. **Verify step-chain** — the project builds and all tests pass:
+   ```
+   cmake --preset default && cmake --build --preset default && .\build\plc_test_runner.exe
+   ```
+   ALL 25 tests must pass.
+5. **Verify coroutine variant** — build and test with coroutines:
+   ```
+   cmake -B build_cr -DUSE_COROUTINE=ON -DBUILD_CORO_TESTS=ON && cmake --build build_cr --config Release
+   .\build_cr\Release\plc_test_runner.exe
+   ```
+   ALL 25 tests must pass. If any test fails, fix the coroutine implementation
+   (NOT the test) until it passes. The step-chain is the reference behavior.
+   Common failure patterns to check:
+   - Task yields but never re-evaluates the condition (missing `cr_wait_until`)
+   - Task uses nested `while(true)` + `sp_co_yield` instead of `cr_wait_until`
+   - Safety checks duplicated in task AND `_cyclic` (causes double-reset)
+   - Time-based waits never complete because mock time isn't advanced
+   - Task local variables lost across yields (must use `inst->S.*`)
+6. **Verify both variants produce identical outputs** — for each test case,
+   the sequence of observable outputs (`Out.*`, `S.*`) after each `_cyclic`
+   call must be the same for both variants.
+
+## Output
+
+Generate all files. For each file, output the full path and complete content.
+Work through the phases in order. Do NOT skip the verification phases.

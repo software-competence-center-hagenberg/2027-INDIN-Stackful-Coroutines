@@ -1,0 +1,105 @@
+Waits = implemented normal-path ordered waits, joined by case and variant.
+Pooled correlations are descriptive; variants reuse the same benchmark cases.
+IG-Q: n=25
+  states  mean=  2.04  min=0  max=6
+  waits   mean=  1.28  min=0  max=4
+  pearson r = +0.776   (t=+5.90, df=23)
+  spearman rho = +0.778
+  r^2 = 0.602
+  data (case, states, waits):
+     1 conveyor_belt          states=  3  waits=  0
+     2 tank_level             states=  0  waits=  0
+     3 motor_stardelta        states=  4  waits=  2
+     4 traffic_light          states=  3  waits=  3
+     5 automated_gate         states=  2  waits=  0
+     6 pneumatic_cylinder     states=  4  waits=  1
+     7 silo_weighing          states=  0  waits=  0
+     8 boiler_level           states=  0  waits=  0
+     9 packaging_machine      states=  6  waits=  4
+    10 temperature_pid        states=  0  waits=  0
+    11 bottle_filling         states=  4  waits=  2
+    12 batch_mixing           states=  4  waits=  3
+    13 cnc_tool_change        states=  5  waits=  3
+    14 redundant_pump         states=  0  waits=  0
+    15 escalator_control      states=  0  waits=  1
+    16 oil_separator          states=  0  waits=  0
+    17 high_speed_counter     states=  0  waits=  0
+    18 elevator_control       states=  3  waits=  2
+    19 hvac_ahu               states=  0  waits=  0
+    20 car_wash               states=  5  waits=  4
+    21 agv_docking            states=  4  waits=  2
+    22 fire_alarm             states=  0  waits=  0
+    23 asrs_crane             states=  0  waits=  3
+    24 robot_pick_place       states=  4  waits=  2
+    25 wind_turbine           states=  0  waits=  0
+
+DG-Q: n=25
+  states  mean=  2.48  min=1  max=6
+  waits   mean=  1.08  min=0  max=4
+  pearson r = +0.824   (t=+6.98, df=23)
+  spearman rho = +0.846
+  r^2 = 0.679
+  data (case, states, waits):
+     1 conveyor_belt          states=  3  waits=  0
+     2 tank_level             states=  1  waits=  0
+     3 motor_stardelta        states=  4  waits=  2
+     4 traffic_light          states=  3  waits=  3
+     5 automated_gate         states=  1  waits=  2
+     6 pneumatic_cylinder     states=  4  waits=  1
+     7 silo_weighing          states=  1  waits=  0
+     8 boiler_level           states=  1  waits=  0
+     9 packaging_machine      states=  6  waits=  4
+    10 temperature_pid        states=  1  waits=  0
+    11 bottle_filling         states=  4  waits=  1
+    12 batch_mixing           states=  4  waits=  3
+    13 cnc_tool_change        states=  5  waits=  3
+    14 redundant_pump         states=  1  waits=  0
+    15 escalator_control      states=  1  waits=  0
+    16 oil_separator          states=  1  waits=  0
+    17 high_speed_counter     states=  1  waits=  0
+    18 elevator_control       states=  3  waits=  2
+    19 hvac_ahu               states=  1  waits=  0
+    20 car_wash               states=  5  waits=  3
+    21 agv_docking            states=  4  waits=  2
+    22 fire_alarm             states=  1  waits=  0
+    23 asrs_crane             states=  1  waits=  0
+    24 robot_pick_place       states=  4  waits=  1
+    25 wind_turbine           states=  1  waits=  0
+
+DG-G: n=25
+  states  mean=  1.92  min=0  max=6
+  waits   mean=  1.36  min=0  max=4
+  pearson r = +0.831   (t=+7.16, df=23)
+  spearman rho = +0.829
+  r^2 = 0.690
+  data (case, states, waits):
+     1 conveyor_belt          states=  0  waits=  0
+     2 tank_level             states=  0  waits=  0
+     3 motor_stardelta        states=  4  waits=  2
+     4 traffic_light          states=  3  waits=  3
+     5 automated_gate         states=  2  waits=  2
+     6 pneumatic_cylinder     states=  4  waits=  1
+     7 silo_weighing          states=  0  waits=  0
+     8 boiler_level           states=  0  waits=  0
+     9 packaging_machine      states=  6  waits=  4
+    10 temperature_pid        states=  0  waits=  0
+    11 bottle_filling         states=  4  waits=  2
+    12 batch_mixing           states=  4  waits=  3
+    13 cnc_tool_change        states=  5  waits=  3
+    14 redundant_pump         states=  0  waits=  0
+    15 escalator_control      states=  0  waits=  1
+    16 oil_separator          states=  0  waits=  0
+    17 high_speed_counter     states=  0  waits=  0
+    18 elevator_control       states=  3  waits=  2
+    19 hvac_ahu               states=  0  waits=  0
+    20 car_wash               states=  5  waits=  4
+    21 agv_docking            states=  4  waits=  2
+    22 fire_alarm             states=  0  waits=  0
+    23 asrs_crane             states=  0  waits=  3
+    24 robot_pick_place       states=  4  waits=  2
+    25 wind_turbine           states=  0  waits=  0
+
+ALL REPOS POOLED: n=75
+  pearson r = +0.787   (descriptive; benchmark cases repeated across variants)
+  spearman rho = +0.759
+  r^2 = 0.620

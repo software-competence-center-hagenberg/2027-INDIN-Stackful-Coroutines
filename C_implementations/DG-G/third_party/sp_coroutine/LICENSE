@@ -1,0 +1,6 @@
+Copied from: C:\git\SequenceControlInfrastructure\publications\Coroutine Paper\sp_coroutine
+Author: Markus Loeberbauer <markus.loeberbauer@signum.plus>
+
+This directory contains sp_coroutine.h and sp_coroutine.c, the asymmetric
+coroutine library using recursive stack frames. See the original repo for
+full licensing terms.

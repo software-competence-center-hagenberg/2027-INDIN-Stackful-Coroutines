@@ -1,0 +1,30 @@
+# ── Build output ───────────────────────────────────────────────
+build/
+build_msvc/
+
+# ── CMake ──────────────────────────────────────────────────────
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+_MissingPch.rsp
+
+# ── MSVC intermediates (safety net if anything leaks into root) ─
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.ipdb
+*.iobj
+*.dll
+sources.txt
+
+# ── GCC/MinGW intermediates ────────────────────────────────────
+*.o
+*.gcno
+*.gcda
+*.gcov
+
+# ── VS Code ────────────────────────────────────────────────────
+.vscode/
