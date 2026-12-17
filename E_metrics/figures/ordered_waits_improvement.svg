@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220" role="img" aria-labelledby="title desc">
+<title id="title">Ordered waits and paired implementation improvement</title>
+<desc id="desc">Four charts show mean improvement and observed case ranges for custom cognitive, clang cognitive, SCC cyclomatic, and Lizard cyclomatic complexity, grouped by zero to four implemented ordered waits and by reproduction.</desc>
+<rect width="1200" height="1220" fill="#fffdf9"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#283544}.title{font-size:25px;font-weight:700}.sub{font-size:15px}.panel{font-size:19px;font-weight:700}.tick{font-size:13px}.small{font-size:12px}.foot{font-size:13px}</style>
+<text class="title" x="60" y="45">Ordered waits and implementation improvement</text>
+<text class="sub" x="60" y="74">Each point is a mean; bars span the smallest to largest paired improvement in that group.</text>
+<text class="sub" x="60" y="97">Improvement = step-chain minus coroutine. Above zero means lower complexity for the coroutine.</text>
+<line x1="80" y1="137" x2="114" y2="137" stroke="#2864a6" stroke-width="3"/>
+<circle cx="97" cy="137" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="123" y="142">IG-Q</text>
+<line x1="230" y1="137" x2="264" y2="137" stroke="#18856d" stroke-width="3"/>
+<circle cx="247" cy="137" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="273" y="142">DG-Q</text>
+<line x1="380" y1="137" x2="414" y2="137" stroke="#cb593f" stroke-width="3"/>
+<circle cx="397" cy="137" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="423" y="142">DG-G</text>
+<text class="panel" x="88" y="183">Custom cognitive</text>
+<rect x="88" y="205" width="460" height="350" fill="#ffffff" stroke="#cbd3d6"/>
+<line x1="88" y1="555" x2="548" y2="555" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="559" text-anchor="end">-80</text>
+<line x1="88" y1="511.25" x2="548" y2="511.25" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="515.25" text-anchor="end">-60</text>
+<line x1="88" y1="467.5" x2="548" y2="467.5" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="471.5" text-anchor="end">-40</text>
+<line x1="88" y1="423.75" x2="548" y2="423.75" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="427.75" text-anchor="end">-20</text>
+<line x1="88" y1="380" x2="548" y2="380" stroke="#536471" stroke-width="1.7"/>
+<text class="tick" x="77" y="384" text-anchor="end">0</text>
+<line x1="88" y1="336.25" x2="548" y2="336.25" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="340.25" text-anchor="end">20</text>
+<line x1="88" y1="292.5" x2="548" y2="292.5" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="296.5" text-anchor="end">40</text>
+<line x1="88" y1="248.75" x2="548" y2="248.75" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="252.75" text-anchor="end">60</text>
+<line x1="88" y1="205" x2="548" y2="205" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="209" text-anchor="end">80</text>
+<text class="tick" x="134" y="577" text-anchor="middle">0</text>
+<line x1="117" y1="406.25" x2="117" y2="320.94" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="112" y1="406.25" x2="122" y2="406.25" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="112" y1="320.94" x2="122" y2="320.94" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="117" cy="376.54" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="134" y1="406.25" x2="134" y2="310" stroke="#18856d" stroke-width="2.5"/>
+<line x1="129" y1="406.25" x2="139" y2="406.25" stroke="#18856d" stroke-width="2.5"/>
+<line x1="129" y1="310" x2="139" y2="310" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="134" cy="361.83" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="151" y1="406.25" x2="151" y2="334.06" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="146" y1="406.25" x2="156" y2="406.25" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="146" y1="334.06" x2="156" y2="334.06" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="151" cy="383.38" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="226" y="577" text-anchor="middle">1</text>
+<line x1="209" y1="340.63" x2="209" y2="310" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="204" y1="340.63" x2="214" y2="340.63" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="204" y1="310" x2="214" y2="310" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="209" cy="325.31" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="226" y1="334.06" x2="226" y2="222.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="221" y1="334.06" x2="231" y2="334.06" stroke="#18856d" stroke-width="2.5"/>
+<line x1="221" y1="222.5" x2="231" y2="222.5" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="226" cy="290.31" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="243" y1="373.44" x2="243" y2="342.81" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="238" y1="373.44" x2="248" y2="373.44" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="238" y1="342.81" x2="248" y2="342.81" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="243" cy="358.13" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="318" y="577" text-anchor="middle">2</text>
+<line x1="301" y1="456.56" x2="301" y2="264.06" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="296" y1="456.56" x2="306" y2="456.56" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="296" y1="264.06" x2="306" y2="264.06" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="301" cy="321.81" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="318" y1="404.06" x2="318" y2="283.75" stroke="#18856d" stroke-width="2.5"/>
+<line x1="313" y1="404.06" x2="323" y2="404.06" stroke="#18856d" stroke-width="2.5"/>
+<line x1="313" y1="283.75" x2="323" y2="283.75" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="318" cy="323.13" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="335" y1="515.63" x2="335" y2="211.56" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="330" y1="515.63" x2="340" y2="515.63" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="330" y1="211.56" x2="340" y2="211.56" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="335" cy="321.3" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="410" y="577" text-anchor="middle">3</text>
+<line x1="393" y1="327.5" x2="393" y2="279.38" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="388" y1="327.5" x2="398" y2="327.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="388" y1="279.38" x2="398" y2="279.38" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="393" cy="303.44" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="410" y1="310" x2="410" y2="272.81" stroke="#18856d" stroke-width="2.5"/>
+<line x1="405" y1="310" x2="415" y2="310" stroke="#18856d" stroke-width="2.5"/>
+<line x1="405" y1="272.81" x2="415" y2="272.81" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="410" cy="290.31" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="427" y1="316.56" x2="427" y2="272.81" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="422" y1="316.56" x2="432" y2="316.56" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="422" y1="272.81" x2="432" y2="272.81" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="427" cy="294.69" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="502" y="577" text-anchor="middle">4</text>
+<line x1="485" y1="270.63" x2="485" y2="253.13" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="480" y1="270.63" x2="490" y2="270.63" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="480" y1="253.13" x2="490" y2="253.13" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="485" cy="261.88" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="502" y1="250.94" x2="502" y2="250.94" stroke="#18856d" stroke-width="2.5"/>
+<line x1="497" y1="250.94" x2="507" y2="250.94" stroke="#18856d" stroke-width="2.5"/>
+<line x1="497" y1="250.94" x2="507" y2="250.94" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="502" cy="250.94" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="519" y1="270.63" x2="519" y2="248.75" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="514" y1="270.63" x2="524" y2="270.63" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="514" y1="248.75" x2="524" y2="248.75" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="519" cy="259.69" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="318" y="607" text-anchor="middle">Implemented ordered waits</text>
+<text class="panel" x="664" y="183">Clang cognitive (macros ignored)</text>
+<rect x="664" y="205" width="460" height="350" fill="#ffffff" stroke="#cbd3d6"/>
+<line x1="664" y1="555" x2="1124" y2="555" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="559" text-anchor="end">-10</text>
+<line x1="664" y1="467.5" x2="1124" y2="467.5" stroke="#536471" stroke-width="1.7"/>
+<text class="tick" x="653" y="471.5" text-anchor="end">0</text>
+<line x1="664" y1="380" x2="1124" y2="380" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="384" text-anchor="end">10</text>
+<line x1="664" y1="292.5" x2="1124" y2="292.5" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="296.5" text-anchor="end">20</text>
+<line x1="664" y1="205" x2="1124" y2="205" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="209" text-anchor="end">30</text>
+<text class="tick" x="710" y="577" text-anchor="middle">0</text>
+<line x1="693" y1="537.5" x2="693" y2="388.75" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="688" y1="537.5" x2="698" y2="537.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="688" y1="388.75" x2="698" y2="388.75" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="693" cy="472.6" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="710" y1="520" x2="710" y2="415" stroke="#18856d" stroke-width="2.5"/>
+<line x1="705" y1="520" x2="715" y2="520" stroke="#18856d" stroke-width="2.5"/>
+<line x1="705" y1="415" x2="715" y2="415" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="710" cy="474.9" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="727" y1="537.5" x2="727" y2="423.75" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="722" y1="537.5" x2="732" y2="537.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="722" y1="423.75" x2="732" y2="423.75" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="727" cy="492.95" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="802" y="577" text-anchor="middle">1</text>
+<line x1="785" y1="423.75" x2="785" y2="397.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="780" y1="423.75" x2="790" y2="423.75" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="780" y1="397.5" x2="790" y2="397.5" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="785" cy="410.63" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="802" y1="493.75" x2="802" y2="248.75" stroke="#18856d" stroke-width="2.5"/>
+<line x1="797" y1="493.75" x2="807" y2="493.75" stroke="#18856d" stroke-width="2.5"/>
+<line x1="797" y1="248.75" x2="807" y2="248.75" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="802" cy="391.67" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="819" y1="520" x2="819" y2="397.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="814" y1="520" x2="824" y2="520" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="814" y1="397.5" x2="824" y2="397.5" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="819" cy="458.75" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="894" y="577" text-anchor="middle">2</text>
+<line x1="877" y1="432.5" x2="877" y2="266.25" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="872" y1="432.5" x2="882" y2="432.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="872" y1="266.25" x2="882" y2="266.25" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="877" cy="385.25" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="894" y1="458.75" x2="894" y2="406.25" stroke="#18856d" stroke-width="2.5"/>
+<line x1="889" y1="458.75" x2="899" y2="458.75" stroke="#18856d" stroke-width="2.5"/>
+<line x1="889" y1="406.25" x2="899" y2="406.25" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="894" cy="428.13" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="911" y1="493.75" x2="911" y2="213.75" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="906" y1="493.75" x2="916" y2="493.75" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="906" y1="213.75" x2="916" y2="213.75" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="911" cy="362.5" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="986" y="577" text-anchor="middle">3</text>
+<line x1="969" y1="432.5" x2="969" y2="345" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="964" y1="432.5" x2="974" y2="432.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="964" y1="345" x2="974" y2="345" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="969" cy="390.94" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="986" y1="415" x2="986" y2="380" stroke="#18856d" stroke-width="2.5"/>
+<line x1="981" y1="415" x2="991" y2="415" stroke="#18856d" stroke-width="2.5"/>
+<line x1="981" y1="380" x2="991" y2="380" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="986" cy="401.88" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="1003" y1="423.75" x2="1003" y2="345" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="998" y1="423.75" x2="1008" y2="423.75" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="998" y1="345" x2="1008" y2="345" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="1003" cy="382.19" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="1078" y="577" text-anchor="middle">4</text>
+<line x1="1061" y1="388.75" x2="1061" y2="327.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="1056" y1="388.75" x2="1066" y2="388.75" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="1056" y1="327.5" x2="1066" y2="327.5" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="1061" cy="358.13" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="1078" y1="353.75" x2="1078" y2="353.75" stroke="#18856d" stroke-width="2.5"/>
+<line x1="1073" y1="353.75" x2="1083" y2="353.75" stroke="#18856d" stroke-width="2.5"/>
+<line x1="1073" y1="353.75" x2="1083" y2="353.75" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="1078" cy="353.75" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="1095" y1="380" x2="1095" y2="353.75" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="1090" y1="380" x2="1100" y2="380" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="1090" y1="353.75" x2="1100" y2="353.75" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="1095" cy="366.88" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="894" y="607" text-anchor="middle">Implemented ordered waits</text>
+<text class="panel" x="88" y="653">SCC cyclomatic</text>
+<rect x="88" y="675" width="460" height="350" fill="#ffffff" stroke="#cbd3d6"/>
+<line x1="88" y1="1025" x2="548" y2="1025" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="1029" text-anchor="end">-10</text>
+<line x1="88" y1="966.67" x2="548" y2="966.67" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="970.67" text-anchor="end">-5</text>
+<line x1="88" y1="908.33" x2="548" y2="908.33" stroke="#536471" stroke-width="1.7"/>
+<text class="tick" x="77" y="912.33" text-anchor="end">0</text>
+<line x1="88" y1="850" x2="548" y2="850" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="854" text-anchor="end">5</text>
+<line x1="88" y1="791.67" x2="548" y2="791.67" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="795.67" text-anchor="end">10</text>
+<line x1="88" y1="733.33" x2="548" y2="733.33" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="737.33" text-anchor="end">15</text>
+<line x1="88" y1="675" x2="548" y2="675" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="77" y="679" text-anchor="end">20</text>
+<text class="tick" x="134" y="1047" text-anchor="middle">0</text>
+<line x1="117" y1="920" x2="117" y2="838.33" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="112" y1="920" x2="122" y2="920" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="112" y1="838.33" x2="122" y2="838.33" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="117" cy="892.78" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="134" y1="955" x2="134" y2="896.67" stroke="#18856d" stroke-width="2.5"/>
+<line x1="129" y1="955" x2="139" y2="955" stroke="#18856d" stroke-width="2.5"/>
+<line x1="129" y1="896.67" x2="139" y2="896.67" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="134" cy="914.62" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="151" y1="920" x2="151" y2="838.33" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="146" y1="920" x2="156" y2="920" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="146" y1="838.33" x2="156" y2="838.33" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="151" cy="896.67" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="226" y="1047" text-anchor="middle">1</text>
+<line x1="209" y1="826.67" x2="209" y2="826.67" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="204" y1="826.67" x2="214" y2="826.67" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="204" y1="826.67" x2="214" y2="826.67" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="209" cy="826.67" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="226" y1="966.67" x2="226" y2="780" stroke="#18856d" stroke-width="2.5"/>
+<line x1="221" y1="966.67" x2="231" y2="966.67" stroke="#18856d" stroke-width="2.5"/>
+<line x1="221" y1="780" x2="231" y2="780" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="226" cy="881.11" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="243" y1="931.67" x2="243" y2="826.67" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="238" y1="931.67" x2="248" y2="931.67" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="238" y1="826.67" x2="248" y2="826.67" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="243" cy="879.17" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="318" y="1047" text-anchor="middle">2</text>
+<line x1="301" y1="885" x2="301" y2="803.33" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="296" y1="885" x2="306" y2="885" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="296" y1="803.33" x2="306" y2="803.33" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="301" cy="843" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="318" y1="896.67" x2="318" y2="873.33" stroke="#18856d" stroke-width="2.5"/>
+<line x1="313" y1="896.67" x2="323" y2="896.67" stroke="#18856d" stroke-width="2.5"/>
+<line x1="313" y1="873.33" x2="323" y2="873.33" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="318" cy="885" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="335" y1="885" x2="335" y2="745" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="330" y1="885" x2="340" y2="885" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="330" y1="745" x2="340" y2="745" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="335" cy="838.33" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="410" y="1047" text-anchor="middle">3</text>
+<line x1="393" y1="908.33" x2="393" y2="756.67" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="388" y1="908.33" x2="398" y2="908.33" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="388" y1="756.67" x2="398" y2="756.67" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="393" cy="850" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="410" y1="885" x2="410" y2="850" stroke="#18856d" stroke-width="2.5"/>
+<line x1="405" y1="885" x2="415" y2="885" stroke="#18856d" stroke-width="2.5"/>
+<line x1="405" y1="850" x2="415" y2="850" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="410" cy="867.5" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="427" y1="896.67" x2="427" y2="756.67" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="422" y1="896.67" x2="432" y2="896.67" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="422" y1="756.67" x2="432" y2="756.67" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="427" cy="841.25" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="502" y="1047" text-anchor="middle">4</text>
+<line x1="485" y1="861.67" x2="485" y2="826.67" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="480" y1="861.67" x2="490" y2="861.67" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="480" y1="826.67" x2="490" y2="826.67" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="485" cy="844.17" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="502" y1="826.67" x2="502" y2="826.67" stroke="#18856d" stroke-width="2.5"/>
+<line x1="497" y1="826.67" x2="507" y2="826.67" stroke="#18856d" stroke-width="2.5"/>
+<line x1="497" y1="826.67" x2="507" y2="826.67" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="502" cy="826.67" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="519" y1="850" x2="519" y2="826.67" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="514" y1="850" x2="524" y2="850" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="514" y1="826.67" x2="524" y2="826.67" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="519" cy="838.33" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="318" y="1077" text-anchor="middle">Implemented ordered waits</text>
+<text class="panel" x="664" y="653">Lizard cyclomatic</text>
+<rect x="664" y="675" width="460" height="350" fill="#ffffff" stroke="#cbd3d6"/>
+<line x1="664" y1="1025" x2="1124" y2="1025" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="1029" text-anchor="end">-5</text>
+<line x1="664" y1="937.5" x2="1124" y2="937.5" stroke="#536471" stroke-width="1.7"/>
+<text class="tick" x="653" y="941.5" text-anchor="end">0</text>
+<line x1="664" y1="850" x2="1124" y2="850" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="854" text-anchor="end">5</text>
+<line x1="664" y1="762.5" x2="1124" y2="762.5" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="766.5" text-anchor="end">10</text>
+<line x1="664" y1="675" x2="1124" y2="675" stroke="#e2e8ea" stroke-width="1"/>
+<text class="tick" x="653" y="679" text-anchor="end">15</text>
+<text class="tick" x="710" y="1047" text-anchor="middle">0</text>
+<line x1="693" y1="972.5" x2="693" y2="885" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="688" y1="972.5" x2="698" y2="972.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="688" y1="885" x2="698" y2="885" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="693" cy="952.08" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="710" y1="990" x2="710" y2="955" stroke="#18856d" stroke-width="2.5"/>
+<line x1="705" y1="990" x2="715" y2="990" stroke="#18856d" stroke-width="2.5"/>
+<line x1="705" y1="955" x2="715" y2="955" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="710" cy="976.54" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="727" y1="972.5" x2="727" y2="885" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="722" y1="972.5" x2="732" y2="972.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="722" y1="885" x2="732" y2="885" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="727" cy="955" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="802" y="1047" text-anchor="middle">1</text>
+<line x1="785" y1="902.5" x2="785" y2="902.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="780" y1="902.5" x2="790" y2="902.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="780" y1="902.5" x2="790" y2="902.5" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="785" cy="902.5" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="802" y1="972.5" x2="802" y2="727.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="797" y1="972.5" x2="807" y2="972.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="797" y1="727.5" x2="807" y2="727.5" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="802" cy="861.67" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="819" y1="937.5" x2="819" y2="920" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="814" y1="937.5" x2="824" y2="937.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="814" y1="920" x2="824" y2="920" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="819" cy="928.75" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="894" y="1047" text-anchor="middle">2</text>
+<line x1="877" y1="937.5" x2="877" y2="745" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="872" y1="937.5" x2="882" y2="937.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="872" y1="745" x2="882" y2="745" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="877" cy="853.5" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="894" y1="1007.5" x2="894" y2="867.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="889" y1="1007.5" x2="899" y2="1007.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="889" y1="867.5" x2="899" y2="867.5" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="894" cy="915.63" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="911" y1="920" x2="911" y2="692.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="906" y1="920" x2="916" y2="920" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="906" y1="692.5" x2="916" y2="692.5" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="911" cy="844.17" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="986" y="1047" text-anchor="middle">3</text>
+<line x1="969" y1="902.5" x2="969" y2="815" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="964" y1="902.5" x2="974" y2="902.5" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="964" y1="815" x2="974" y2="815" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="969" cy="854.38" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="986" y1="885" x2="986" y2="815" stroke="#18856d" stroke-width="2.5"/>
+<line x1="981" y1="885" x2="991" y2="885" stroke="#18856d" stroke-width="2.5"/>
+<line x1="981" y1="815" x2="991" y2="815" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="986" cy="850" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="1003" y1="885" x2="1003" y2="797.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="998" y1="885" x2="1008" y2="885" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="998" y1="797.5" x2="1008" y2="797.5" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="1003" cy="841.25" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="tick" x="1078" y="1047" text-anchor="middle">4</text>
+<line x1="1061" y1="815" x2="1061" y2="745" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="1056" y1="815" x2="1066" y2="815" stroke="#2864a6" stroke-width="2.5"/>
+<line x1="1056" y1="745" x2="1066" y2="745" stroke="#2864a6" stroke-width="2.5"/>
+<circle cx="1061" cy="780" r="6" fill="#2864a6" stroke="white" stroke-width="1.5"/>
+<line x1="1078" y1="762.5" x2="1078" y2="762.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="1073" y1="762.5" x2="1083" y2="762.5" stroke="#18856d" stroke-width="2.5"/>
+<line x1="1073" y1="762.5" x2="1083" y2="762.5" stroke="#18856d" stroke-width="2.5"/>
+<circle cx="1078" cy="762.5" r="6" fill="#18856d" stroke="white" stroke-width="1.5"/>
+<line x1="1095" y1="815" x2="1095" y2="762.5" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="1090" y1="815" x2="1100" y2="815" stroke="#cb593f" stroke-width="2.5"/>
+<line x1="1090" y1="762.5" x2="1100" y2="762.5" stroke="#cb593f" stroke-width="2.5"/>
+<circle cx="1095" cy="788.75" r="6" fill="#cb593f" stroke="white" stroke-width="1.5"/>
+<text class="sub" x="894" y="1077" text-anchor="middle">Implemented ordered waits</text>
+<text class="foot" x="60" y="1112">Group sizes (n), for wait counts 0 / 1 / 2 / 3 / 4:</text>
+<text class="foot" x="70" y="1135" style="fill:#2864a6">IG-Q: 12 / 2 / 5 / 4 / 2</text>
+<text class="foot" x="70" y="1155" style="fill:#18856d">DG-Q: 13 / 3 / 4 / 4 / 1</text>
+<text class="foot" x="70" y="1175" style="fill:#cb593f">DG-G: 11 / 2 / 6 / 4 / 2</text>
+<text class="small" x="630" y="1157">Cases 01–25 in each reproduction. Ranges are observed minima–maxima, not confidence intervals.</text>
+<text class="small" x="630" y="1177">Clang cognitive score ignores macro expansions and predicates inside wait macros.</text>
+</svg>

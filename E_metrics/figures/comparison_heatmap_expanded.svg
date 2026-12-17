@@ -1,0 +1,1720 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2005" viewBox="0 0 1600 2005">
+<title>Relative and absolute complexity changes by case and implementation</title>
+<desc>The same cases, groups and metrics as the compact heatmap, with full case names and separate percentage and score-change panels.</desc>
+<rect x="0" y="0" width="1600" height="2005" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="800.0" y="27" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#000" >Coroutine minus step-chain complexity</text>
+<text x="755" y="65" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#000" >Relative change (%)</text>
+<text x="1283" y="65" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#000" >Absolute score change</text>
+<text x="64" y="106" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#000" >Case</text>
+<text x="385" y="106" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >Variant</text>
+<text x="469.0" y="106" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >Waits</text>
+<text x="575.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >SCC</text>
+<text x="575.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cyclomatic</text>
+<text x="695.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >Lizard</text>
+<text x="695.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cyclomatic</text>
+<text x="815.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >Custom</text>
+<text x="815.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cognitive</text>
+<text x="935.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >clang-tidy</text>
+<text x="935.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cognitive</text>
+<text x="1103.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >SCC</text>
+<text x="1103.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cyclomatic</text>
+<text x="1223.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >Lizard</text>
+<text x="1223.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cyclomatic</text>
+<text x="1343.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >Custom</text>
+<text x="1343.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cognitive</text>
+<text x="1463.0" y="96" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >clang-tidy</text>
+<text x="1463.0" y="113" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >cognitive</text>
+<text x="17" y="544.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 17 544.0)">Sequence-dominated (n = 12)</text>
+<text x="17" y="1268.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 17 1268.5)">Scan-based reactive (n = 9)</text>
+<text x="17" y="1717.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 17 1717.0)">Mixed (n = 4)</text>
+<text x="43" y="475.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 43 475.0)">Sequential</text>
+<text x="64" y="164.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >01  conveyor belt</text>
+<text x="385" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="130" width="48" height="23" fill="white"/>
+<text x="469.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="130" width="120" height="23" fill="rgb(154,193,246)"/>
+<text x="575.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-22%</text>
+<rect x="1043" y="130" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1103.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="635" y="130" width="120" height="23" fill="rgb(174,206,253)"/>
+<text x="695.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6%</text>
+<rect x="1163" y="130" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1223.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="755" y="130" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="815.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-39%</text>
+<rect x="1283" y="130" width="120" height="23" fill="rgb(141,184,241)"/>
+<text x="1343.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-27</text>
+<rect x="875" y="130" width="120" height="23" fill="rgb(134,180,239)"/>
+<text x="935.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-41%</text>
+<rect x="1403" y="130" width="120" height="23" fill="rgb(146,188,243)"/>
+<text x="1463.0" y="141.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-9</text>
+<text x="385" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="153" width="48" height="23" fill="white"/>
+<text x="469.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="153" width="120" height="23" fill="rgb(173,205,253)"/>
+<text x="575.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7%</text>
+<rect x="1043" y="153" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="153" width="120" height="23" fill="rgb(255,242,0)"/>
+<text x="695.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+6%</text>
+<rect x="1163" y="153" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1223.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="755" y="153" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="815.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-32%</text>
+<rect x="1283" y="153" width="120" height="23" fill="rgb(145,187,243)"/>
+<text x="1343.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-24</text>
+<rect x="875" y="153" width="120" height="23" fill="rgb(150,190,244)"/>
+<text x="935.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-26%</text>
+<rect x="1403" y="153" width="120" height="23" fill="rgb(159,196,248)"/>
+<text x="1463.0" y="164.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<text x="385" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="176" width="48" height="23" fill="white"/>
+<text x="469.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="176" width="120" height="23" fill="rgb(131,178,238)"/>
+<text x="575.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-43%</text>
+<rect x="1043" y="176" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="1103.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="635" y="176" width="120" height="23" fill="rgb(173,205,253)"/>
+<text x="695.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6%</text>
+<rect x="1163" y="176" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1223.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="755" y="176" width="120" height="23" fill="rgb(139,183,241)"/>
+<text x="815.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1283" y="176" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="1343.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21</text>
+<rect x="875" y="176" width="120" height="23" fill="rgb(150,190,244)"/>
+<text x="935.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-27%</text>
+<rect x="1403" y="176" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="187.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<path d="M4 130H1523" stroke="#444" stroke-width="1.8"/>
+<text x="64" y="233.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >03  motor stardelta</text>
+<text x="385" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="199" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="199" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="575.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23%</text>
+<rect x="1043" y="199" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="199" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="695.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1163" y="199" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1223.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="755" y="199" width="120" height="23" fill="rgb(104,161,229)"/>
+<text x="815.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-66%</text>
+<rect x="1283" y="199" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="1343.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-38</text>
+<rect x="875" y="199" width="120" height="23" fill="rgb(113,166,232)"/>
+<text x="935.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-58%</text>
+<rect x="1403" y="199" width="120" height="23" fill="rgb(154,193,246)"/>
+<text x="1463.0" y="210.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<text x="385" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="222" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="222" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="575.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-27%</text>
+<rect x="1043" y="222" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="222" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="695.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1163" y="222" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1223.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="755" y="222" width="120" height="23" fill="rgb(107,162,230)"/>
+<text x="815.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-64%</text>
+<rect x="1283" y="222" width="120" height="23" fill="rgb(125,174,236)"/>
+<text x="1343.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37</text>
+<rect x="875" y="222" width="120" height="23" fill="rgb(113,166,232)"/>
+<text x="935.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-58%</text>
+<rect x="1403" y="222" width="120" height="23" fill="rgb(154,193,246)"/>
+<text x="1463.0" y="233.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<text x="385" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="245" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="245" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="575.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23%</text>
+<rect x="1043" y="245" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="245" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="695.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1163" y="245" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1223.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="755" y="245" width="120" height="23" fill="rgb(104,161,229)"/>
+<text x="815.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-66%</text>
+<rect x="1283" y="245" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="1343.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-38</text>
+<rect x="875" y="245" width="120" height="23" fill="rgb(113,166,232)"/>
+<text x="935.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-58%</text>
+<rect x="1403" y="245" width="120" height="23" fill="rgb(154,193,246)"/>
+<text x="1463.0" y="256.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<path d="M60 199H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="302.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >04  traffic light</text>
+<text x="385" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="268" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="268" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="268" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="268" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="695.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17%</text>
+<rect x="1163" y="268" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1223.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="755" y="268" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="815.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-53%</text>
+<rect x="1283" y="268" width="120" height="23" fill="rgb(145,187,243)"/>
+<text x="1343.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-24</text>
+<rect x="875" y="268" width="120" height="23" fill="rgb(138,183,240)"/>
+<text x="935.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1403" y="268" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="279.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<text x="385" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="291" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="291" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="575.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1043" y="291" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1103.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="635" y="291" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="695.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23%</text>
+<rect x="1163" y="291" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="291" width="120" height="23" fill="rgb(107,162,230)"/>
+<text x="815.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-64%</text>
+<rect x="1283" y="291" width="120" height="23" fill="rgb(132,179,238)"/>
+<text x="1343.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-32</text>
+<rect x="875" y="291" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="935.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1403" y="291" width="120" height="23" fill="rgb(159,196,248)"/>
+<text x="1463.0" y="302.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<text x="385" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="314" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="314" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="575.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11%</text>
+<rect x="1043" y="314" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="314" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="695.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1163" y="314" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="314" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="815.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-64%</text>
+<rect x="1283" y="314" width="120" height="23" fill="rgb(137,182,240)"/>
+<text x="1343.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-29</text>
+<rect x="875" y="314" width="120" height="23" fill="rgb(128,176,237)"/>
+<text x="935.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-45%</text>
+<rect x="1403" y="314" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1463.0" y="325.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<path d="M60 268H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="371.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >06  pneumatic cylinder</text>
+<text x="385" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="337" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="337" width="120" height="23" fill="rgb(130,177,238)"/>
+<text x="575.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-44%</text>
+<rect x="1043" y="337" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="337" width="120" height="23" fill="rgb(166,201,250)"/>
+<text x="695.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12%</text>
+<rect x="1163" y="337" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1223.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="755" y="337" width="120" height="23" fill="rgb(121,171,234)"/>
+<text x="815.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-52%</text>
+<rect x="1283" y="337" width="120" height="23" fill="rgb(132,179,238)"/>
+<text x="1343.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-32</text>
+<rect x="875" y="337" width="120" height="23" fill="rgb(142,185,242)"/>
+<text x="935.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-33%</text>
+<rect x="1403" y="337" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1463.0" y="348.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<text x="385" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="360" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="360" width="120" height="23" fill="rgb(255,157,0)"/>
+<text x="575.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+38%</text>
+<rect x="1043" y="360" width="120" height="23" fill="rgb(255,175,0)"/>
+<text x="1103.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<rect x="635" y="360" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="695.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1163" y="360" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="360" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="815.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-28%</text>
+<rect x="1283" y="360" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="1343.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21</text>
+<rect x="875" y="360" width="120" height="23" fill="rgb(255,219,0)"/>
+<text x="935.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+15%</text>
+<rect x="1403" y="360" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1463.0" y="371.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<text x="385" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="383" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="383" width="120" height="23" fill="rgb(255,224,0)"/>
+<text x="575.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+13%</text>
+<rect x="1043" y="383" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1103.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="635" y="383" width="120" height="23" fill="#fff"/>
+<text x="695.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1163" y="383" width="120" height="23" fill="#fff"/>
+<text x="1223.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="755" y="383" width="120" height="23" fill="rgb(175,207,253)"/>
+<text x="815.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5%</text>
+<rect x="1283" y="383" width="120" height="23" fill="rgb(177,208,254)"/>
+<text x="1343.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="875" y="383" width="120" height="23" fill="rgb(255,155,0)"/>
+<text x="935.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+40%</text>
+<rect x="1403" y="383" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="1463.0" y="394.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+6</text>
+<path d="M60 337H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="440.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >09  packaging machine</text>
+<text x="385" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="406" width="48" height="23" fill="rgb(65,135,215)"/>
+<text x="469.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >4</text>
+<rect x="515" y="406" width="120" height="23" fill="rgb(130,177,238)"/>
+<text x="575.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-44%</text>
+<rect x="1043" y="406" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="406" width="120" height="23" fill="rgb(117,169,233)"/>
+<text x="695.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-55%</text>
+<rect x="1163" y="406" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="1223.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11</text>
+<rect x="755" y="406" width="120" height="23" fill="rgb(100,158,227)"/>
+<text x="815.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-70%</text>
+<rect x="1283" y="406" width="120" height="23" fill="rgb(93,153,225)"/>
+<text x="1343.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-58</text>
+<rect x="875" y="406" width="120" height="23" fill="rgb(96,155,226)"/>
+<text x="935.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-73%</text>
+<rect x="1403" y="406" width="120" height="23" fill="rgb(117,169,233)"/>
+<text x="1463.0" y="417.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-16</text>
+<text x="385" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="429" width="48" height="23" fill="rgb(65,135,215)"/>
+<text x="469.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >4</text>
+<rect x="515" y="429" width="120" height="23" fill="rgb(107,162,230)"/>
+<text x="575.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-64%</text>
+<rect x="1043" y="429" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="429" width="120" height="23" fill="rgb(116,168,233)"/>
+<text x="695.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-56%</text>
+<rect x="1163" y="429" width="120" height="23" fill="rgb(100,158,227)"/>
+<text x="1223.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<rect x="755" y="429" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="815.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-78%</text>
+<rect x="1283" y="429" width="120" height="23" fill="rgb(92,152,224)"/>
+<text x="1343.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-59</text>
+<rect x="875" y="429" width="120" height="23" fill="rgb(92,152,224)"/>
+<text x="935.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-76%</text>
+<rect x="1403" y="429" width="120" height="23" fill="rgb(130,177,238)"/>
+<text x="1463.0" y="440.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-13</text>
+<text x="385" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="452" width="48" height="23" fill="rgb(65,135,215)"/>
+<text x="469.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >4</text>
+<rect x="515" y="452" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="575.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-54%</text>
+<rect x="1043" y="452" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="452" width="120" height="23" fill="rgb(116,168,233)"/>
+<text x="695.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-56%</text>
+<rect x="1163" y="452" width="120" height="23" fill="rgb(100,158,227)"/>
+<text x="1223.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<rect x="755" y="452" width="120" height="23" fill="rgb(89,151,223)"/>
+<text x="815.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-79%</text>
+<rect x="1283" y="452" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="1343.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-60</text>
+<rect x="875" y="452" width="120" height="23" fill="rgb(92,152,224)"/>
+<text x="935.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-76%</text>
+<rect x="1403" y="452" width="120" height="23" fill="rgb(130,177,238)"/>
+<text x="1463.0" y="463.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-13</text>
+<path d="M60 406H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="509.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >11  bottle filling</text>
+<text x="385" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="475" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="475" width="120" height="23" fill="rgb(138,183,240)"/>
+<text x="575.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37%</text>
+<rect x="1043" y="475" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="475" width="120" height="23" fill="rgb(150,190,244)"/>
+<text x="695.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-26%</text>
+<rect x="1163" y="475" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1223.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="755" y="475" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="815.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-49%</text>
+<rect x="1283" y="475" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="1343.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-41</text>
+<rect x="875" y="475" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="935.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-28%</text>
+<rect x="1403" y="475" width="120" height="23" fill="rgb(151,191,245)"/>
+<text x="1463.0" y="486.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<text x="385" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="498" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="498" width="120" height="23" fill="rgb(166,201,250)"/>
+<text x="575.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12%</text>
+<rect x="1043" y="498" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="498" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="695.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21%</text>
+<rect x="1163" y="498" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="498" width="120" height="23" fill="rgb(116,168,233)"/>
+<text x="815.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-56%</text>
+<rect x="1283" y="498" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="1343.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-30</text>
+<rect x="875" y="498" width="120" height="23" fill="rgb(145,187,243)"/>
+<text x="935.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-31%</text>
+<rect x="1403" y="498" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="509.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<text x="385" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="521" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="521" width="120" height="23" fill="rgb(125,174,236)"/>
+<text x="575.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-47%</text>
+<rect x="1043" y="521" width="120" height="23" fill="rgb(109,164,230)"/>
+<text x="1103.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-9</text>
+<rect x="635" y="521" width="120" height="23" fill="rgb(138,183,240)"/>
+<text x="695.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37%</text>
+<rect x="1163" y="521" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1223.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="755" y="521" width="120" height="23" fill="rgb(110,165,231)"/>
+<text x="815.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-60%</text>
+<rect x="1283" y="521" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="1343.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50</text>
+<rect x="875" y="521" width="120" height="23" fill="rgb(132,179,238)"/>
+<text x="935.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-41%</text>
+<rect x="1403" y="521" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="1463.0" y="532.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12</text>
+<path d="M60 475H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="578.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >12  batch mixing</text>
+<text x="385" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="544" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="544" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="575.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-27%</text>
+<rect x="1043" y="544" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="544" width="120" height="23" fill="rgb(139,183,241)"/>
+<text x="695.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1163" y="544" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1223.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="755" y="544" width="120" height="23" fill="rgb(102,159,228)"/>
+<text x="815.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-67%</text>
+<rect x="1283" y="544" width="120" height="23" fill="rgb(125,174,236)"/>
+<text x="1343.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37</text>
+<rect x="875" y="544" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="935.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-54%</text>
+<rect x="1403" y="544" width="120" height="23" fill="rgb(154,193,246)"/>
+<text x="1463.0" y="555.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<text x="385" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="567" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="567" width="120" height="23" fill="rgb(137,182,240)"/>
+<text x="575.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37%</text>
+<rect x="1043" y="567" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="567" width="120" height="23" fill="rgb(145,187,243)"/>
+<text x="695.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-31%</text>
+<rect x="1163" y="567" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1223.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="755" y="567" width="120" height="23" fill="rgb(98,156,226)"/>
+<text x="815.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-71%</text>
+<rect x="1283" y="567" width="120" height="23" fill="rgb(125,174,236)"/>
+<text x="1343.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37</text>
+<rect x="875" y="567" width="120" height="23" fill="rgb(117,169,233)"/>
+<text x="935.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-55%</text>
+<rect x="1403" y="567" width="120" height="23" fill="rgb(159,196,248)"/>
+<text x="1463.0" y="578.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<text x="385" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="590" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="590" width="120" height="23" fill="rgb(117,169,233)"/>
+<text x="575.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-55%</text>
+<rect x="1043" y="590" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="1103.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="635" y="590" width="120" height="23" fill="rgb(114,167,232)"/>
+<text x="695.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-57%</text>
+<rect x="1163" y="590" width="120" height="23" fill="rgb(117,169,233)"/>
+<text x="1223.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<rect x="755" y="590" width="120" height="23" fill="rgb(86,149,222)"/>
+<text x="815.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-82%</text>
+<rect x="1283" y="590" width="120" height="23" fill="rgb(113,166,232)"/>
+<text x="1343.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-45</text>
+<rect x="875" y="590" width="120" height="23" fill="rgb(92,152,224)"/>
+<text x="935.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-77%</text>
+<rect x="1403" y="590" width="120" height="23" fill="rgb(143,186,242)"/>
+<text x="1463.0" y="601.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<path d="M60 544H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="647.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >13  cnc tool change</text>
+<text x="385" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="613" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="613" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="575.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1043" y="613" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1103.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="635" y="613" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="695.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-39%</text>
+<rect x="1163" y="613" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1223.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="755" y="613" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="815.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-65%</text>
+<rect x="1283" y="613" width="120" height="23" fill="rgb(111,165,231)"/>
+<text x="1343.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-46</text>
+<rect x="875" y="613" width="120" height="23" fill="rgb(116,168,233)"/>
+<text x="935.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-56%</text>
+<rect x="1403" y="613" width="120" height="23" fill="rgb(143,186,242)"/>
+<text x="1463.0" y="624.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<text x="385" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="636" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="636" width="120" height="23" fill="rgb(116,168,233)"/>
+<text x="575.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-56%</text>
+<rect x="1043" y="636" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1103.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="635" y="636" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="695.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-47%</text>
+<rect x="1163" y="636" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1223.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="755" y="636" width="120" height="23" fill="rgb(94,154,225)"/>
+<text x="815.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-74%</text>
+<rect x="1283" y="636" width="120" height="23" fill="rgb(107,162,230)"/>
+<text x="1343.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-49</text>
+<rect x="875" y="636" width="120" height="23" fill="rgb(98,156,226)"/>
+<text x="935.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-71%</text>
+<rect x="1403" y="636" width="120" height="23" fill="rgb(143,186,242)"/>
+<text x="1463.0" y="647.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<text x="385" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="659" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="659" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="575.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1043" y="659" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="659" width="120" height="23" fill="rgb(137,182,240)"/>
+<text x="695.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-37%</text>
+<rect x="1163" y="659" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="1223.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="755" y="659" width="120" height="23" fill="rgb(95,155,226)"/>
+<text x="815.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-73%</text>
+<rect x="1283" y="659" width="120" height="23" fill="rgb(107,162,230)"/>
+<text x="1343.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-49</text>
+<rect x="875" y="659" width="120" height="23" fill="rgb(103,160,228)"/>
+<text x="935.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-67%</text>
+<rect x="1403" y="659" width="120" height="23" fill="rgb(143,186,242)"/>
+<text x="1463.0" y="670.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<path d="M60 613H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="716.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >20  car wash</text>
+<text x="385" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="682" width="48" height="23" fill="rgb(65,135,215)"/>
+<text x="469.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >4</text>
+<rect x="515" y="682" width="120" height="23" fill="rgb(138,183,240)"/>
+<text x="575.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1043" y="682" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1103.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="635" y="682" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="695.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-47%</text>
+<rect x="1163" y="682" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1223.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="755" y="682" width="120" height="23" fill="rgb(93,153,225)"/>
+<text x="815.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-76%</text>
+<rect x="1283" y="682" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="1343.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50</text>
+<rect x="875" y="682" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="935.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-64%</text>
+<rect x="1403" y="682" width="120" height="23" fill="rgb(146,188,243)"/>
+<text x="1463.0" y="693.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-9</text>
+<text x="385" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="705" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="705" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="575.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1043" y="705" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1103.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="635" y="705" width="120" height="23" fill="rgb(131,178,238)"/>
+<text x="695.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-43%</text>
+<rect x="1163" y="705" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="1223.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="755" y="705" width="120" height="23" fill="rgb(95,155,226)"/>
+<text x="815.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-73%</text>
+<rect x="1283" y="705" width="120" height="23" fill="rgb(111,165,231)"/>
+<text x="1343.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-46</text>
+<rect x="875" y="705" width="120" height="23" fill="rgb(103,160,228)"/>
+<text x="935.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-67%</text>
+<rect x="1403" y="705" width="120" height="23" fill="rgb(151,191,245)"/>
+<text x="1463.0" y="716.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<text x="385" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="728" width="48" height="23" fill="rgb(65,135,215)"/>
+<text x="469.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >4</text>
+<rect x="515" y="728" width="120" height="23" fill="rgb(128,176,237)"/>
+<text x="575.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-45%</text>
+<rect x="1043" y="728" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1103.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="635" y="728" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="695.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-47%</text>
+<rect x="1163" y="728" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1223.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="755" y="728" width="120" height="23" fill="rgb(93,153,225)"/>
+<text x="815.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-76%</text>
+<rect x="1283" y="728" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="1343.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50</text>
+<rect x="875" y="728" width="120" height="23" fill="rgb(98,156,226)"/>
+<text x="935.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-71%</text>
+<rect x="1403" y="728" width="120" height="23" fill="rgb(143,186,242)"/>
+<text x="1463.0" y="739.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10</text>
+<path d="M60 682H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="785.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >21  agv docking</text>
+<text x="385" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="751" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="751" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="575.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-15%</text>
+<rect x="1043" y="751" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1103.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="635" y="751" width="120" height="23" fill="rgb(147,189,244)"/>
+<text x="695.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-29%</text>
+<rect x="1163" y="751" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1223.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<rect x="755" y="751" width="120" height="23" fill="rgb(106,162,229)"/>
+<text x="815.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-64%</text>
+<rect x="1283" y="751" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1343.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36</text>
+<rect x="875" y="751" width="120" height="23" fill="rgb(138,183,240)"/>
+<text x="935.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1403" y="751" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="762.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<text x="385" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="774" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="774" width="120" height="23" fill="rgb(147,189,244)"/>
+<text x="575.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-29%</text>
+<rect x="1043" y="774" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1103.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="635" y="774" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="695.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1163" y="774" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="774" width="120" height="23" fill="rgb(108,163,230)"/>
+<text x="815.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-63%</text>
+<rect x="1283" y="774" width="120" height="23" fill="rgb(130,177,238)"/>
+<text x="1343.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-34</text>
+<rect x="875" y="774" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="935.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-40%</text>
+<rect x="1403" y="774" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="785.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<text x="385" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="797" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="797" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="575.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-15%</text>
+<rect x="1043" y="797" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1103.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="635" y="797" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="695.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21%</text>
+<rect x="1163" y="797" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="797" width="120" height="23" fill="rgb(108,163,230)"/>
+<text x="815.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-62%</text>
+<rect x="1283" y="797" width="120" height="23" fill="rgb(128,176,237)"/>
+<text x="1343.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-35</text>
+<rect x="875" y="797" width="120" height="23" fill="rgb(138,183,240)"/>
+<text x="935.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1403" y="797" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="808.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<path d="M60 751H1523" stroke="#444" stroke-width="0.5"/>
+<text x="43" y="889.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 43 889.0)">Path</text>
+<text x="64" y="854.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >23  asrs crane</text>
+<text x="385" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="820" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="820" width="120" height="23" fill="rgb(101,158,228)"/>
+<text x="575.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-68%</text>
+<rect x="1043" y="820" width="120" height="23" fill="rgb(73,140,218)"/>
+<text x="1103.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-13</text>
+<rect x="635" y="820" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="695.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-38%</text>
+<rect x="1163" y="820" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1223.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="755" y="820" width="120" height="23" fill="rgb(95,155,226)"/>
+<text x="815.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-73%</text>
+<rect x="1283" y="820" width="120" height="23" fill="rgb(131,178,238)"/>
+<text x="1343.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-33</text>
+<rect x="875" y="820" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="935.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-78%</text>
+<rect x="1403" y="820" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1463.0" y="831.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14</text>
+<text x="385" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="843" width="48" height="23" fill="white"/>
+<text x="469.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="843" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="575.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1043" y="843" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="843" width="120" height="23" fill="rgb(255,170,0)"/>
+<text x="695.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+33%</text>
+<rect x="1163" y="843" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="1223.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<rect x="755" y="843" width="120" height="23" fill="rgb(255,167,0)"/>
+<text x="815.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+35%</text>
+<rect x="1283" y="843" width="120" height="23" fill="rgb(255,229,0)"/>
+<text x="1343.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<rect x="875" y="843" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="935.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1403" y="843" width="120" height="23" fill="rgb(255,245,0)"/>
+<text x="1463.0" y="854.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<text x="385" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="866" width="48" height="23" fill="rgb(103,160,228)"/>
+<text x="469.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >3</text>
+<rect x="515" y="866" width="120" height="23" fill="rgb(101,158,228)"/>
+<text x="575.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-68%</text>
+<rect x="1043" y="866" width="120" height="23" fill="rgb(73,140,218)"/>
+<text x="1103.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-13</text>
+<rect x="635" y="866" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="695.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-38%</text>
+<rect x="1163" y="866" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1223.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="755" y="866" width="120" height="23" fill="rgb(95,155,226)"/>
+<text x="815.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-73%</text>
+<rect x="1283" y="866" width="120" height="23" fill="rgb(131,178,238)"/>
+<text x="1343.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-33</text>
+<rect x="875" y="866" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="935.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-78%</text>
+<rect x="1403" y="866" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1463.0" y="877.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14</text>
+<path d="M30 820H1523" stroke="#444" stroke-width="1.2"/>
+<text x="64" y="923.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >24  robot pick place</text>
+<text x="385" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="889" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="889" width="120" height="23" fill="rgb(141,184,241)"/>
+<text x="575.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-35%</text>
+<rect x="1043" y="889" width="120" height="23" fill="rgb(109,164,230)"/>
+<text x="1103.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-9</text>
+<rect x="635" y="889" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="695.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-39%</text>
+<rect x="1163" y="889" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="1223.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11</text>
+<rect x="755" y="889" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="815.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-49%</text>
+<rect x="1283" y="889" width="120" height="23" fill="rgb(101,158,228)"/>
+<text x="1343.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-53</text>
+<rect x="875" y="889" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="935.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-53%</text>
+<rect x="1403" y="889" width="120" height="23" fill="rgb(89,151,223)"/>
+<text x="1463.0" y="900.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23</text>
+<text x="385" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="912" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="912" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="575.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1043" y="912" width="120" height="23" fill="rgb(91,152,224)"/>
+<text x="1103.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11</text>
+<rect x="635" y="912" width="120" height="23" fill="rgb(129,177,237)"/>
+<text x="695.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-44%</text>
+<rect x="1163" y="912" width="120" height="23" fill="rgb(82,146,221)"/>
+<text x="1223.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12</text>
+<rect x="755" y="912" width="120" height="23" fill="rgb(104,161,229)"/>
+<text x="815.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-65%</text>
+<rect x="1283" y="912" width="120" height="23" fill="rgb(72,140,217)"/>
+<text x="1343.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-72</text>
+<rect x="875" y="912" width="120" height="23" fill="rgb(108,163,230)"/>
+<text x="935.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-62%</text>
+<rect x="1403" y="912" width="120" height="23" fill="rgb(81,146,221)"/>
+<text x="1463.0" y="923.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25</text>
+<text x="385" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="935" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="935" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="575.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-54%</text>
+<rect x="1043" y="935" width="120" height="23" fill="rgb(65,135,215)"/>
+<text x="1103.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14</text>
+<rect x="635" y="935" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="695.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1163" y="935" width="120" height="23" fill="rgb(65,135,215)"/>
+<text x="1223.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14</text>
+<rect x="755" y="935" width="120" height="23" fill="rgb(98,156,226)"/>
+<text x="815.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-71%</text>
+<rect x="1283" y="935" width="120" height="23" fill="rgb(65,135,215)"/>
+<text x="1343.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-77</text>
+<rect x="875" y="935" width="120" height="23" fill="rgb(102,159,228)"/>
+<text x="935.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-67%</text>
+<rect x="1403" y="935" width="120" height="23" fill="rgb(65,135,215)"/>
+<text x="1463.0" y="946.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-29</text>
+<path d="M60 889H1523" stroke="#444" stroke-width="0.5"/>
+<text x="43" y="1096.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 43 1096.0)">PID</text>
+<text x="64" y="992.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >08  boiler level</text>
+<text x="385" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="958" width="48" height="23" fill="white"/>
+<text x="469.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="958" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="958" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="958" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="695.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1163" y="958" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="958" width="120" height="23" fill="rgb(255,185,0)"/>
+<text x="815.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+28%</text>
+<rect x="1283" y="958" width="120" height="23" fill="rgb(255,240,0)"/>
+<text x="1343.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<rect x="875" y="958" width="120" height="23" fill="rgb(255,85,0)"/>
+<text x="935.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+67%</text>
+<rect x="1403" y="958" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="1463.0" y="969.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<text x="385" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="981" width="48" height="23" fill="white"/>
+<text x="469.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="981" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="575.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+17%</text>
+<rect x="1043" y="981" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="981" width="120" height="23" fill="rgb(255,147,0)"/>
+<text x="695.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+43%</text>
+<rect x="1163" y="981" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="1223.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<rect x="755" y="981" width="120" height="23" fill="rgb(255,134,0)"/>
+<text x="815.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+47%</text>
+<rect x="1283" y="981" width="120" height="23" fill="rgb(255,229,0)"/>
+<text x="1343.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<rect x="875" y="981" width="120" height="23" fill="rgb(255,85,0)"/>
+<text x="935.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+67%</text>
+<rect x="1403" y="981" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="1463.0" y="992.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<text x="385" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1004" width="48" height="23" fill="white"/>
+<text x="469.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1004" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1004" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1004" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="695.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1163" y="1004" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1004" width="120" height="23" fill="rgb(255,157,0)"/>
+<text x="815.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+39%</text>
+<rect x="1283" y="1004" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1343.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7</text>
+<rect x="875" y="1004" width="120" height="23" fill="rgb(255,0,0)"/>
+<text x="935.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+100%</text>
+<rect x="1403" y="1004" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="1463.0" y="1015.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+6</text>
+<path d="M4 958H1523" stroke="#444" stroke-width="1.8"/>
+<text x="64" y="1061.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >10  temperature pid</text>
+<text x="385" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1027" width="48" height="23" fill="white"/>
+<text x="469.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1027" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1027" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1027" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="695.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1163" y="1027" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1027" width="120" height="23" fill="rgb(255,188,0)"/>
+<text x="815.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+27%</text>
+<rect x="1283" y="1027" width="120" height="23" fill="rgb(255,245,0)"/>
+<text x="1343.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<rect x="875" y="1027" width="120" height="23" fill="rgb(255,52,0)"/>
+<text x="935.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+80%</text>
+<rect x="1403" y="1027" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="1463.0" y="1038.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<text x="385" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1050" width="48" height="23" fill="white"/>
+<text x="469.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1050" width="120" height="23" fill="rgb(255,206,0)"/>
+<text x="575.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+20%</text>
+<rect x="1043" y="1050" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1050" width="120" height="23" fill="rgb(255,147,0)"/>
+<text x="695.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+43%</text>
+<rect x="1163" y="1050" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="1223.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<rect x="755" y="1050" width="120" height="23" fill="rgb(255,129,0)"/>
+<text x="815.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+50%</text>
+<rect x="1283" y="1050" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1343.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7</text>
+<rect x="875" y="1050" width="120" height="23" fill="rgb(255,52,0)"/>
+<text x="935.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+80%</text>
+<rect x="1403" y="1050" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="1463.0" y="1061.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<text x="385" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1073" width="48" height="23" fill="white"/>
+<text x="469.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1073" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1073" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1073" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="695.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1163" y="1073" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1073" width="120" height="23" fill="rgb(255,188,0)"/>
+<text x="815.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+27%</text>
+<rect x="1283" y="1073" width="120" height="23" fill="rgb(255,245,0)"/>
+<text x="1343.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<rect x="875" y="1073" width="120" height="23" fill="rgb(255,52,0)"/>
+<text x="935.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+80%</text>
+<rect x="1403" y="1073" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="1463.0" y="1084.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<path d="M60 1027H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="1130.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >19  hvac ahu</text>
+<text x="385" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1096" width="48" height="23" fill="white"/>
+<text x="469.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1096" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="575.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1043" y="1096" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1096" width="120" height="23" fill="rgb(255,206,0)"/>
+<text x="695.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+20%</text>
+<rect x="1163" y="1096" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1096" width="120" height="23" fill="rgb(255,155,0)"/>
+<text x="815.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+40%</text>
+<rect x="1283" y="1096" width="120" height="23" fill="rgb(255,229,0)"/>
+<text x="1343.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<rect x="875" y="1096" width="120" height="23" fill="rgb(255,31,0)"/>
+<text x="935.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+88%</text>
+<rect x="1403" y="1096" width="120" height="23" fill="rgb(255,198,0)"/>
+<text x="1463.0" y="1107.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7</text>
+<text x="385" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1119" width="48" height="23" fill="white"/>
+<text x="469.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1119" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1119" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1119" width="120" height="23" fill="rgb(255,170,0)"/>
+<text x="695.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+33%</text>
+<rect x="1163" y="1119" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1119" width="120" height="23" fill="rgb(129,177,237)"/>
+<text x="815.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-44%</text>
+<rect x="1283" y="1119" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1343.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12</text>
+<rect x="875" y="1119" width="120" height="23" fill="#fff"/>
+<text x="935.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1403" y="1119" width="120" height="23" fill="#fff"/>
+<text x="1463.0" y="1130.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<text x="385" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1142" width="48" height="23" fill="white"/>
+<text x="469.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1142" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="575.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1043" y="1142" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1142" width="120" height="23" fill="rgb(255,206,0)"/>
+<text x="695.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+20%</text>
+<rect x="1163" y="1142" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1142" width="120" height="23" fill="rgb(255,155,0)"/>
+<text x="815.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+40%</text>
+<rect x="1283" y="1142" width="120" height="23" fill="rgb(255,229,0)"/>
+<text x="1343.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<rect x="875" y="1142" width="120" height="23" fill="rgb(255,31,0)"/>
+<text x="935.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+88%</text>
+<rect x="1403" y="1142" width="120" height="23" fill="rgb(255,198,0)"/>
+<text x="1463.0" y="1153.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7</text>
+<path d="M60 1096H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="1199.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >25  wind turbine</text>
+<text x="385" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1165" width="48" height="23" fill="white"/>
+<text x="469.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1165" width="120" height="23" fill="rgb(255,237,0)"/>
+<text x="575.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7%</text>
+<rect x="1043" y="1165" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1165" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="695.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+18%</text>
+<rect x="1163" y="1165" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1165" width="120" height="23" fill="rgb(255,173,0)"/>
+<text x="815.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+32%</text>
+<rect x="1283" y="1165" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1343.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+12</text>
+<rect x="875" y="1165" width="120" height="23" fill="rgb(255,134,0)"/>
+<text x="935.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+47%</text>
+<rect x="1403" y="1165" width="120" height="23" fill="rgb(255,191,0)"/>
+<text x="1463.0" y="1176.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<text x="385" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1188" width="48" height="23" fill="white"/>
+<text x="469.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1188" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="575.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1043" y="1188" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1188" width="120" height="23" fill="rgb(255,170,0)"/>
+<text x="695.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+33%</text>
+<rect x="1163" y="1188" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="1223.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<rect x="755" y="1188" width="120" height="23" fill="rgb(255,162,0)"/>
+<text x="815.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+36%</text>
+<rect x="1283" y="1188" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1343.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+12</text>
+<rect x="875" y="1188" width="120" height="23" fill="rgb(255,147,0)"/>
+<text x="935.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+43%</text>
+<rect x="1403" y="1188" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="1463.0" y="1199.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+6</text>
+<text x="385" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1211" width="48" height="23" fill="white"/>
+<text x="469.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1211" width="120" height="23" fill="rgb(255,237,0)"/>
+<text x="575.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7%</text>
+<rect x="1043" y="1211" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1211" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="695.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+18%</text>
+<rect x="1163" y="1211" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1211" width="120" height="23" fill="rgb(255,173,0)"/>
+<text x="815.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+32%</text>
+<rect x="1283" y="1211" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1343.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+12</text>
+<rect x="875" y="1211" width="120" height="23" fill="rgb(255,134,0)"/>
+<text x="935.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+47%</text>
+<rect x="1403" y="1211" width="120" height="23" fill="rgb(255,191,0)"/>
+<text x="1463.0" y="1222.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<path d="M60 1165H1523" stroke="#444" stroke-width="0.5"/>
+<text x="43" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 43 1406.5)">Reactive control</text>
+<text x="64" y="1268.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >02  tank level</text>
+<text x="385" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1234" width="48" height="23" fill="white"/>
+<text x="469.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1234" width="120" height="23" fill="rgb(170,203,251)"/>
+<text x="575.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-9%</text>
+<rect x="1043" y="1234" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1234" width="120" height="23" fill="rgb(255,198,0)"/>
+<text x="695.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+22%</text>
+<rect x="1163" y="1234" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1234" width="120" height="23" fill="#fff"/>
+<text x="815.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1283" y="1234" width="120" height="23" fill="#fff"/>
+<text x="1343.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="875" y="1234" width="120" height="23" fill="rgb(255,95,0)"/>
+<text x="935.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+63%</text>
+<rect x="1403" y="1234" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1463.0" y="1245.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<text x="385" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1257" width="48" height="23" fill="white"/>
+<text x="469.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1257" width="120" height="23" fill="rgb(255,129,0)"/>
+<text x="575.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+50%</text>
+<rect x="1043" y="1257" width="120" height="23" fill="rgb(255,196,0)"/>
+<text x="1103.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<rect x="635" y="1257" width="120" height="23" fill="rgb(255,206,0)"/>
+<text x="695.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+20%</text>
+<rect x="1163" y="1257" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1257" width="120" height="23" fill="rgb(118,170,234)"/>
+<text x="815.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-53%</text>
+<rect x="1283" y="1257" width="120" height="23" fill="rgb(132,179,238)"/>
+<text x="1343.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-32</text>
+<rect x="875" y="1257" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="935.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17%</text>
+<rect x="1403" y="1257" width="120" height="23" fill="rgb(175,207,253)"/>
+<text x="1463.0" y="1268.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<text x="385" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1280" width="48" height="23" fill="white"/>
+<text x="469.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1280" width="120" height="23" fill="rgb(170,203,251)"/>
+<text x="575.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-9%</text>
+<rect x="1043" y="1280" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1280" width="120" height="23" fill="rgb(255,198,0)"/>
+<text x="695.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+22%</text>
+<rect x="1163" y="1280" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1280" width="120" height="23" fill="#fff"/>
+<text x="815.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1283" y="1280" width="120" height="23" fill="#fff"/>
+<text x="1343.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="875" y="1280" width="120" height="23" fill="rgb(255,95,0)"/>
+<text x="935.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+63%</text>
+<rect x="1403" y="1280" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1463.0" y="1291.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<path d="M30 1234H1523" stroke="#444" stroke-width="1.2"/>
+<text x="64" y="1337.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >07  silo weighing</text>
+<text x="385" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1303" width="48" height="23" fill="white"/>
+<text x="469.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1303" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1303" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1303" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="695.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1163" y="1303" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1303" width="120" height="23" fill="#fff"/>
+<text x="815.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1283" y="1303" width="120" height="23" fill="#fff"/>
+<text x="1343.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="875" y="1303" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="935.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1403" y="1303" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1463.0" y="1314.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<text x="385" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1326" width="48" height="23" fill="white"/>
+<text x="469.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1326" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1326" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1326" width="120" height="23" fill="rgb(255,193,0)"/>
+<text x="695.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+25%</text>
+<rect x="1163" y="1326" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1326" width="120" height="23" fill="rgb(143,186,242)"/>
+<text x="815.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-33%</text>
+<rect x="1283" y="1326" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="1343.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17</text>
+<rect x="875" y="1326" width="120" height="23" fill="#fff"/>
+<text x="935.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1403" y="1326" width="120" height="23" fill="#fff"/>
+<text x="1463.0" y="1337.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<text x="385" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1349" width="48" height="23" fill="white"/>
+<text x="469.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1349" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1349" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1349" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="695.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1163" y="1349" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1349" width="120" height="23" fill="#fff"/>
+<text x="815.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1283" y="1349" width="120" height="23" fill="#fff"/>
+<text x="1343.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="875" y="1349" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="935.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1403" y="1349" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1463.0" y="1360.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<path d="M60 1303H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="1406.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >14  redundant pump</text>
+<text x="385" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1372" width="48" height="23" fill="white"/>
+<text x="469.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1372" width="120" height="23" fill="rgb(255,240,0)"/>
+<text x="575.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+6%</text>
+<rect x="1043" y="1372" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1372" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="695.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+18%</text>
+<rect x="1163" y="1372" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1372" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="815.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1283" y="1372" width="120" height="23" fill="rgb(255,229,0)"/>
+<text x="1343.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<rect x="875" y="1372" width="120" height="23" fill="rgb(255,157,0)"/>
+<text x="935.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+38%</text>
+<rect x="1403" y="1372" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1463.0" y="1383.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<text x="385" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1395" width="48" height="23" fill="white"/>
+<text x="469.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1395" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1395" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1395" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="695.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+17%</text>
+<rect x="1163" y="1395" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1395" width="120" height="23" fill="rgb(145,187,243)"/>
+<text x="815.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-31%</text>
+<rect x="1283" y="1395" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="1343.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17</text>
+<rect x="875" y="1395" width="120" height="23" fill="#fff"/>
+<text x="935.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1403" y="1395" width="120" height="23" fill="#fff"/>
+<text x="1463.0" y="1406.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<text x="385" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1418" width="48" height="23" fill="white"/>
+<text x="469.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1418" width="120" height="23" fill="rgb(255,240,0)"/>
+<text x="575.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+6%</text>
+<rect x="1043" y="1418" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1418" width="120" height="23" fill="rgb(255,209,0)"/>
+<text x="695.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+18%</text>
+<rect x="1163" y="1418" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1418" width="120" height="23" fill="rgb(255,183,0)"/>
+<text x="815.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+29%</text>
+<rect x="1283" y="1418" width="120" height="23" fill="rgb(255,229,0)"/>
+<text x="1343.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8</text>
+<rect x="875" y="1418" width="120" height="23" fill="rgb(255,157,0)"/>
+<text x="935.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+38%</text>
+<rect x="1403" y="1418" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1463.0" y="1429.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<path d="M60 1372H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="1475.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >16  oil separator</text>
+<text x="385" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1441" width="48" height="23" fill="white"/>
+<text x="469.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1441" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="575.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-27%</text>
+<rect x="1043" y="1441" width="120" height="23" fill="rgb(135,180,239)"/>
+<text x="1103.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="635" y="1441" width="120" height="23" fill="rgb(173,205,253)"/>
+<text x="695.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7%</text>
+<rect x="1163" y="1441" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1223.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="755" y="1441" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="815.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21%</text>
+<rect x="1283" y="1441" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1343.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12</text>
+<rect x="875" y="1441" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="935.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-16%</text>
+<rect x="1403" y="1441" width="120" height="23" fill="rgb(167,202,251)"/>
+<text x="1463.0" y="1452.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4</text>
+<text x="385" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1464" width="48" height="23" fill="white"/>
+<text x="469.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1464" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1464" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1464" width="120" height="23" fill="rgb(255,198,0)"/>
+<text x="695.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+22%</text>
+<rect x="1163" y="1464" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1464" width="120" height="23" fill="rgb(142,185,242)"/>
+<text x="815.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-33%</text>
+<rect x="1283" y="1464" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="1343.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17</text>
+<rect x="875" y="1464" width="120" height="23" fill="#fff"/>
+<text x="935.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1403" y="1464" width="120" height="23" fill="#fff"/>
+<text x="1463.0" y="1475.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<text x="385" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1487" width="48" height="23" fill="white"/>
+<text x="469.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1487" width="120" height="23" fill="rgb(175,207,253)"/>
+<text x="575.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5%</text>
+<rect x="1043" y="1487" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1487" width="120" height="23" fill="#fff"/>
+<text x="695.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1163" y="1487" width="120" height="23" fill="#fff"/>
+<text x="1223.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="755" y="1487" width="120" height="23" fill="rgb(255,224,0)"/>
+<text x="815.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+12%</text>
+<rect x="1283" y="1487" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1343.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+7</text>
+<rect x="875" y="1487" width="120" height="23" fill="rgb(255,206,0)"/>
+<text x="935.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+20%</text>
+<rect x="1403" y="1487" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1463.0" y="1498.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<path d="M60 1441H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="1544.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >17  high speed counter</text>
+<text x="385" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1510" width="48" height="23" fill="white"/>
+<text x="469.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1510" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="575.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17%</text>
+<rect x="1043" y="1510" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1510" width="120" height="23" fill="rgb(255,206,0)"/>
+<text x="695.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+20%</text>
+<rect x="1163" y="1510" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1223.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="755" y="1510" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="815.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23%</text>
+<rect x="1283" y="1510" width="120" height="23" fill="rgb(177,208,254)"/>
+<text x="1343.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="875" y="1510" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="935.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1403" y="1510" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1463.0" y="1521.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<text x="385" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1533" width="48" height="23" fill="white"/>
+<text x="469.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1533" width="120" height="23" fill="#fff"/>
+<text x="575.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1043" y="1533" width="120" height="23" fill="#fff"/>
+<text x="1103.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="635" y="1533" width="120" height="23" fill="rgb(255,170,0)"/>
+<text x="695.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+33%</text>
+<rect x="1163" y="1533" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1223.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+2</text>
+<rect x="755" y="1533" width="120" height="23" fill="rgb(129,177,237)"/>
+<text x="815.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-44%</text>
+<rect x="1283" y="1533" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1343.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-12</text>
+<rect x="875" y="1533" width="120" height="23" fill="#fff"/>
+<text x="935.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1403" y="1533" width="120" height="23" fill="#fff"/>
+<text x="1463.0" y="1544.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<text x="385" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1556" width="48" height="23" fill="white"/>
+<text x="469.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1556" width="120" height="23" fill="rgb(164,199,249)"/>
+<text x="575.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14%</text>
+<rect x="1043" y="1556" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1556" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="695.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+17%</text>
+<rect x="1163" y="1556" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1223.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="755" y="1556" width="120" height="23" fill="rgb(165,200,250)"/>
+<text x="815.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-13%</text>
+<rect x="1283" y="1556" width="120" height="23" fill="rgb(178,208,254)"/>
+<text x="1343.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="875" y="1556" width="120" height="23" fill="#fff"/>
+<text x="935.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1403" y="1556" width="120" height="23" fill="#fff"/>
+<text x="1463.0" y="1567.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<path d="M60 1510H1523" stroke="#444" stroke-width="0.5"/>
+<text x="43" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 43 1682.5)">Interlock</text>
+<text x="64" y="1613.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >05  automated gate</text>
+<text x="385" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1579" width="48" height="23" fill="white"/>
+<text x="469.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1579" width="120" height="23" fill="rgb(170,203,251)"/>
+<text x="575.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10%</text>
+<rect x="1043" y="1579" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1103.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="635" y="1579" width="120" height="23" fill="#fff"/>
+<text x="695.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1163" y="1579" width="120" height="23" fill="#fff"/>
+<text x="1223.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="755" y="1579" width="120" height="23" fill="rgb(160,197,248)"/>
+<text x="815.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17%</text>
+<rect x="1283" y="1579" width="120" height="23" fill="rgb(168,202,251)"/>
+<text x="1343.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<rect x="875" y="1579" width="120" height="23" fill="rgb(147,189,244)"/>
+<text x="935.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-29%</text>
+<rect x="1403" y="1579" width="120" height="23" fill="rgb(151,191,245)"/>
+<text x="1463.0" y="1590.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<text x="385" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1602" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="1602" width="120" height="23" fill="rgb(172,205,252)"/>
+<text x="575.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7%</text>
+<rect x="1043" y="1602" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1602" width="120" height="23" fill="rgb(168,202,251)"/>
+<text x="695.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11%</text>
+<rect x="1163" y="1602" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1223.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="755" y="1602" width="120" height="23" fill="rgb(122,172,235)"/>
+<text x="815.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-51%</text>
+<rect x="1283" y="1602" width="120" height="23" fill="rgb(114,167,232)"/>
+<text x="1343.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-44</text>
+<rect x="875" y="1602" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="935.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-27%</text>
+<rect x="1403" y="1602" width="120" height="23" fill="rgb(159,196,248)"/>
+<text x="1463.0" y="1613.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<text x="385" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1625" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="1625" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="575.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-25%</text>
+<rect x="1043" y="1625" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1103.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="635" y="1625" width="120" height="23" fill="rgb(164,199,249)"/>
+<text x="695.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14%</text>
+<rect x="1163" y="1625" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="1625" width="120" height="23" fill="rgb(124,174,236)"/>
+<text x="815.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-49%</text>
+<rect x="1283" y="1625" width="120" height="23" fill="rgb(146,188,243)"/>
+<text x="1343.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23</text>
+<rect x="875" y="1625" width="120" height="23" fill="rgb(85,148,222)"/>
+<text x="935.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-82%</text>
+<rect x="1403" y="1625" width="120" height="23" fill="rgb(89,151,223)"/>
+<text x="1463.0" y="1636.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23</text>
+<path d="M4 1579H1523" stroke="#444" stroke-width="1.8"/>
+<text x="64" y="1682.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >15  escalator control</text>
+<text x="385" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1648" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="1648" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="575.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1043" y="1648" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="1648" width="120" height="23" fill="rgb(158,196,247)"/>
+<text x="695.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-20%</text>
+<rect x="1163" y="1648" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1223.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="755" y="1648" width="120" height="23" fill="rgb(120,171,234)"/>
+<text x="815.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-53%</text>
+<rect x="1283" y="1648" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="1343.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-18</text>
+<rect x="875" y="1648" width="120" height="23" fill="rgb(109,164,230)"/>
+<text x="935.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-62%</text>
+<rect x="1403" y="1648" width="120" height="23" fill="rgb(151,191,245)"/>
+<text x="1463.0" y="1659.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<text x="385" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1671" width="48" height="23" fill="white"/>
+<text x="469.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1671" width="120" height="23" fill="rgb(172,205,252)"/>
+<text x="575.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8%</text>
+<rect x="1043" y="1671" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1103.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="635" y="1671" width="120" height="23" fill="rgb(255,237,0)"/>
+<text x="695.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8%</text>
+<rect x="1163" y="1671" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1223.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="755" y="1671" width="120" height="23" fill="rgb(141,184,241)"/>
+<text x="815.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-34%</text>
+<rect x="1283" y="1671" width="120" height="23" fill="rgb(149,190,244)"/>
+<text x="1343.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21</text>
+<rect x="875" y="1671" width="120" height="23" fill="rgb(168,202,251)"/>
+<text x="935.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11%</text>
+<rect x="1403" y="1671" width="120" height="23" fill="rgb(175,207,253)"/>
+<text x="1463.0" y="1682.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<text x="385" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1694" width="48" height="23" fill="rgb(180,210,255)"/>
+<text x="469.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >1</text>
+<rect x="515" y="1694" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="575.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1043" y="1694" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="1694" width="120" height="23" fill="rgb(170,203,251)"/>
+<text x="695.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10%</text>
+<rect x="1163" y="1694" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1223.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="755" y="1694" width="120" height="23" fill="rgb(123,173,235)"/>
+<text x="815.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-50%</text>
+<rect x="1283" y="1694" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="1343.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-17</text>
+<rect x="875" y="1694" width="120" height="23" fill="rgb(109,164,230)"/>
+<text x="935.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-62%</text>
+<rect x="1403" y="1694" width="120" height="23" fill="rgb(151,191,245)"/>
+<text x="1463.0" y="1705.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-8</text>
+<path d="M60 1648H1523" stroke="#444" stroke-width="0.5"/>
+<text x="64" y="1751.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >22  fire alarm</text>
+<text x="385" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1717" width="48" height="23" fill="white"/>
+<text x="469.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1717" width="120" height="23" fill="rgb(139,183,241)"/>
+<text x="575.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1043" y="1717" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1103.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="635" y="1717" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="695.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21%</text>
+<rect x="1163" y="1717" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="1717" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="815.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23%</text>
+<rect x="1283" y="1717" width="120" height="23" fill="rgb(172,205,252)"/>
+<text x="1343.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="875" y="1717" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="935.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-38%</text>
+<rect x="1403" y="1717" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1463.0" y="1728.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<text x="385" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1740" width="48" height="23" fill="white"/>
+<text x="469.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1740" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="575.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11%</text>
+<rect x="1043" y="1740" width="120" height="23" fill="rgb(255,255,0)"/>
+<text x="1103.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+1</text>
+<rect x="635" y="1740" width="120" height="23" fill="rgb(255,180,0)"/>
+<text x="695.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+30%</text>
+<rect x="1163" y="1740" width="120" height="23" fill="rgb(255,214,0)"/>
+<text x="1223.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<rect x="755" y="1740" width="120" height="23" fill="rgb(255,160,0)"/>
+<text x="815.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+38%</text>
+<rect x="1283" y="1740" width="120" height="23" fill="rgb(255,227,0)"/>
+<text x="1343.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+9</text>
+<rect x="875" y="1740" width="120" height="23" fill="rgb(255,139,0)"/>
+<text x="935.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+45%</text>
+<rect x="1403" y="1740" width="120" height="23" fill="rgb(255,216,0)"/>
+<text x="1463.0" y="1751.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+5</text>
+<text x="385" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1763" width="48" height="23" fill="white"/>
+<text x="469.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<rect x="515" y="1763" width="120" height="23" fill="rgb(139,183,241)"/>
+<text x="575.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-36%</text>
+<rect x="1043" y="1763" width="120" height="23" fill="rgb(144,187,242)"/>
+<text x="1103.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<rect x="635" y="1763" width="120" height="23" fill="rgb(156,194,247)"/>
+<text x="695.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-21%</text>
+<rect x="1163" y="1763" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1223.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="755" y="1763" width="120" height="23" fill="rgb(153,193,246)"/>
+<text x="815.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-23%</text>
+<rect x="1283" y="1763" width="120" height="23" fill="rgb(172,205,252)"/>
+<text x="1343.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-6</text>
+<rect x="875" y="1763" width="120" height="23" fill="rgb(136,181,240)"/>
+<text x="935.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-38%</text>
+<rect x="1403" y="1763" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1463.0" y="1774.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<path d="M60 1717H1523" stroke="#444" stroke-width="0.5"/>
+<text x="43" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" transform="rotate(-90 43 1820.5)">Queue</text>
+<text x="64" y="1820.5" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#000" >18  elevator control</text>
+<text x="385" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >IG-Q</text>
+<rect x="445" y="1786" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="1786" width="120" height="23" fill="rgb(152,192,245)"/>
+<text x="575.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-24%</text>
+<rect x="1043" y="1786" width="120" height="23" fill="rgb(127,175,236)"/>
+<text x="1103.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-7</text>
+<rect x="635" y="1786" width="120" height="23" fill="#fff"/>
+<text x="695.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0%</text>
+<rect x="1163" y="1786" width="120" height="23" fill="#fff"/>
+<text x="1223.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+0</text>
+<rect x="755" y="1786" width="120" height="23" fill="rgb(255,0,0)"/>
+<text x="815.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+121%</text>
+<rect x="1283" y="1786" width="120" height="23" fill="rgb(255,139,0)"/>
+<text x="1343.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+35</text>
+<rect x="875" y="1786" width="120" height="23" fill="rgb(165,200,250)"/>
+<text x="935.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-14%</text>
+<rect x="1403" y="1786" width="120" height="23" fill="rgb(163,199,249)"/>
+<text x="1463.0" y="1797.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5</text>
+<text x="385" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-Q</text>
+<rect x="445" y="1809" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="1809" width="120" height="23" fill="rgb(168,202,251)"/>
+<text x="575.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-11%</text>
+<rect x="1043" y="1809" width="120" height="23" fill="rgb(171,204,252)"/>
+<text x="1103.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-2</text>
+<rect x="635" y="1809" width="120" height="23" fill="rgb(255,193,0)"/>
+<text x="695.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+25%</text>
+<rect x="1163" y="1809" width="120" height="23" fill="rgb(255,196,0)"/>
+<text x="1223.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+4</text>
+<rect x="755" y="1809" width="120" height="23" fill="rgb(255,201,0)"/>
+<text x="815.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+22%</text>
+<rect x="1283" y="1809" width="120" height="23" fill="rgb(255,219,0)"/>
+<text x="1343.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+11</text>
+<rect x="875" y="1809" width="120" height="23" fill="rgb(175,207,253)"/>
+<text x="935.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-5%</text>
+<rect x="1403" y="1809" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1463.0" y="1820.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<text x="385" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >DG-G</text>
+<rect x="445" y="1832" width="48" height="23" fill="rgb(142,185,242)"/>
+<text x="469.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >2</text>
+<rect x="515" y="1832" width="120" height="23" fill="rgb(168,202,251)"/>
+<text x="575.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-10%</text>
+<rect x="1043" y="1832" width="120" height="23" fill="rgb(161,198,249)"/>
+<text x="1103.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-3</text>
+<rect x="635" y="1832" width="120" height="23" fill="rgb(177,208,254)"/>
+<text x="695.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-4%</text>
+<rect x="1163" y="1832" width="120" height="23" fill="rgb(180,210,255)"/>
+<text x="1223.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >-1</text>
+<rect x="755" y="1832" width="120" height="23" fill="rgb(255,0,0)"/>
+<text x="815.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+214%</text>
+<rect x="1283" y="1832" width="120" height="23" fill="rgb(255,49,0)"/>
+<text x="1343.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+62</text>
+<rect x="875" y="1832" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="935.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+8%</text>
+<rect x="1403" y="1832" width="120" height="23" fill="rgb(255,234,0)"/>
+<text x="1463.0" y="1843.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#000" >+3</text>
+<path d="M30 1786H1523" stroke="#444" stroke-width="1.2"/>
+<path d="M4 1855H1523" stroke="#444"/>
+<rect x="515" y="1880" width="2" height="12" fill="rgb(65,135,215)"/>
+<rect x="517" y="1880" width="2" height="12" fill="rgb(66,136,215)"/>
+<rect x="519" y="1880" width="2" height="12" fill="rgb(67,137,216)"/>
+<rect x="521" y="1880" width="2" height="12" fill="rgb(68,137,216)"/>
+<rect x="523" y="1880" width="2" height="12" fill="rgb(70,138,217)"/>
+<rect x="525" y="1880" width="2" height="12" fill="rgb(71,139,217)"/>
+<rect x="527" y="1880" width="2" height="12" fill="rgb(72,140,217)"/>
+<rect x="529" y="1880" width="2" height="12" fill="rgb(73,140,218)"/>
+<rect x="531" y="1880" width="2" height="12" fill="rgb(74,141,218)"/>
+<rect x="533" y="1880" width="2" height="12" fill="rgb(75,142,219)"/>
+<rect x="535" y="1880" width="2" height="12" fill="rgb(77,143,219)"/>
+<rect x="537" y="1880" width="2" height="12" fill="rgb(78,143,219)"/>
+<rect x="539" y="1880" width="2" height="12" fill="rgb(79,144,220)"/>
+<rect x="541" y="1880" width="2" height="12" fill="rgb(80,145,220)"/>
+<rect x="543" y="1880" width="2" height="12" fill="rgb(81,146,221)"/>
+<rect x="545" y="1880" width="2" height="12" fill="rgb(82,146,221)"/>
+<rect x="547" y="1880" width="2" height="12" fill="rgb(84,147,221)"/>
+<rect x="549" y="1880" width="2" height="12" fill="rgb(85,148,222)"/>
+<rect x="551" y="1880" width="2" height="12" fill="rgb(86,149,222)"/>
+<rect x="553" y="1880" width="2" height="12" fill="rgb(87,149,223)"/>
+<rect x="555" y="1880" width="2" height="12" fill="rgb(88,150,223)"/>
+<rect x="557" y="1880" width="2" height="12" fill="rgb(89,151,223)"/>
+<rect x="559" y="1880" width="2" height="12" fill="rgb(91,152,224)"/>
+<rect x="561" y="1880" width="2" height="12" fill="rgb(92,152,224)"/>
+<rect x="563" y="1880" width="2" height="12" fill="rgb(93,153,225)"/>
+<rect x="565" y="1880" width="2" height="12" fill="rgb(94,154,225)"/>
+<rect x="567" y="1880" width="2" height="12" fill="rgb(95,155,226)"/>
+<rect x="569" y="1880" width="2" height="12" fill="rgb(96,155,226)"/>
+<rect x="571" y="1880" width="2" height="12" fill="rgb(98,156,226)"/>
+<rect x="573" y="1880" width="2" height="12" fill="rgb(99,157,227)"/>
+<rect x="575" y="1880" width="2" height="12" fill="rgb(100,158,227)"/>
+<rect x="577" y="1880" width="2" height="12" fill="rgb(101,158,228)"/>
+<rect x="579" y="1880" width="2" height="12" fill="rgb(102,159,228)"/>
+<rect x="581" y="1880" width="2" height="12" fill="rgb(103,160,228)"/>
+<rect x="583" y="1880" width="2" height="12" fill="rgb(104,161,229)"/>
+<rect x="585" y="1880" width="2" height="12" fill="rgb(106,162,229)"/>
+<rect x="587" y="1880" width="2" height="12" fill="rgb(107,162,230)"/>
+<rect x="589" y="1880" width="2" height="12" fill="rgb(108,163,230)"/>
+<rect x="591" y="1880" width="2" height="12" fill="rgb(109,164,230)"/>
+<rect x="593" y="1880" width="2" height="12" fill="rgb(110,165,231)"/>
+<rect x="595" y="1880" width="2" height="12" fill="rgb(111,165,231)"/>
+<rect x="597" y="1880" width="2" height="12" fill="rgb(113,166,232)"/>
+<rect x="599" y="1880" width="2" height="12" fill="rgb(114,167,232)"/>
+<rect x="601" y="1880" width="2" height="12" fill="rgb(115,168,232)"/>
+<rect x="603" y="1880" width="2" height="12" fill="rgb(116,168,233)"/>
+<rect x="605" y="1880" width="2" height="12" fill="rgb(117,169,233)"/>
+<rect x="607" y="1880" width="2" height="12" fill="rgb(118,170,234)"/>
+<rect x="609" y="1880" width="2" height="12" fill="rgb(120,171,234)"/>
+<rect x="611" y="1880" width="2" height="12" fill="rgb(121,171,234)"/>
+<rect x="613" y="1880" width="2" height="12" fill="rgb(122,172,235)"/>
+<rect x="615" y="1880" width="2" height="12" fill="rgb(123,173,235)"/>
+<rect x="617" y="1880" width="2" height="12" fill="rgb(124,174,236)"/>
+<rect x="619" y="1880" width="2" height="12" fill="rgb(125,174,236)"/>
+<rect x="621" y="1880" width="2" height="12" fill="rgb(127,175,236)"/>
+<rect x="623" y="1880" width="2" height="12" fill="rgb(128,176,237)"/>
+<rect x="625" y="1880" width="2" height="12" fill="rgb(129,177,237)"/>
+<rect x="627" y="1880" width="2" height="12" fill="rgb(130,177,238)"/>
+<rect x="629" y="1880" width="2" height="12" fill="rgb(131,178,238)"/>
+<rect x="631" y="1880" width="2" height="12" fill="rgb(132,179,238)"/>
+<rect x="633" y="1880" width="2" height="12" fill="rgb(134,180,239)"/>
+<rect x="635" y="1880" width="2" height="12" fill="rgb(135,180,239)"/>
+<rect x="637" y="1880" width="2" height="12" fill="rgb(136,181,240)"/>
+<rect x="639" y="1880" width="2" height="12" fill="rgb(137,182,240)"/>
+<rect x="641" y="1880" width="2" height="12" fill="rgb(138,183,240)"/>
+<rect x="643" y="1880" width="2" height="12" fill="rgb(139,183,241)"/>
+<rect x="645" y="1880" width="2" height="12" fill="rgb(141,184,241)"/>
+<rect x="647" y="1880" width="2" height="12" fill="rgb(142,185,242)"/>
+<rect x="649" y="1880" width="2" height="12" fill="rgb(143,186,242)"/>
+<rect x="651" y="1880" width="2" height="12" fill="rgb(144,187,242)"/>
+<rect x="653" y="1880" width="2" height="12" fill="rgb(145,187,243)"/>
+<rect x="655" y="1880" width="2" height="12" fill="rgb(146,188,243)"/>
+<rect x="657" y="1880" width="2" height="12" fill="rgb(147,189,244)"/>
+<rect x="659" y="1880" width="2" height="12" fill="rgb(149,190,244)"/>
+<rect x="661" y="1880" width="2" height="12" fill="rgb(150,190,244)"/>
+<rect x="663" y="1880" width="2" height="12" fill="rgb(151,191,245)"/>
+<rect x="665" y="1880" width="2" height="12" fill="rgb(152,192,245)"/>
+<rect x="667" y="1880" width="2" height="12" fill="rgb(153,193,246)"/>
+<rect x="669" y="1880" width="2" height="12" fill="rgb(154,193,246)"/>
+<rect x="671" y="1880" width="2" height="12" fill="rgb(156,194,247)"/>
+<rect x="673" y="1880" width="2" height="12" fill="rgb(157,195,247)"/>
+<rect x="675" y="1880" width="2" height="12" fill="rgb(158,196,247)"/>
+<rect x="677" y="1880" width="2" height="12" fill="rgb(159,196,248)"/>
+<rect x="679" y="1880" width="2" height="12" fill="rgb(160,197,248)"/>
+<rect x="681" y="1880" width="2" height="12" fill="rgb(161,198,249)"/>
+<rect x="683" y="1880" width="2" height="12" fill="rgb(163,199,249)"/>
+<rect x="685" y="1880" width="2" height="12" fill="rgb(164,199,249)"/>
+<rect x="687" y="1880" width="2" height="12" fill="rgb(165,200,250)"/>
+<rect x="689" y="1880" width="2" height="12" fill="rgb(166,201,250)"/>
+<rect x="691" y="1880" width="2" height="12" fill="rgb(167,202,251)"/>
+<rect x="693" y="1880" width="2" height="12" fill="rgb(168,202,251)"/>
+<rect x="695" y="1880" width="2" height="12" fill="rgb(170,203,251)"/>
+<rect x="697" y="1880" width="2" height="12" fill="rgb(171,204,252)"/>
+<rect x="699" y="1880" width="2" height="12" fill="rgb(172,205,252)"/>
+<rect x="701" y="1880" width="2" height="12" fill="rgb(173,205,253)"/>
+<rect x="703" y="1880" width="2" height="12" fill="rgb(174,206,253)"/>
+<rect x="705" y="1880" width="2" height="12" fill="rgb(175,207,253)"/>
+<rect x="707" y="1880" width="2" height="12" fill="rgb(177,208,254)"/>
+<rect x="709" y="1880" width="2" height="12" fill="rgb(178,208,254)"/>
+<rect x="711" y="1880" width="2" height="12" fill="rgb(179,209,255)"/>
+<rect x="713" y="1880" width="2" height="12" fill="rgb(180,210,255)"/>
+<rect x="715" y="1880" width="2" height="12" fill="#fff"/>
+<rect x="717" y="1880" width="2" height="12" fill="rgb(255,255,0)"/>
+<rect x="719" y="1880" width="2" height="12" fill="rgb(255,252,0)"/>
+<rect x="721" y="1880" width="2" height="12" fill="rgb(255,250,0)"/>
+<rect x="723" y="1880" width="2" height="12" fill="rgb(255,247,0)"/>
+<rect x="725" y="1880" width="2" height="12" fill="rgb(255,245,0)"/>
+<rect x="727" y="1880" width="2" height="12" fill="rgb(255,242,0)"/>
+<rect x="729" y="1880" width="2" height="12" fill="rgb(255,240,0)"/>
+<rect x="731" y="1880" width="2" height="12" fill="rgb(255,237,0)"/>
+<rect x="733" y="1880" width="2" height="12" fill="rgb(255,234,0)"/>
+<rect x="735" y="1880" width="2" height="12" fill="rgb(255,232,0)"/>
+<rect x="737" y="1880" width="2" height="12" fill="rgb(255,229,0)"/>
+<rect x="739" y="1880" width="2" height="12" fill="rgb(255,227,0)"/>
+<rect x="741" y="1880" width="2" height="12" fill="rgb(255,224,0)"/>
+<rect x="743" y="1880" width="2" height="12" fill="rgb(255,222,0)"/>
+<rect x="745" y="1880" width="2" height="12" fill="rgb(255,219,0)"/>
+<rect x="747" y="1880" width="2" height="12" fill="rgb(255,216,0)"/>
+<rect x="749" y="1880" width="2" height="12" fill="rgb(255,214,0)"/>
+<rect x="751" y="1880" width="2" height="12" fill="rgb(255,211,0)"/>
+<rect x="753" y="1880" width="2" height="12" fill="rgb(255,209,0)"/>
+<rect x="755" y="1880" width="2" height="12" fill="rgb(255,206,0)"/>
+<rect x="757" y="1880" width="2" height="12" fill="rgb(255,203,0)"/>
+<rect x="759" y="1880" width="2" height="12" fill="rgb(255,201,0)"/>
+<rect x="761" y="1880" width="2" height="12" fill="rgb(255,198,0)"/>
+<rect x="763" y="1880" width="2" height="12" fill="rgb(255,196,0)"/>
+<rect x="765" y="1880" width="2" height="12" fill="rgb(255,193,0)"/>
+<rect x="767" y="1880" width="2" height="12" fill="rgb(255,191,0)"/>
+<rect x="769" y="1880" width="2" height="12" fill="rgb(255,188,0)"/>
+<rect x="771" y="1880" width="2" height="12" fill="rgb(255,185,0)"/>
+<rect x="773" y="1880" width="2" height="12" fill="rgb(255,183,0)"/>
+<rect x="775" y="1880" width="2" height="12" fill="rgb(255,180,0)"/>
+<rect x="777" y="1880" width="2" height="12" fill="rgb(255,178,0)"/>
+<rect x="779" y="1880" width="2" height="12" fill="rgb(255,175,0)"/>
+<rect x="781" y="1880" width="2" height="12" fill="rgb(255,173,0)"/>
+<rect x="783" y="1880" width="2" height="12" fill="rgb(255,170,0)"/>
+<rect x="785" y="1880" width="2" height="12" fill="rgb(255,167,0)"/>
+<rect x="787" y="1880" width="2" height="12" fill="rgb(255,165,0)"/>
+<rect x="789" y="1880" width="2" height="12" fill="rgb(255,162,0)"/>
+<rect x="791" y="1880" width="2" height="12" fill="rgb(255,160,0)"/>
+<rect x="793" y="1880" width="2" height="12" fill="rgb(255,157,0)"/>
+<rect x="795" y="1880" width="2" height="12" fill="rgb(255,155,0)"/>
+<rect x="797" y="1880" width="2" height="12" fill="rgb(255,152,0)"/>
+<rect x="799" y="1880" width="2" height="12" fill="rgb(255,149,0)"/>
+<rect x="801" y="1880" width="2" height="12" fill="rgb(255,147,0)"/>
+<rect x="803" y="1880" width="2" height="12" fill="rgb(255,144,0)"/>
+<rect x="805" y="1880" width="2" height="12" fill="rgb(255,142,0)"/>
+<rect x="807" y="1880" width="2" height="12" fill="rgb(255,139,0)"/>
+<rect x="809" y="1880" width="2" height="12" fill="rgb(255,137,0)"/>
+<rect x="811" y="1880" width="2" height="12" fill="rgb(255,134,0)"/>
+<rect x="813" y="1880" width="2" height="12" fill="rgb(255,131,0)"/>
+<rect x="815" y="1880" width="2" height="12" fill="rgb(255,129,0)"/>
+<rect x="817" y="1880" width="2" height="12" fill="rgb(255,126,0)"/>
+<rect x="819" y="1880" width="2" height="12" fill="rgb(255,124,0)"/>
+<rect x="821" y="1880" width="2" height="12" fill="rgb(255,121,0)"/>
+<rect x="823" y="1880" width="2" height="12" fill="rgb(255,118,0)"/>
+<rect x="825" y="1880" width="2" height="12" fill="rgb(255,116,0)"/>
+<rect x="827" y="1880" width="2" height="12" fill="rgb(255,113,0)"/>
+<rect x="829" y="1880" width="2" height="12" fill="rgb(255,111,0)"/>
+<rect x="831" y="1880" width="2" height="12" fill="rgb(255,108,0)"/>
+<rect x="833" y="1880" width="2" height="12" fill="rgb(255,106,0)"/>
+<rect x="835" y="1880" width="2" height="12" fill="rgb(255,103,0)"/>
+<rect x="837" y="1880" width="2" height="12" fill="rgb(255,100,0)"/>
+<rect x="839" y="1880" width="2" height="12" fill="rgb(255,98,0)"/>
+<rect x="841" y="1880" width="2" height="12" fill="rgb(255,95,0)"/>
+<rect x="843" y="1880" width="2" height="12" fill="rgb(255,93,0)"/>
+<rect x="845" y="1880" width="2" height="12" fill="rgb(255,90,0)"/>
+<rect x="847" y="1880" width="2" height="12" fill="rgb(255,88,0)"/>
+<rect x="849" y="1880" width="2" height="12" fill="rgb(255,85,0)"/>
+<rect x="851" y="1880" width="2" height="12" fill="rgb(255,82,0)"/>
+<rect x="853" y="1880" width="2" height="12" fill="rgb(255,80,0)"/>
+<rect x="855" y="1880" width="2" height="12" fill="rgb(255,77,0)"/>
+<rect x="857" y="1880" width="2" height="12" fill="rgb(255,75,0)"/>
+<rect x="859" y="1880" width="2" height="12" fill="rgb(255,72,0)"/>
+<rect x="861" y="1880" width="2" height="12" fill="rgb(255,70,0)"/>
+<rect x="863" y="1880" width="2" height="12" fill="rgb(255,67,0)"/>
+<rect x="865" y="1880" width="2" height="12" fill="rgb(255,64,0)"/>
+<rect x="867" y="1880" width="2" height="12" fill="rgb(255,62,0)"/>
+<rect x="869" y="1880" width="2" height="12" fill="rgb(255,59,0)"/>
+<rect x="871" y="1880" width="2" height="12" fill="rgb(255,57,0)"/>
+<rect x="873" y="1880" width="2" height="12" fill="rgb(255,54,0)"/>
+<rect x="875" y="1880" width="2" height="12" fill="rgb(255,52,0)"/>
+<rect x="877" y="1880" width="2" height="12" fill="rgb(255,49,0)"/>
+<rect x="879" y="1880" width="2" height="12" fill="rgb(255,46,0)"/>
+<rect x="881" y="1880" width="2" height="12" fill="rgb(255,44,0)"/>
+<rect x="883" y="1880" width="2" height="12" fill="rgb(255,41,0)"/>
+<rect x="885" y="1880" width="2" height="12" fill="rgb(255,39,0)"/>
+<rect x="887" y="1880" width="2" height="12" fill="rgb(255,36,0)"/>
+<rect x="889" y="1880" width="2" height="12" fill="rgb(255,33,0)"/>
+<rect x="891" y="1880" width="2" height="12" fill="rgb(255,31,0)"/>
+<rect x="893" y="1880" width="2" height="12" fill="rgb(255,28,0)"/>
+<rect x="895" y="1880" width="2" height="12" fill="rgb(255,26,0)"/>
+<rect x="897" y="1880" width="2" height="12" fill="rgb(255,23,0)"/>
+<rect x="899" y="1880" width="2" height="12" fill="rgb(255,21,0)"/>
+<rect x="901" y="1880" width="2" height="12" fill="rgb(255,18,0)"/>
+<rect x="903" y="1880" width="2" height="12" fill="rgb(255,15,0)"/>
+<rect x="905" y="1880" width="2" height="12" fill="rgb(255,13,0)"/>
+<rect x="907" y="1880" width="2" height="12" fill="rgb(255,10,0)"/>
+<rect x="909" y="1880" width="2" height="12" fill="rgb(255,8,0)"/>
+<rect x="911" y="1880" width="2" height="12" fill="rgb(255,5,0)"/>
+<rect x="913" y="1880" width="2" height="12" fill="rgb(255,3,0)"/>
+<rect x="915" y="1880" width="2" height="12" fill="rgb(255,0,0)"/>
+<text x="515" y="1909" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#000" >-100%</text>
+<text x="715" y="1909" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#000" >0</text>
+<text x="915" y="1909" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#000" >+100%</text>
+<text x="1043" y="1890" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#000" >Absolute colors scaled within each metric column.</text>
+<text x="64" y="1937" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#000" >Negative favors coroutines; zero is white; positive is yellow to red. Relative colors capped at ±100%.</text>
+<text x="64" y="1961" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#000" >clang-tidy ignores macros. Gray / n/a: zero baseline. Waits: implemented normal path; excludes triggers, scan yields and faults.</text>
+</g></svg>

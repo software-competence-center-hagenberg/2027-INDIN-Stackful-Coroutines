@@ -17,8 +17,7 @@ Asymmetric coroutine library for C using recursive stack frames and `setjmp`/`lo
 
 ## Architecture
 
-The library uses a **recursive stack-building approach** (following
-Beddow 1991 and Kofoed 1995):
+The library uses a **recursive stack-building approach** (following Beddow 1991 and Kofoed 1995):
 
 1. Pool created with configurable coroutine count and stack size per coroutine
 2. `sp_co_start` recursively calls a function N times (N = capacity)
@@ -68,9 +67,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-For a specific architecture, use the matching vcvars script first
-(`vcvars32.bat`, `vcvars64.bat`, or `vcvarsamd64_arm64.bat`) and reuse the
-same commands. Alternatively, with the Visual Studio multi-config generator:
+For a specific architecture, use the matching vcvars script first (`vcvars32.bat`, `vcvars64.bat`, or `vcvarsamd64_arm64.bat`) and reuse the same commands. Alternatively, with the Visual Studio multi-config generator:
 
 ```bat
 cmake -S . -B build -A x64                :: -A Win32 / x64 / ARM64
@@ -78,8 +75,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Run an individual test directly, e.g. `./build/test_simple` (Linux/macOS) or
-`build\test_simple.exe` (Windows).
+Run an individual test directly, e.g. `./build/test_simple` (Linux/macOS) or `build\test_simple.exe` (Windows).
 
 ## API Summary
 

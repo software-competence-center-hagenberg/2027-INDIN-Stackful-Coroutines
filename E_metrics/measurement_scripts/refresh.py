@@ -159,10 +159,9 @@ def refresh(output, powershell=None):
         waits.mkdir()
         shutil.copy2(APPENDIX / 'E_metrics/ordered_waits/ordered_waits_by_implementation.csv', waits)
         shutil.copytree(APPENDIX / 'E_metrics/figure_scripts', metrics / 'figure_scripts', ignore=shutil.ignore_patterns('__pycache__'))
-        paper = metrics / 'heatmap/paper'
-        paper.mkdir(parents=True)
-        for name in ('plot_paper_figures.py', 'README.md'):
-            shutil.copy2(APPENDIX / 'E_metrics/heatmap/paper' / name, paper / name)
+        figures = metrics / 'figures'
+        figures.mkdir()
+        shutil.copy2(APPENDIX / 'E_metrics/figures/README.md', figures / 'README.md')
         summary = metrics / 'measurement_scripts'
         summary.mkdir()
         shutil.copy2(SCRIPTS / 'analyze_ordered_waits.ps1', summary)
@@ -170,7 +169,7 @@ def refresh(output, powershell=None):
         run([sys.executable, metrics / 'figure_scripts/plot_comparison.py'], 'comparison-figures')
         run([sys.executable, metrics / 'figure_scripts/plot_wait_order_heatmap.py'], 'wait-heatmap')
         run(shell + [metrics / 'figure_scripts/plot_ordered_waits_improvement.ps1'], 'wait-improvement-figure')
-        run([sys.executable, paper / 'plot_paper_figures.py'], 'paper-figures')
+        run([sys.executable, metrics / 'figure_scripts/plot_waits_vs_cognitive_change.py'], 'waits-vs-cognitive-change')
         manifest.update(status='complete', cases=75, finished_utc=datetime.now(timezone.utc).isoformat())
         save_manifest()
         print(f'Complete: {output}\nCompare E_metrics/raw_metrics and figures in this bundle with the retained appendix results.')

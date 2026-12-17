@@ -1,0 +1,1835 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1444" height="2233" viewBox="0 0 1444 2233">
+<rect x="0" y="0" width="1444" height="2233" fill="white" stroke="white" stroke-width="0.5"/>
+<g font-family="Arial, sans-serif">
+<text x="16" y="31" text-anchor="start" fill="#222" font-size="20" font-weight="bold">Coroutine minus step chain — ordered by implemented waits</text>
+<text x="16" y="55" text-anchor="start" fill="#222" font-size="13">Cases 01–25 · three reproductions · negative = lower coroutine value</text>
+<rect x="16" y="72" width="13" height="13" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="35" y="83" text-anchor="start" fill="#222" font-size="12">IG-Q</text>
+<rect x="116" y="72" width="13" height="13" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="135" y="83" text-anchor="start" fill="#222" font-size="12">DG-Q</text>
+<rect x="216" y="72" width="13" height="13" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="235" y="83" text-anchor="start" fill="#222" font-size="12">DG-G</text>
+<text x="718.5" y="105" text-anchor="middle" fill="#222" font-size="15" font-weight="bold">Percentage change</text>
+<text x="1191.5" y="105" text-anchor="middle" fill="#222" font-size="15" font-weight="bold">Absolute change</text>
+<text x="16" y="151" text-anchor="start" fill="#222" font-size="12" font-weight="bold">Case / implementation</text>
+<text x="445.5" y="151" text-anchor="middle" fill="#222" font-size="12" font-weight="bold">Waits</text>
+<text x="536.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">Code LOC</text>
+<text x="1009.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">Code LOC</text>
+<text x="627.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">SCC cyclo</text>
+<text x="1100.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">SCC cyclo</text>
+<text x="718.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">Lizard cyclo</text>
+<text x="1191.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">Lizard cyclo</text>
+<text x="809.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">Custom cognitive</text>
+<text x="1282.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">Custom cognitive</text>
+<text x="900.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">clang cognitive*</text>
+<text x="1373.5" y="151" text-anchor="middle" fill="#222" font-size="11" font-weight="bold">clang cognitive*</text>
+<line x1="16" x2="1419" y1="174" y2="174" stroke="#222" stroke-width="2"/>
+<rect x="16" y="175" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="192" text-anchor="start" fill="#222" font-size="11">01 conveyor belt / IG-Q</text>
+<rect x="418" y="175" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="192" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="175" width="91" height="26" fill="#fffe00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="192" text-anchor="middle" fill="#222" font-size="11">+2%</text>
+<rect x="582" y="175" width="91" height="26" fill="#8daced" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="192" text-anchor="middle" fill="#222" font-size="11">-22%</text>
+<rect x="673" y="175" width="91" height="26" fill="#abc9fb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="192" text-anchor="middle" fill="#222" font-size="11">-6%</text>
+<rect x="764" y="175" width="91" height="26" fill="#7090df" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="192" text-anchor="middle" fill="#222" font-size="11">-39%</text>
+<rect x="855" y="175" width="91" height="26" fill="#6b8bdd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="192" text-anchor="middle" fill="#222" font-size="11">-41%</text>
+<rect x="964" y="175" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="192" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1055" y="175" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="192" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1146" y="175" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="192" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1237" y="175" width="91" height="26" fill="#7696e2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="192" text-anchor="middle" fill="#222" font-size="11">-27</text>
+<rect x="1328" y="175" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="192" text-anchor="middle" fill="#222" font-size="11">-9</text>
+<rect x="16" y="201" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="218" text-anchor="start" fill="#222" font-size="11">01 conveyor belt / DG-Q</text>
+<rect x="418" y="201" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="218" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="201" width="91" height="26" fill="#9fbdf5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="218" text-anchor="middle" fill="#222" font-size="11">-13%</text>
+<rect x="582" y="201" width="91" height="26" fill="#aac8fa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="218" text-anchor="middle" fill="#222" font-size="11">-7%</text>
+<rect x="673" y="201" width="91" height="26" fill="#fff200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="218" text-anchor="middle" fill="#222" font-size="11">+6%</text>
+<rect x="764" y="201" width="91" height="26" fill="#7c9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="218" text-anchor="middle" fill="#222" font-size="11">-32%</text>
+<rect x="855" y="201" width="91" height="26" fill="#86a6e9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="218" text-anchor="middle" fill="#222" font-size="11">-26%</text>
+<rect x="964" y="201" width="91" height="26" fill="#99b8f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="218" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<rect x="1055" y="201" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="218" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="201" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="218" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1237" y="201" width="91" height="26" fill="#7e9de5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="218" text-anchor="middle" fill="#222" font-size="11">-24</text>
+<rect x="1328" y="201" width="91" height="26" fill="#94b3f0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="218" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="16" y="227" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="244" text-anchor="start" fill="#222" font-size="11">01 conveyor belt / DG-G</text>
+<rect x="418" y="227" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="244" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="227" width="91" height="26" fill="#fff400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="244" text-anchor="middle" fill="#222" font-size="11">+5%</text>
+<rect x="582" y="227" width="91" height="26" fill="#6888db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="244" text-anchor="middle" fill="#222" font-size="11">-43%</text>
+<rect x="673" y="227" width="91" height="26" fill="#aac9fa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="244" text-anchor="middle" fill="#222" font-size="11">-6%</text>
+<rect x="764" y="227" width="91" height="26" fill="#7595e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="244" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="855" y="227" width="91" height="26" fill="#85a5e9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="244" text-anchor="middle" fill="#222" font-size="11">-27%</text>
+<rect x="964" y="227" width="91" height="26" fill="#fff600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="244" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1055" y="227" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="244" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1146" y="227" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="244" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1237" y="227" width="91" height="26" fill="#85a4e9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="244" text-anchor="middle" fill="#222" font-size="11">-21</text>
+<rect x="1328" y="227" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="244" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="253" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="270" text-anchor="start" fill="#222" font-size="11">02 tank level / IG-Q</text>
+<rect x="418" y="253" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="270" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="253" width="91" height="26" fill="#ffe900" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="270" text-anchor="middle" fill="#222" font-size="11">+10%</text>
+<rect x="582" y="253" width="91" height="26" fill="#a5c4f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="270" text-anchor="middle" fill="#222" font-size="11">-9%</text>
+<rect x="673" y="253" width="91" height="26" fill="#ffc800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="270" text-anchor="middle" fill="#222" font-size="11">+22%</text>
+<rect x="764" y="253" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="270" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="855" y="253" width="91" height="26" fill="#ff6100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="270" text-anchor="middle" fill="#222" font-size="11">+62%</text>
+<rect x="964" y="253" width="91" height="26" fill="#fff600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="270" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1055" y="253" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="270" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="253" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="270" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="253" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="270" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1328" y="253" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="270" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="16" y="279" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="296" text-anchor="start" fill="#222" font-size="11">02 tank level / DG-Q</text>
+<rect x="418" y="279" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="296" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="279" width="91" height="26" fill="#ffec00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="296" text-anchor="middle" fill="#222" font-size="11">+8%</text>
+<rect x="582" y="279" width="91" height="26" fill="#ff8100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="296" text-anchor="middle" fill="#222" font-size="11">+50%</text>
+<rect x="673" y="279" width="91" height="26" fill="#ffce00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="296" text-anchor="middle" fill="#222" font-size="11">+20%</text>
+<rect x="764" y="279" width="91" height="26" fill="#5575d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="296" text-anchor="middle" fill="#222" font-size="11">-53%</text>
+<rect x="855" y="279" width="91" height="26" fill="#98b6f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="296" text-anchor="middle" fill="#222" font-size="11">-17%</text>
+<rect x="964" y="279" width="91" height="26" fill="#fff200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="296" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1055" y="279" width="91" height="26" fill="#ffc400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="296" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1146" y="279" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="296" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="279" width="91" height="26" fill="#6b8bdc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="296" text-anchor="middle" fill="#222" font-size="11">-32</text>
+<rect x="1328" y="279" width="91" height="26" fill="#aeccfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="296" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="16" y="305" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="322" text-anchor="start" fill="#222" font-size="11">02 tank level / DG-G</text>
+<rect x="418" y="305" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="322" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="305" width="91" height="26" fill="#fffa00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="322" text-anchor="middle" fill="#222" font-size="11">+3%</text>
+<rect x="582" y="305" width="91" height="26" fill="#a5c4f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="322" text-anchor="middle" fill="#222" font-size="11">-9%</text>
+<rect x="673" y="305" width="91" height="26" fill="#ffc800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="322" text-anchor="middle" fill="#222" font-size="11">+22%</text>
+<rect x="764" y="305" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="322" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="855" y="305" width="91" height="26" fill="#ff6100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="322" text-anchor="middle" fill="#222" font-size="11">+62%</text>
+<rect x="964" y="305" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="322" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1055" y="305" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="322" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="305" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="322" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="305" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="322" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1328" y="305" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="322" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="16" y="331" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="348" text-anchor="start" fill="#222" font-size="11">05 automated gate / IG-Q</text>
+<rect x="418" y="331" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="348" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="331" width="91" height="26" fill="#aac8fa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="348" text-anchor="middle" fill="#222" font-size="11">-7%</text>
+<rect x="582" y="331" width="91" height="26" fill="#a4c2f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="348" text-anchor="middle" fill="#222" font-size="11">-10%</text>
+<rect x="673" y="331" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="348" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="764" y="331" width="91" height="26" fill="#97b6f1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="348" text-anchor="middle" fill="#222" font-size="11">-17%</text>
+<rect x="855" y="331" width="91" height="26" fill="#82a1e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="348" text-anchor="middle" fill="#222" font-size="11">-29%</text>
+<rect x="964" y="331" width="91" height="26" fill="#abc9fb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="348" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1055" y="331" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="348" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1146" y="331" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="348" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1237" y="331" width="91" height="26" fill="#a3c2f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="348" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="1328" y="331" width="91" height="26" fill="#87a6ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="348" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="16" y="357" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="374" text-anchor="start" fill="#222" font-size="11">07 silo weighing / IG-Q</text>
+<rect x="418" y="357" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="374" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="357" width="91" height="26" fill="#ffc500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="374" text-anchor="middle" fill="#222" font-size="11">+23%</text>
+<rect x="582" y="357" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="374" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="357" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="374" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="764" y="357" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="374" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="855" y="357" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="374" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="964" y="357" width="91" height="26" fill="#ffe600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="374" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1055" y="357" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="374" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="357" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="374" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="357" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="374" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1328" y="357" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="374" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="16" y="383" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="400" text-anchor="start" fill="#222" font-size="11">07 silo weighing / DG-Q</text>
+<rect x="418" y="383" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="400" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="383" width="91" height="26" fill="#ffde00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="400" text-anchor="middle" fill="#222" font-size="11">+14%</text>
+<rect x="582" y="383" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="400" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="383" width="91" height="26" fill="#ffc100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="400" text-anchor="middle" fill="#222" font-size="11">+25%</text>
+<rect x="764" y="383" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="400" text-anchor="middle" fill="#222" font-size="11">-33%</text>
+<rect x="855" y="383" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="400" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="964" y="383" width="91" height="26" fill="#ffea00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="400" text-anchor="middle" fill="#222" font-size="11">+6</text>
+<rect x="1055" y="383" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="400" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="383" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="400" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="383" width="91" height="26" fill="#8eaded" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="400" text-anchor="middle" fill="#222" font-size="11">-17</text>
+<rect x="1328" y="383" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="400" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="16" y="409" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="426" text-anchor="start" fill="#222" font-size="11">07 silo weighing / DG-G</text>
+<rect x="418" y="409" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="426" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="409" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="426" text-anchor="middle" fill="#222" font-size="11">+15%</text>
+<rect x="582" y="409" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="426" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="409" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="426" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="764" y="409" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="426" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="855" y="409" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="426" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="964" y="409" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="426" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="409" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="426" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="409" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="426" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="409" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="426" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1328" y="409" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="426" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="16" y="435" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="452" text-anchor="start" fill="#222" font-size="11">08 boiler level / IG-Q</text>
+<rect x="418" y="435" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="452" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="435" width="91" height="26" fill="#ffda00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="452" text-anchor="middle" fill="#222" font-size="11">+15%</text>
+<rect x="582" y="435" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="452" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="435" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="452" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="764" y="435" width="91" height="26" fill="#ffba00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="452" text-anchor="middle" fill="#222" font-size="11">+28%</text>
+<rect x="855" y="435" width="91" height="26" fill="#ff5600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="452" text-anchor="middle" fill="#222" font-size="11">+67%</text>
+<rect x="964" y="435" width="91" height="26" fill="#ffe600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="452" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1055" y="435" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="452" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="435" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="452" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="435" width="91" height="26" fill="#fff200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="452" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1328" y="435" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="452" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="16" y="461" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="478" text-anchor="start" fill="#222" font-size="11">08 boiler level / DG-Q</text>
+<rect x="418" y="461" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="478" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="461" width="91" height="26" fill="#ff9800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="478" text-anchor="middle" fill="#222" font-size="11">+41%</text>
+<rect x="582" y="461" width="91" height="26" fill="#ffd700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="478" text-anchor="middle" fill="#222" font-size="11">+17%</text>
+<rect x="673" y="461" width="91" height="26" fill="#ff9300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="478" text-anchor="middle" fill="#222" font-size="11">+43%</text>
+<rect x="764" y="461" width="91" height="26" fill="#ff8800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="478" text-anchor="middle" fill="#222" font-size="11">+47%</text>
+<rect x="855" y="461" width="91" height="26" fill="#ff5600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="478" text-anchor="middle" fill="#222" font-size="11">+67%</text>
+<rect x="964" y="461" width="91" height="26" fill="#ffbf00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="478" text-anchor="middle" fill="#222" font-size="11">+16</text>
+<rect x="1055" y="461" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="478" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="461" width="91" height="26" fill="#ffd800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="478" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1237" y="461" width="91" height="26" fill="#ffe800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="478" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1328" y="461" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="478" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="16" y="487" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="504" text-anchor="start" fill="#222" font-size="11">08 boiler level / DG-G</text>
+<rect x="418" y="487" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="504" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="487" width="91" height="26" fill="#ffe700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="504" text-anchor="middle" fill="#222" font-size="11">+10%</text>
+<rect x="582" y="487" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="504" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="487" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="504" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="764" y="487" width="91" height="26" fill="#ff9d00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="504" text-anchor="middle" fill="#222" font-size="11">+39%</text>
+<rect x="855" y="487" width="91" height="26" fill="#ff0000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="504" text-anchor="middle" fill="#222" font-size="11">+100%</text>
+<rect x="964" y="487" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="504" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="487" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="504" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="487" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="504" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="487" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="504" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1328" y="487" width="91" height="26" fill="#ffd100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="504" text-anchor="middle" fill="#222" font-size="11">+6</text>
+<rect x="16" y="513" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="530" text-anchor="start" fill="#222" font-size="11">10 temperature pid / IG-Q</text>
+<rect x="418" y="513" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="530" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="513" width="91" height="26" fill="#ffd700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="530" text-anchor="middle" fill="#222" font-size="11">+17%</text>
+<rect x="582" y="513" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="530" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="513" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="530" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="764" y="513" width="91" height="26" fill="#ffbd00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="530" text-anchor="middle" fill="#222" font-size="11">+27%</text>
+<rect x="855" y="513" width="91" height="26" fill="#ff3400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="530" text-anchor="middle" fill="#222" font-size="11">+80%</text>
+<rect x="964" y="513" width="91" height="26" fill="#ffe600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="530" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1055" y="513" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="530" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="513" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="530" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="513" width="91" height="26" fill="#fff500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="530" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1328" y="513" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="530" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="16" y="539" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="556" text-anchor="start" fill="#222" font-size="11">10 temperature pid / DG-Q</text>
+<rect x="418" y="539" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="556" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="539" width="91" height="26" fill="#ff9300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="556" text-anchor="middle" fill="#222" font-size="11">+43%</text>
+<rect x="582" y="539" width="91" height="26" fill="#ffce00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="556" text-anchor="middle" fill="#222" font-size="11">+20%</text>
+<rect x="673" y="539" width="91" height="26" fill="#ff9300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="556" text-anchor="middle" fill="#222" font-size="11">+43%</text>
+<rect x="764" y="539" width="91" height="26" fill="#ff8100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="556" text-anchor="middle" fill="#222" font-size="11">+50%</text>
+<rect x="855" y="539" width="91" height="26" fill="#ff3400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="556" text-anchor="middle" fill="#222" font-size="11">+80%</text>
+<rect x="964" y="539" width="91" height="26" fill="#ffc400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="556" text-anchor="middle" fill="#222" font-size="11">+15</text>
+<rect x="1055" y="539" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="556" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="539" width="91" height="26" fill="#ffd800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="556" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1237" y="539" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="556" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1328" y="539" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="556" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="16" y="565" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="582" text-anchor="start" fill="#222" font-size="11">10 temperature pid / DG-G</text>
+<rect x="418" y="565" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="582" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="565" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="582" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="582" y="565" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="582" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="565" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="582" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="764" y="565" width="91" height="26" fill="#ffbd00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="582" text-anchor="middle" fill="#222" font-size="11">+27%</text>
+<rect x="855" y="565" width="91" height="26" fill="#ff3400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="582" text-anchor="middle" fill="#222" font-size="11">+80%</text>
+<rect x="964" y="565" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="582" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="565" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="582" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="565" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="582" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="565" width="91" height="26" fill="#fff500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="582" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1328" y="565" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="582" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="16" y="591" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="608" text-anchor="start" fill="#222" font-size="11">14 redundant pump / IG-Q</text>
+<rect x="418" y="591" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="608" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="591" width="91" height="26" fill="#ffac00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="608" text-anchor="middle" fill="#222" font-size="11">+33%</text>
+<rect x="582" y="591" width="91" height="26" fill="#fff100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="608" text-anchor="middle" fill="#222" font-size="11">+6%</text>
+<rect x="673" y="591" width="91" height="26" fill="#ffd300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="608" text-anchor="middle" fill="#222" font-size="11">+18%</text>
+<rect x="764" y="591" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="608" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="855" y="591" width="91" height="26" fill="#ff9f00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="608" text-anchor="middle" fill="#222" font-size="11">+38%</text>
+<rect x="964" y="591" width="91" height="26" fill="#ffd400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="608" text-anchor="middle" fill="#222" font-size="11">+11</text>
+<rect x="1055" y="591" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="608" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="591" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="608" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="591" width="91" height="26" fill="#ffe800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="608" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1328" y="591" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="608" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="16" y="617" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="634" text-anchor="start" fill="#222" font-size="11">14 redundant pump / DG-Q</text>
+<rect x="418" y="617" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="634" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="617" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="634" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="582" y="617" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="634" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="617" width="91" height="26" fill="#ffd700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="634" text-anchor="middle" fill="#222" font-size="11">+17%</text>
+<rect x="764" y="617" width="91" height="26" fill="#7e9de5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="634" text-anchor="middle" fill="#222" font-size="11">-31%</text>
+<rect x="855" y="617" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="634" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="964" y="617" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="634" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="617" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="634" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="617" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="634" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="617" width="91" height="26" fill="#8eaded" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="634" text-anchor="middle" fill="#222" font-size="11">-17</text>
+<rect x="1328" y="617" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="634" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="16" y="643" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="660" text-anchor="start" fill="#222" font-size="11">14 redundant pump / DG-G</text>
+<rect x="418" y="643" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="660" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="643" width="91" height="26" fill="#ffc100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="660" text-anchor="middle" fill="#222" font-size="11">+25%</text>
+<rect x="582" y="643" width="91" height="26" fill="#fff100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="660" text-anchor="middle" fill="#222" font-size="11">+6%</text>
+<rect x="673" y="643" width="91" height="26" fill="#ffd300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="660" text-anchor="middle" fill="#222" font-size="11">+18%</text>
+<rect x="764" y="643" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="660" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="855" y="643" width="91" height="26" fill="#ff9f00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="660" text-anchor="middle" fill="#222" font-size="11">+38%</text>
+<rect x="964" y="643" width="91" height="26" fill="#ffdd00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="660" text-anchor="middle" fill="#222" font-size="11">+9</text>
+<rect x="1055" y="643" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="660" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="643" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="660" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="643" width="91" height="26" fill="#ffe800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="660" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1328" y="643" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="660" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="16" y="669" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="686" text-anchor="start" fill="#222" font-size="11">15 escalator control / DG-Q</text>
+<rect x="418" y="669" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="686" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="669" width="91" height="26" fill="#b3d1fe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="686" text-anchor="middle" fill="#222" font-size="11">-2%</text>
+<rect x="582" y="669" width="91" height="26" fill="#a8c6f9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="686" text-anchor="middle" fill="#222" font-size="11">-8%</text>
+<rect x="673" y="669" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="686" text-anchor="middle" fill="#222" font-size="11">+8%</text>
+<rect x="764" y="669" width="91" height="26" fill="#7797e2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="686" text-anchor="middle" fill="#222" font-size="11">-34%</text>
+<rect x="855" y="669" width="91" height="26" fill="#a3c1f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="686" text-anchor="middle" fill="#222" font-size="11">-11%</text>
+<rect x="964" y="669" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="686" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1055" y="669" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="686" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="669" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="686" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1237" y="669" width="91" height="26" fill="#85a4e9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="686" text-anchor="middle" fill="#222" font-size="11">-21</text>
+<rect x="1328" y="669" width="91" height="26" fill="#aeccfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="686" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="16" y="695" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="712" text-anchor="start" fill="#222" font-size="11">16 oil separator / IG-Q</text>
+<rect x="418" y="695" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="712" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="695" width="91" height="26" fill="#afcdfd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="712" text-anchor="middle" fill="#222" font-size="11">-4%</text>
+<rect x="582" y="695" width="91" height="26" fill="#84a4e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="712" text-anchor="middle" fill="#222" font-size="11">-27%</text>
+<rect x="673" y="695" width="91" height="26" fill="#aac8fa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="712" text-anchor="middle" fill="#222" font-size="11">-7%</text>
+<rect x="764" y="695" width="91" height="26" fill="#90afee" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="712" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="855" y="695" width="91" height="26" fill="#99b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="712" text-anchor="middle" fill="#222" font-size="11">-16%</text>
+<rect x="964" y="695" width="91" height="26" fill="#b1cffe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="712" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1055" y="695" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="712" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1146" y="695" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="712" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1237" y="695" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="712" text-anchor="middle" fill="#222" font-size="11">-12</text>
+<rect x="1328" y="695" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="712" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="721" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="738" text-anchor="start" fill="#222" font-size="11">16 oil separator / DG-Q</text>
+<rect x="418" y="721" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="738" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="721" width="91" height="26" fill="#ffe700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="738" text-anchor="middle" fill="#222" font-size="11">+10%</text>
+<rect x="582" y="721" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="738" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="721" width="91" height="26" fill="#ffc800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="738" text-anchor="middle" fill="#222" font-size="11">+22%</text>
+<rect x="764" y="721" width="91" height="26" fill="#7999e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="738" text-anchor="middle" fill="#222" font-size="11">-33%</text>
+<rect x="855" y="721" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="738" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="964" y="721" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="738" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="721" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="738" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="721" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="738" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="721" width="91" height="26" fill="#8eaded" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="738" text-anchor="middle" fill="#222" font-size="11">-17</text>
+<rect x="1328" y="721" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="738" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="16" y="747" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="764" text-anchor="start" fill="#222" font-size="11">16 oil separator / DG-G</text>
+<rect x="418" y="747" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="764" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="747" width="91" height="26" fill="#fff900" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="764" text-anchor="middle" fill="#222" font-size="11">+3%</text>
+<rect x="582" y="747" width="91" height="26" fill="#aeccfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="764" text-anchor="middle" fill="#222" font-size="11">-5%</text>
+<rect x="673" y="747" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="764" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="764" y="747" width="91" height="26" fill="#ffe200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="764" text-anchor="middle" fill="#222" font-size="11">+12%</text>
+<rect x="855" y="747" width="91" height="26" fill="#ffce00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="764" text-anchor="middle" fill="#222" font-size="11">+20%</text>
+<rect x="964" y="747" width="91" height="26" fill="#fffb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="764" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1055" y="747" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="764" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="747" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="764" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1237" y="747" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="764" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1328" y="747" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="764" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="16" y="773" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="790" text-anchor="start" fill="#222" font-size="11">17 high speed counter / IG-Q</text>
+<rect x="418" y="773" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="790" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="773" width="91" height="26" fill="#ffa700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="790" text-anchor="middle" fill="#222" font-size="11">+35%</text>
+<rect x="582" y="773" width="91" height="26" fill="#98b6f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="790" text-anchor="middle" fill="#222" font-size="11">-17%</text>
+<rect x="673" y="773" width="91" height="26" fill="#ffce00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="790" text-anchor="middle" fill="#222" font-size="11">+20%</text>
+<rect x="764" y="773" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="790" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="855" y="773" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="790" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="964" y="773" width="91" height="26" fill="#ffe600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="790" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1055" y="773" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="790" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="773" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="790" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1237" y="773" width="91" height="26" fill="#afcdfd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="790" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1328" y="773" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="790" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="16" y="799" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="816" text-anchor="start" fill="#222" font-size="11">17 high speed counter / DG-Q</text>
+<rect x="418" y="799" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="816" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="799" width="91" height="26" fill="#ffd800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="816" text-anchor="middle" fill="#222" font-size="11">+16%</text>
+<rect x="582" y="799" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="816" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="799" width="91" height="26" fill="#ffac00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="816" text-anchor="middle" fill="#222" font-size="11">+33%</text>
+<rect x="764" y="799" width="91" height="26" fill="#6585da" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="816" text-anchor="middle" fill="#222" font-size="11">-44%</text>
+<rect x="855" y="799" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="816" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="964" y="799" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="816" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="799" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="816" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="799" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="816" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="799" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="816" text-anchor="middle" fill="#222" font-size="11">-12</text>
+<rect x="1328" y="799" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="816" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="16" y="825" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="842" text-anchor="start" fill="#222" font-size="11">17 high speed counter / DG-G</text>
+<rect x="418" y="825" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="842" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="825" width="91" height="26" fill="#ffcc00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="842" text-anchor="middle" fill="#222" font-size="11">+21%</text>
+<rect x="582" y="825" width="91" height="26" fill="#9cbbf4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="842" text-anchor="middle" fill="#222" font-size="11">-14%</text>
+<rect x="673" y="825" width="91" height="26" fill="#ffd700" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="842" text-anchor="middle" fill="#222" font-size="11">+17%</text>
+<rect x="764" y="825" width="91" height="26" fill="#9ebcf4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="842" text-anchor="middle" fill="#222" font-size="11">-13%</text>
+<rect x="855" y="825" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="842" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="964" y="825" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="842" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="825" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="842" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="825" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="842" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1237" y="825" width="91" height="26" fill="#b2d0fe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="842" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1328" y="825" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="842" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="16" y="851" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="868" text-anchor="start" fill="#222" font-size="11">19 hvac ahu / IG-Q</text>
+<rect x="418" y="851" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="868" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="851" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="868" text-anchor="middle" fill="#222" font-size="11">+15%</text>
+<rect x="582" y="851" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="868" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="673" y="851" width="91" height="26" fill="#ffce00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="868" text-anchor="middle" fill="#222" font-size="11">+20%</text>
+<rect x="764" y="851" width="91" height="26" fill="#ff9b00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="868" text-anchor="middle" fill="#222" font-size="11">+40%</text>
+<rect x="855" y="851" width="91" height="26" fill="#ff2000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="868" text-anchor="middle" fill="#222" font-size="11">+88%</text>
+<rect x="964" y="851" width="91" height="26" fill="#ffd900" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="868" text-anchor="middle" fill="#222" font-size="11">+10</text>
+<rect x="1055" y="851" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="868" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="851" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="868" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="851" width="91" height="26" fill="#ffe800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="868" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1328" y="851" width="91" height="26" fill="#ffc800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="868" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="16" y="877" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="894" text-anchor="start" fill="#222" font-size="11">19 hvac ahu / DG-Q</text>
+<rect x="418" y="877" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="894" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="877" width="91" height="26" fill="#ffef00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="894" text-anchor="middle" fill="#222" font-size="11">+7%</text>
+<rect x="582" y="877" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="894" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="877" width="91" height="26" fill="#ffac00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="894" text-anchor="middle" fill="#222" font-size="11">+33%</text>
+<rect x="764" y="877" width="91" height="26" fill="#6585da" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="894" text-anchor="middle" fill="#222" font-size="11">-44%</text>
+<rect x="855" y="877" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="894" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="964" y="877" width="91" height="26" fill="#fff200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="894" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1055" y="877" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="894" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="877" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="894" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="877" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="894" text-anchor="middle" fill="#222" font-size="11">-12</text>
+<rect x="1328" y="877" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="894" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="16" y="903" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="920" text-anchor="start" fill="#222" font-size="11">19 hvac ahu / DG-G</text>
+<rect x="418" y="903" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="920" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="903" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="920" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="582" y="903" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="920" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="673" y="903" width="91" height="26" fill="#ffce00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="920" text-anchor="middle" fill="#222" font-size="11">+20%</text>
+<rect x="764" y="903" width="91" height="26" fill="#ff9b00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="920" text-anchor="middle" fill="#222" font-size="11">+40%</text>
+<rect x="855" y="903" width="91" height="26" fill="#ff2000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="920" text-anchor="middle" fill="#222" font-size="11">+88%</text>
+<rect x="964" y="903" width="91" height="26" fill="#ffe100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="920" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1055" y="903" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="920" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="903" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="920" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="903" width="91" height="26" fill="#ffe800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="920" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1328" y="903" width="91" height="26" fill="#ffc800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="920" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="16" y="929" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="946" text-anchor="start" fill="#222" font-size="11">22 fire alarm / IG-Q</text>
+<rect x="418" y="929" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="946" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="929" width="91" height="26" fill="#ffd100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="946" text-anchor="middle" fill="#222" font-size="11">+19%</text>
+<rect x="582" y="929" width="91" height="26" fill="#7595e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="946" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="673" y="929" width="91" height="26" fill="#8faeed" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="946" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="764" y="929" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="946" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="855" y="929" width="91" height="26" fill="#7090df" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="946" text-anchor="middle" fill="#222" font-size="11">-38%</text>
+<rect x="964" y="929" width="91" height="26" fill="#ffe600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="946" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1055" y="929" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="946" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1146" y="929" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="946" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="929" width="91" height="26" fill="#a8c6f9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="946" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1328" y="929" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="946" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="16" y="955" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="972" text-anchor="start" fill="#222" font-size="11">22 fire alarm / DG-Q</text>
+<rect x="418" y="955" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="972" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="955" width="91" height="26" fill="#ff9900" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="972" text-anchor="middle" fill="#222" font-size="11">+41%</text>
+<rect x="582" y="955" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="972" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="673" y="955" width="91" height="26" fill="#ffb400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="972" text-anchor="middle" fill="#222" font-size="11">+30%</text>
+<rect x="764" y="955" width="91" height="26" fill="#ffa100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="972" text-anchor="middle" fill="#222" font-size="11">+38%</text>
+<rect x="855" y="955" width="91" height="26" fill="#ff8c00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="972" text-anchor="middle" fill="#222" font-size="11">+45%</text>
+<rect x="964" y="955" width="91" height="26" fill="#ffc400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="972" text-anchor="middle" fill="#222" font-size="11">+15</text>
+<rect x="1055" y="955" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="972" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="955" width="91" height="26" fill="#ffd800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="972" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1237" y="955" width="91" height="26" fill="#ffe400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="972" text-anchor="middle" fill="#222" font-size="11">+9</text>
+<rect x="1328" y="955" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="972" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="16" y="981" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="998" text-anchor="start" fill="#222" font-size="11">22 fire alarm / DG-G</text>
+<rect x="418" y="981" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="998" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="981" width="91" height="26" fill="#ffe100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="998" text-anchor="middle" fill="#222" font-size="11">+12%</text>
+<rect x="582" y="981" width="91" height="26" fill="#7595e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="998" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="673" y="981" width="91" height="26" fill="#8faeed" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="998" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="764" y="981" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="998" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="855" y="981" width="91" height="26" fill="#7090df" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="998" text-anchor="middle" fill="#222" font-size="11">-38%</text>
+<rect x="964" y="981" width="91" height="26" fill="#ffee00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="998" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1055" y="981" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="998" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1146" y="981" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="998" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="981" width="91" height="26" fill="#a8c6f9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="998" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1328" y="981" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="998" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="16" y="1007" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1024" text-anchor="start" fill="#222" font-size="11">23 asrs crane / DG-Q</text>
+<rect x="418" y="1007" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1024" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="1007" width="91" height="26" fill="#ffb200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+31%</text>
+<rect x="582" y="1007" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="673" y="1007" width="91" height="26" fill="#ffac00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+33%</text>
+<rect x="764" y="1007" width="91" height="26" fill="#ffa800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+35%</text>
+<rect x="855" y="1007" width="91" height="26" fill="#ffb800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+29%</text>
+<rect x="964" y="1007" width="91" height="26" fill="#ffbf00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+16</text>
+<rect x="1055" y="1007" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="1007" width="91" height="26" fill="#ffd800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1237" y="1007" width="91" height="26" fill="#ffe800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="1328" y="1007" width="91" height="26" fill="#fff600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1024" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="16" y="1033" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1050" text-anchor="start" fill="#222" font-size="11">25 wind turbine / IG-Q</text>
+<rect x="418" y="1033" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1050" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="1033" width="91" height="26" fill="#ffc100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+25%</text>
+<rect x="582" y="1033" width="91" height="26" fill="#ffef00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+7%</text>
+<rect x="673" y="1033" width="91" height="26" fill="#ffd300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+18%</text>
+<rect x="764" y="1033" width="91" height="26" fill="#ffae00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+32%</text>
+<rect x="855" y="1033" width="91" height="26" fill="#ff8800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+47%</text>
+<rect x="964" y="1033" width="91" height="26" fill="#ffd400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+11</text>
+<rect x="1055" y="1033" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="1033" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="1033" width="91" height="26" fill="#ffda00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+12</text>
+<rect x="1328" y="1033" width="91" height="26" fill="#ffbf00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1050" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<rect x="16" y="1059" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1076" text-anchor="start" fill="#222" font-size="11">25 wind turbine / DG-Q</text>
+<rect x="418" y="1059" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1076" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="1059" width="91" height="26" fill="#ff9b00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+40%</text>
+<rect x="582" y="1059" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="673" y="1059" width="91" height="26" fill="#ffac00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+33%</text>
+<rect x="764" y="1059" width="91" height="26" fill="#ffa400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+36%</text>
+<rect x="855" y="1059" width="91" height="26" fill="#ff9300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+43%</text>
+<rect x="964" y="1059" width="91" height="26" fill="#ffbf00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+16</text>
+<rect x="1055" y="1059" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="1059" width="91" height="26" fill="#ffd800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="1237" y="1059" width="91" height="26" fill="#ffda00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+12</text>
+<rect x="1328" y="1059" width="91" height="26" fill="#ffd100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1076" text-anchor="middle" fill="#222" font-size="11">+6</text>
+<rect x="16" y="1085" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1102" text-anchor="start" fill="#222" font-size="11">25 wind turbine / DG-G</text>
+<rect x="418" y="1085" width="55" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1102" text-anchor="middle" fill="#222" font-size="11">0</text>
+<rect x="491" y="1085" width="91" height="26" fill="#ffd000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+19%</text>
+<rect x="582" y="1085" width="91" height="26" fill="#ffef00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+7%</text>
+<rect x="673" y="1085" width="91" height="26" fill="#ffd300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+18%</text>
+<rect x="764" y="1085" width="91" height="26" fill="#ffae00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+32%</text>
+<rect x="855" y="1085" width="91" height="26" fill="#ff8800" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+47%</text>
+<rect x="964" y="1085" width="91" height="26" fill="#ffdd00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+9</text>
+<rect x="1055" y="1085" width="91" height="26" fill="#ffff00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+1</text>
+<rect x="1146" y="1085" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="1085" width="91" height="26" fill="#ffda00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+12</text>
+<rect x="1328" y="1085" width="91" height="26" fill="#ffbf00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1102" text-anchor="middle" fill="#222" font-size="11">+8</text>
+<line x1="16" x2="1419" y1="1110" y2="1110" stroke="#222" stroke-width="2"/>
+<rect x="16" y="1111" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1128" text-anchor="start" fill="#222" font-size="11">06 pneumatic cylinder / IG-Q</text>
+<rect x="418" y="1111" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1128" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1111" width="91" height="26" fill="#88a7ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="582" y="1111" width="91" height="26" fill="#6686da" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-44%</text>
+<rect x="673" y="1111" width="91" height="26" fill="#9fbef5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-12%</text>
+<rect x="764" y="1111" width="91" height="26" fill="#5879d4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-52%</text>
+<rect x="855" y="1111" width="91" height="26" fill="#7999e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-33%</text>
+<rect x="964" y="1111" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-18</text>
+<rect x="1055" y="1111" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="1111" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1237" y="1111" width="91" height="26" fill="#6b8bdc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-32</text>
+<rect x="1328" y="1111" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1128" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="16" y="1137" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1154" text-anchor="start" fill="#222" font-size="11">06 pneumatic cylinder / DG-Q</text>
+<rect x="418" y="1137" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1154" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1137" width="91" height="26" fill="#ffec00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+8%</text>
+<rect x="582" y="1137" width="91" height="26" fill="#ff9f00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+38%</text>
+<rect x="673" y="1137" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="764" y="1137" width="91" height="26" fill="#84a3e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1154" text-anchor="middle" fill="#222" font-size="11">-28%</text>
+<rect x="855" y="1137" width="91" height="26" fill="#ffdb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+15%</text>
+<rect x="964" y="1137" width="91" height="26" fill="#ffe600" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+7</text>
+<rect x="1055" y="1137" width="91" height="26" fill="#ffb100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+5</text>
+<rect x="1146" y="1137" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1237" y="1137" width="91" height="26" fill="#85a4e9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1154" text-anchor="middle" fill="#222" font-size="11">-21</text>
+<rect x="1328" y="1137" width="91" height="26" fill="#ffed00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1154" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="16" y="1163" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1180" text-anchor="start" fill="#222" font-size="11">06 pneumatic cylinder / DG-G</text>
+<rect x="418" y="1163" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1180" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1163" width="91" height="26" fill="#8aa9eb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1180" text-anchor="middle" fill="#222" font-size="11">-24%</text>
+<rect x="582" y="1163" width="91" height="26" fill="#ffe100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1180" text-anchor="middle" fill="#222" font-size="11">+12%</text>
+<rect x="673" y="1163" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1180" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="764" y="1163" width="91" height="26" fill="#adcbfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1180" text-anchor="middle" fill="#222" font-size="11">-5%</text>
+<rect x="855" y="1163" width="91" height="26" fill="#ff9b00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1180" text-anchor="middle" fill="#222" font-size="11">+40%</text>
+<rect x="964" y="1163" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1180" text-anchor="middle" fill="#222" font-size="11">-18</text>
+<rect x="1055" y="1163" width="91" height="26" fill="#ffeb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1180" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1146" y="1163" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1180" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1237" y="1163" width="91" height="26" fill="#afcdfd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1180" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1328" y="1163" width="91" height="26" fill="#ffd100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1180" text-anchor="middle" fill="#222" font-size="11">+6</text>
+<rect x="16" y="1189" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1206" text-anchor="start" fill="#222" font-size="11">11 bottle filling / DG-Q</text>
+<rect x="418" y="1189" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1206" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1189" width="91" height="26" fill="#a6c4f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-9%</text>
+<rect x="582" y="1189" width="91" height="26" fill="#9fbef5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-12%</text>
+<rect x="673" y="1189" width="91" height="26" fill="#8faeed" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="764" y="1189" width="91" height="26" fill="#5172d0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-56%</text>
+<rect x="855" y="1189" width="91" height="26" fill="#7e9de5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-31%</text>
+<rect x="964" y="1189" width="91" height="26" fill="#a5c3f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1055" y="1189" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="1189" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="1189" width="91" height="26" fill="#6f8fdf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-30</text>
+<rect x="1328" y="1189" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1206" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="1215" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1232" text-anchor="start" fill="#222" font-size="11">15 escalator control / IG-Q</text>
+<rect x="418" y="1215" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1232" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1215" width="91" height="26" fill="#ffe500" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1232" text-anchor="middle" fill="#222" font-size="11">+11%</text>
+<rect x="582" y="1215" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="673" y="1215" width="91" height="26" fill="#91b0ef" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-20%</text>
+<rect x="764" y="1215" width="91" height="26" fill="#5676d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-53%</text>
+<rect x="855" y="1215" width="91" height="26" fill="#4667cb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-62%</text>
+<rect x="964" y="1215" width="91" height="26" fill="#fff200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1232" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1055" y="1215" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="1215" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1237" y="1215" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-18</text>
+<rect x="1328" y="1215" width="91" height="26" fill="#87a6ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1232" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="16" y="1241" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1258" text-anchor="start" fill="#222" font-size="11">15 escalator control / DG-G</text>
+<rect x="418" y="1241" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1258" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1241" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1258" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="582" y="1241" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="673" y="1241" width="91" height="26" fill="#a4c2f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-10%</text>
+<rect x="764" y="1241" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="855" y="1241" width="91" height="26" fill="#4667cb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-62%</text>
+<rect x="964" y="1241" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1258" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1055" y="1241" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="1241" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1237" y="1241" width="91" height="26" fill="#8eaded" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-17</text>
+<rect x="1328" y="1241" width="91" height="26" fill="#87a6ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1258" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="16" y="1267" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1284" text-anchor="start" fill="#222" font-size="11">24 robot pick place / DG-Q</text>
+<rect x="418" y="1267" width="55" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1284" text-anchor="middle" fill="#222" font-size="11">1</text>
+<rect x="491" y="1267" width="91" height="26" fill="#7e9ee6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1284" text-anchor="middle" fill="#222" font-size="11">-30%</text>
+<rect x="582" y="1267" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1284" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="673" y="1267" width="91" height="26" fill="#6585da" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1284" text-anchor="middle" fill="#222" font-size="11">-44%</text>
+<rect x="764" y="1267" width="91" height="26" fill="#3f60c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1284" text-anchor="middle" fill="white" font-size="11">-65%</text>
+<rect x="855" y="1267" width="91" height="26" fill="#4465ca" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1284" text-anchor="middle" fill="#222" font-size="11">-62%</text>
+<rect x="964" y="1267" width="91" height="26" fill="#5778d3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1284" text-anchor="middle" fill="#222" font-size="11">-32</text>
+<rect x="1055" y="1267" width="91" height="26" fill="#2a4bbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1284" text-anchor="middle" fill="white" font-size="11">-11</text>
+<rect x="1146" y="1267" width="91" height="26" fill="#1c3eb7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1284" text-anchor="middle" fill="white" font-size="11">-12</text>
+<rect x="1237" y="1267" width="91" height="26" fill="#0c2fb0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1284" text-anchor="middle" fill="white" font-size="11">-72</text>
+<rect x="1328" y="1267" width="91" height="26" fill="#1a3cb6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1284" text-anchor="middle" fill="white" font-size="11">-25</text>
+<line x1="16" x2="1419" y1="1292" y2="1292" stroke="#222" stroke-width="2"/>
+<rect x="16" y="1293" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1310" text-anchor="start" fill="#222" font-size="11">03 motor stardelta / IG-Q</text>
+<rect x="418" y="1293" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1310" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1293" width="91" height="26" fill="#8babec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="582" y="1293" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="673" y="1293" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="764" y="1293" width="91" height="26" fill="#3f60c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1310" text-anchor="middle" fill="white" font-size="11">-66%</text>
+<rect x="855" y="1293" width="91" height="26" fill="#4c6dce" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-58%</text>
+<rect x="964" y="1293" width="91" height="26" fill="#84a3e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-17</text>
+<rect x="1055" y="1293" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1293" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1237" y="1293" width="91" height="26" fill="#5c7dd6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-38</text>
+<rect x="1328" y="1293" width="91" height="26" fill="#8daced" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1310" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="16" y="1319" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1336" text-anchor="start" fill="#222" font-size="11">03 motor stardelta / DG-Q</text>
+<rect x="418" y="1319" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1336" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1319" width="91" height="26" fill="#a2c1f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-11%</text>
+<rect x="582" y="1319" width="91" height="26" fill="#84a4e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-27%</text>
+<rect x="673" y="1319" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="764" y="1319" width="91" height="26" fill="#4263c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-64%</text>
+<rect x="855" y="1319" width="91" height="26" fill="#4c6dce" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-58%</text>
+<rect x="964" y="1319" width="91" height="26" fill="#9fbef5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="1055" y="1319" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1319" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1237" y="1319" width="91" height="26" fill="#5f7fd7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-37</text>
+<rect x="1328" y="1319" width="91" height="26" fill="#8daced" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1336" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="16" y="1345" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1362" text-anchor="start" fill="#222" font-size="11">03 motor stardelta / DG-G</text>
+<rect x="418" y="1345" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1362" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1345" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-33%</text>
+<rect x="582" y="1345" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="673" y="1345" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="764" y="1345" width="91" height="26" fill="#3f60c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1362" text-anchor="middle" fill="white" font-size="11">-66%</text>
+<rect x="855" y="1345" width="91" height="26" fill="#4c6dce" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-58%</text>
+<rect x="964" y="1345" width="91" height="26" fill="#6c8cdd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-25</text>
+<rect x="1055" y="1345" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1345" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1237" y="1345" width="91" height="26" fill="#5c7dd6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-38</text>
+<rect x="1328" y="1345" width="91" height="26" fill="#8daced" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1362" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="16" y="1371" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1388" text-anchor="start" fill="#222" font-size="11">05 automated gate / DG-Q</text>
+<rect x="418" y="1371" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1388" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1371" width="91" height="26" fill="#aeccfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-4%</text>
+<rect x="582" y="1371" width="91" height="26" fill="#a9c7fa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-7%</text>
+<rect x="673" y="1371" width="91" height="26" fill="#a3c1f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-11%</text>
+<rect x="764" y="1371" width="91" height="26" fill="#5a7ad4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-51%</text>
+<rect x="855" y="1371" width="91" height="26" fill="#84a4e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-27%</text>
+<rect x="964" y="1371" width="91" height="26" fill="#aeccfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1055" y="1371" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="1371" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1237" y="1371" width="91" height="26" fill="#4e6fcf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-44</text>
+<rect x="1328" y="1371" width="91" height="26" fill="#94b3f0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1388" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="16" y="1397" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1414" text-anchor="start" fill="#222" font-size="11">05 automated gate / DG-G</text>
+<rect x="418" y="1397" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1414" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1397" width="91" height="26" fill="#fffa00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1414" text-anchor="middle" fill="#222" font-size="11">+3%</text>
+<rect x="582" y="1397" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1414" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="673" y="1397" width="91" height="26" fill="#9cbbf4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1414" text-anchor="middle" fill="#222" font-size="11">-14%</text>
+<rect x="764" y="1397" width="91" height="26" fill="#5d7dd6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1414" text-anchor="middle" fill="#222" font-size="11">-49%</text>
+<rect x="855" y="1397" width="91" height="26" fill="#2043b9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1414" text-anchor="middle" fill="white" font-size="11">-82%</text>
+<rect x="964" y="1397" width="91" height="26" fill="#fffb00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1414" text-anchor="middle" fill="#222" font-size="11">+2</text>
+<rect x="1055" y="1397" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1414" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1146" y="1397" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1414" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="1397" width="91" height="26" fill="#809fe6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1414" text-anchor="middle" fill="#222" font-size="11">-23</text>
+<rect x="1328" y="1397" width="91" height="26" fill="#2748bc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1414" text-anchor="middle" fill="white" font-size="11">-23</text>
+<rect x="16" y="1423" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1440" text-anchor="start" fill="#222" font-size="11">11 bottle filling / IG-Q</text>
+<rect x="418" y="1423" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1440" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1423" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-15%</text>
+<rect x="582" y="1423" width="91" height="26" fill="#7393e0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-37%</text>
+<rect x="673" y="1423" width="91" height="26" fill="#86a5e9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-26%</text>
+<rect x="764" y="1423" width="91" height="26" fill="#5c7cd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-49%</text>
+<rect x="855" y="1423" width="91" height="26" fill="#84a3e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-28%</text>
+<rect x="964" y="1423" width="91" height="26" fill="#90afee" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-13</text>
+<rect x="1055" y="1423" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="1423" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1237" y="1423" width="91" height="26" fill="#5576d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-41</text>
+<rect x="1328" y="1423" width="91" height="26" fill="#87a6ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1440" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="16" y="1449" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1466" text-anchor="start" fill="#222" font-size="11">11 bottle filling / DG-G</text>
+<rect x="418" y="1449" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1466" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1449" width="91" height="26" fill="#82a2e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-28%</text>
+<rect x="582" y="1449" width="91" height="26" fill="#6080d7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-47%</text>
+<rect x="673" y="1449" width="91" height="26" fill="#7393e0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-37%</text>
+<rect x="764" y="1449" width="91" height="26" fill="#4869cc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-60%</text>
+<rect x="855" y="1449" width="91" height="26" fill="#6b8bdc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-41%</text>
+<rect x="964" y="1449" width="91" height="26" fill="#6c8cdd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-25</text>
+<rect x="1055" y="1449" width="91" height="26" fill="#4566cb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-9</text>
+<rect x="1146" y="1449" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1237" y="1449" width="91" height="26" fill="#4061c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-50</text>
+<rect x="1328" y="1449" width="91" height="26" fill="#6d8dde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1466" text-anchor="middle" fill="#222" font-size="11">-12</text>
+<rect x="16" y="1475" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1492" text-anchor="start" fill="#222" font-size="11">18 elevator control / IG-Q</text>
+<rect x="418" y="1475" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1492" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1475" width="91" height="26" fill="#93b2f0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1492" text-anchor="middle" fill="#222" font-size="11">-19%</text>
+<rect x="582" y="1475" width="91" height="26" fill="#8aa9eb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1492" text-anchor="middle" fill="#222" font-size="11">-24%</text>
+<rect x="673" y="1475" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1492" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="764" y="1475" width="91" height="26" fill="#ff0000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1492" text-anchor="middle" fill="#222" font-size="11">+121%</text>
+<rect x="855" y="1475" width="91" height="26" fill="#9dbcf4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1492" text-anchor="middle" fill="#222" font-size="11">-14%</text>
+<rect x="964" y="1475" width="91" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1492" text-anchor="middle" fill="#222" font-size="11">-21</text>
+<rect x="1055" y="1475" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1492" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="1475" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1492" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1237" y="1475" width="91" height="26" fill="#ff8d00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1492" text-anchor="middle" fill="#222" font-size="11">+35</text>
+<rect x="1328" y="1475" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1492" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="16" y="1501" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1518" text-anchor="start" fill="#222" font-size="11">18 elevator control / DG-Q</text>
+<rect x="418" y="1501" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1518" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1501" width="91" height="26" fill="#ffd300" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1518" text-anchor="middle" fill="#222" font-size="11">+18%</text>
+<rect x="582" y="1501" width="91" height="26" fill="#a3c1f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1518" text-anchor="middle" fill="#222" font-size="11">-11%</text>
+<rect x="673" y="1501" width="91" height="26" fill="#ffc100" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1518" text-anchor="middle" fill="#222" font-size="11">+25%</text>
+<rect x="764" y="1501" width="91" height="26" fill="#ffca00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1518" text-anchor="middle" fill="#222" font-size="11">+22%</text>
+<rect x="855" y="1501" width="91" height="26" fill="#adcbfc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1518" text-anchor="middle" fill="#222" font-size="11">-5%</text>
+<rect x="964" y="1501" width="91" height="26" fill="#ffd000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1518" text-anchor="middle" fill="#222" font-size="11">+12</text>
+<rect x="1055" y="1501" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1518" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1146" y="1501" width="91" height="26" fill="#ffc400" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1518" text-anchor="middle" fill="#222" font-size="11">+4</text>
+<rect x="1237" y="1501" width="91" height="26" fill="#ffdd00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1518" text-anchor="middle" fill="#222" font-size="11">+11</text>
+<rect x="1328" y="1501" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1518" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="16" y="1527" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1544" text-anchor="start" fill="#222" font-size="11">18 elevator control / DG-G</text>
+<rect x="418" y="1527" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1544" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1527" width="91" height="26" fill="#9ebdf5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1544" text-anchor="middle" fill="#222" font-size="11">-13%</text>
+<rect x="582" y="1527" width="91" height="26" fill="#a3c1f7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1544" text-anchor="middle" fill="#222" font-size="11">-10%</text>
+<rect x="673" y="1527" width="91" height="26" fill="#afcdfd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1544" text-anchor="middle" fill="#222" font-size="11">-4%</text>
+<rect x="764" y="1527" width="91" height="26" fill="#ff0000" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1544" text-anchor="middle" fill="#222" font-size="11">+214%</text>
+<rect x="855" y="1527" width="91" height="26" fill="#ffed00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1544" text-anchor="middle" fill="#222" font-size="11">+8%</text>
+<rect x="964" y="1527" width="91" height="26" fill="#8aa9eb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1544" text-anchor="middle" fill="#222" font-size="11">-15</text>
+<rect x="1055" y="1527" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1544" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1527" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1544" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1237" y="1527" width="91" height="26" fill="#ff3200" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1544" text-anchor="middle" fill="#222" font-size="11">+62</text>
+<rect x="1328" y="1527" width="91" height="26" fill="#ffed00" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1544" text-anchor="middle" fill="#222" font-size="11">+3</text>
+<rect x="16" y="1553" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1570" text-anchor="start" fill="#222" font-size="11">21 agv docking / IG-Q</text>
+<rect x="418" y="1553" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1570" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1553" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="582" y="1553" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-15%</text>
+<rect x="673" y="1553" width="91" height="26" fill="#82a1e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-29%</text>
+<rect x="764" y="1553" width="91" height="26" fill="#4162c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-64%</text>
+<rect x="855" y="1553" width="91" height="26" fill="#7493e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="964" y="1553" width="91" height="26" fill="#8aa9eb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-15</text>
+<rect x="1055" y="1553" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1146" y="1553" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1237" y="1553" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-36</text>
+<rect x="1328" y="1553" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1570" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="1579" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1596" text-anchor="start" fill="#222" font-size="11">21 agv docking / DG-Q</text>
+<rect x="418" y="1579" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1596" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1579" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-15%</text>
+<rect x="582" y="1579" width="91" height="26" fill="#82a1e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-29%</text>
+<rect x="673" y="1579" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="764" y="1579" width="91" height="26" fill="#4364ca" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-63%</text>
+<rect x="855" y="1579" width="91" height="26" fill="#6d8dde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-40%</text>
+<rect x="964" y="1579" width="91" height="26" fill="#99b8f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<rect x="1055" y="1579" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1146" y="1579" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="1579" width="91" height="26" fill="#6686da" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-34</text>
+<rect x="1328" y="1579" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1596" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="1605" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1622" text-anchor="start" fill="#222" font-size="11">21 agv docking / DG-G</text>
+<rect x="418" y="1605" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1622" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1605" width="91" height="26" fill="#80a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-29%</text>
+<rect x="582" y="1605" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-15%</text>
+<rect x="673" y="1605" width="91" height="26" fill="#8faeed" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="764" y="1605" width="91" height="26" fill="#4465ca" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-62%</text>
+<rect x="855" y="1605" width="91" height="26" fill="#7493e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="964" y="1605" width="91" height="26" fill="#7b9be4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-20</text>
+<rect x="1055" y="1605" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1146" y="1605" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="1605" width="91" height="26" fill="#6384d9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-35</text>
+<rect x="1328" y="1605" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1622" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="1631" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1648" text-anchor="start" fill="#222" font-size="11">24 robot pick place / IG-Q</text>
+<rect x="418" y="1631" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1648" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1631" width="91" height="26" fill="#90afee" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="582" y="1631" width="91" height="26" fill="#7797e2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-35%</text>
+<rect x="673" y="1631" width="91" height="26" fill="#6e8ede" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-39%</text>
+<rect x="764" y="1631" width="91" height="26" fill="#5d7dd6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-49%</text>
+<rect x="855" y="1631" width="91" height="26" fill="#5575d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-53%</text>
+<rect x="964" y="1631" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-18</text>
+<rect x="1055" y="1631" width="91" height="26" fill="#4566cb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1648" text-anchor="middle" fill="#222" font-size="11">-9</text>
+<rect x="1146" y="1631" width="91" height="26" fill="#2a4bbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1648" text-anchor="middle" fill="white" font-size="11">-11</text>
+<rect x="1237" y="1631" width="91" height="26" fill="#395ac5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1648" text-anchor="middle" fill="white" font-size="11">-53</text>
+<rect x="1328" y="1631" width="91" height="26" fill="#2748bc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1648" text-anchor="middle" fill="white" font-size="11">-23</text>
+<rect x="16" y="1657" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1674" text-anchor="start" fill="#222" font-size="11">24 robot pick place / DG-G</text>
+<rect x="418" y="1657" width="55" height="26" fill="#7898e3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1674" text-anchor="middle" fill="#222" font-size="11">2</text>
+<rect x="491" y="1657" width="91" height="26" fill="#5d7dd6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1674" text-anchor="middle" fill="#222" font-size="11">-49%</text>
+<rect x="582" y="1657" width="91" height="26" fill="#5475d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1674" text-anchor="middle" fill="#222" font-size="11">-54%</text>
+<rect x="673" y="1657" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1674" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="764" y="1657" width="91" height="26" fill="#3456c3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1674" text-anchor="middle" fill="white" font-size="11">-71%</text>
+<rect x="855" y="1657" width="91" height="26" fill="#3b5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1674" text-anchor="middle" fill="white" font-size="11">-67%</text>
+<rect x="964" y="1657" width="91" height="26" fill="#3355c2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1674" text-anchor="middle" fill="white" font-size="11">-44</text>
+<rect x="1055" y="1657" width="91" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1674" text-anchor="middle" fill="white" font-size="11">-14</text>
+<rect x="1146" y="1657" width="91" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1674" text-anchor="middle" fill="white" font-size="11">-14</text>
+<rect x="1237" y="1657" width="91" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1674" text-anchor="middle" fill="white" font-size="11">-77</text>
+<rect x="1328" y="1657" width="91" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1674" text-anchor="middle" fill="white" font-size="11">-29</text>
+<line x1="16" x2="1419" y1="1682" y2="1682" stroke="#222" stroke-width="2"/>
+<rect x="16" y="1683" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1700" text-anchor="start" fill="#222" font-size="11">04 traffic light / IG-Q</text>
+<rect x="418" y="1683" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1700" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1683" width="91" height="26" fill="#9ebcf4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-13%</text>
+<rect x="582" y="1683" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1700" text-anchor="middle" fill="#222" font-size="11">+0%</text>
+<rect x="673" y="1683" width="91" height="26" fill="#98b6f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-17%</text>
+<rect x="764" y="1683" width="91" height="26" fill="#5575d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-53%</text>
+<rect x="855" y="1683" width="91" height="26" fill="#7493e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="964" y="1683" width="91" height="26" fill="#9cbbf4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-9</text>
+<rect x="1055" y="1683" width="91" height="26" fill="#ffffff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1700" text-anchor="middle" fill="#222" font-size="11">+0</text>
+<rect x="1146" y="1683" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1237" y="1683" width="91" height="26" fill="#7e9de5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-24</text>
+<rect x="1328" y="1683" width="91" height="26" fill="#a1bff6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1700" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="16" y="1709" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1726" text-anchor="start" fill="#222" font-size="11">04 traffic light / DG-Q</text>
+<rect x="418" y="1709" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1726" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1709" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="582" y="1709" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="673" y="1709" width="91" height="26" fill="#8cabec" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-23%</text>
+<rect x="764" y="1709" width="91" height="26" fill="#4163c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-64%</text>
+<rect x="855" y="1709" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="964" y="1709" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-18</text>
+<rect x="1055" y="1709" width="91" height="26" fill="#a6c5f8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1146" y="1709" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="1709" width="91" height="26" fill="#6b8bdc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-32</text>
+<rect x="1328" y="1709" width="91" height="26" fill="#94b3f0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1726" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="16" y="1735" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1752" text-anchor="start" fill="#222" font-size="11">04 traffic light / DG-G</text>
+<rect x="418" y="1735" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1752" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1735" width="91" height="26" fill="#7b9be4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-32%</text>
+<rect x="582" y="1735" width="91" height="26" fill="#a2c0f6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-11%</text>
+<rect x="673" y="1735" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="764" y="1735" width="91" height="26" fill="#4162c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-64%</text>
+<rect x="855" y="1735" width="91" height="26" fill="#6383d9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-45%</text>
+<rect x="964" y="1735" width="91" height="26" fill="#7292e0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-23</text>
+<rect x="1055" y="1735" width="91" height="26" fill="#b4d2ff" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-1</text>
+<rect x="1146" y="1735" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1237" y="1735" width="91" height="26" fill="#7292e0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-29</text>
+<rect x="1328" y="1735" width="91" height="26" fill="#9ab9f3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1752" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="16" y="1761" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1778" text-anchor="start" fill="#222" font-size="11">12 batch mixing / IG-Q</text>
+<rect x="418" y="1761" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1778" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1761" width="91" height="26" fill="#8aa9eb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-24%</text>
+<rect x="582" y="1761" width="91" height="26" fill="#84a4e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-27%</text>
+<rect x="673" y="1761" width="91" height="26" fill="#7595e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="764" y="1761" width="91" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1778" text-anchor="middle" fill="white" font-size="11">-67%</text>
+<rect x="855" y="1761" width="91" height="26" fill="#5475d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-54%</text>
+<rect x="964" y="1761" width="91" height="26" fill="#84a3e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-17</text>
+<rect x="1055" y="1761" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1761" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1237" y="1761" width="91" height="26" fill="#5f7fd7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-37</text>
+<rect x="1328" y="1761" width="91" height="26" fill="#8daced" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1778" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="16" y="1787" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1804" text-anchor="start" fill="#222" font-size="11">12 batch mixing / DG-Q</text>
+<rect x="418" y="1787" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1804" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1787" width="91" height="26" fill="#98b6f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-17%</text>
+<rect x="582" y="1787" width="91" height="26" fill="#7291e0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-38%</text>
+<rect x="673" y="1787" width="91" height="26" fill="#7e9de5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-31%</text>
+<rect x="764" y="1787" width="91" height="26" fill="#3456c3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1804" text-anchor="middle" fill="white" font-size="11">-71%</text>
+<rect x="855" y="1787" width="91" height="26" fill="#5373d1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-55%</text>
+<rect x="964" y="1787" width="91" height="26" fill="#96b5f1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-11</text>
+<rect x="1055" y="1787" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1787" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1237" y="1787" width="91" height="26" fill="#5f7fd7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-37</text>
+<rect x="1328" y="1787" width="91" height="26" fill="#94b3f0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1804" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="16" y="1813" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1830" text-anchor="start" fill="#222" font-size="11">12 batch mixing / DG-G</text>
+<rect x="418" y="1813" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1830" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1813" width="91" height="26" fill="#6c8cdd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-41%</text>
+<rect x="582" y="1813" width="91" height="26" fill="#5373d1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-55%</text>
+<rect x="673" y="1813" width="91" height="26" fill="#4e6fcf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-57%</text>
+<rect x="764" y="1813" width="91" height="26" fill="#2143ba" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1830" text-anchor="middle" fill="white" font-size="11">-82%</text>
+<rect x="855" y="1813" width="91" height="26" fill="#2a4cbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1830" text-anchor="middle" fill="white" font-size="11">-77%</text>
+<rect x="964" y="1813" width="91" height="26" fill="#5d7dd6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-30</text>
+<rect x="1055" y="1813" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1146" y="1813" width="91" height="26" fill="#5374d1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="1237" y="1813" width="91" height="26" fill="#4c6dce" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-45</text>
+<rect x="1328" y="1813" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1830" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<rect x="16" y="1839" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1856" text-anchor="start" fill="#222" font-size="11">13 cnc tool change / IG-Q</text>
+<rect x="418" y="1839" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1856" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1839" width="91" height="26" fill="#81a1e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-29%</text>
+<rect x="582" y="1839" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="673" y="1839" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-39%</text>
+<rect x="764" y="1839" width="91" height="26" fill="#4061c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-65%</text>
+<rect x="855" y="1839" width="91" height="26" fill="#5172d0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-56%</text>
+<rect x="964" y="1839" width="91" height="26" fill="#7595e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-22</text>
+<rect x="1055" y="1839" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1146" y="1839" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1237" y="1839" width="91" height="26" fill="#496acd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-46</text>
+<rect x="1328" y="1839" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1856" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<rect x="16" y="1865" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1882" text-anchor="start" fill="#222" font-size="11">13 cnc tool change / DG-Q</text>
+<rect x="418" y="1865" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1882" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1865" width="91" height="26" fill="#8eaded" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-22%</text>
+<rect x="582" y="1865" width="91" height="26" fill="#5172d0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-56%</text>
+<rect x="673" y="1865" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-47%</text>
+<rect x="764" y="1865" width="91" height="26" fill="#2f51c0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1882" text-anchor="middle" fill="white" font-size="11">-74%</text>
+<rect x="855" y="1865" width="91" height="26" fill="#3456c3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1882" text-anchor="middle" fill="white" font-size="11">-71%</text>
+<rect x="964" y="1865" width="91" height="26" fill="#8aa9eb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-15</text>
+<rect x="1055" y="1865" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1146" y="1865" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1237" y="1865" width="91" height="26" fill="#4263c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-49</text>
+<rect x="1328" y="1865" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1882" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<rect x="16" y="1891" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1908" text-anchor="start" fill="#222" font-size="11">13 cnc tool change / DG-G</text>
+<rect x="418" y="1891" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1908" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1891" width="91" height="26" fill="#6888db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-43%</text>
+<rect x="582" y="1891" width="91" height="26" fill="#88a8ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-25%</text>
+<rect x="673" y="1891" width="91" height="26" fill="#7291e0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-38%</text>
+<rect x="764" y="1891" width="91" height="26" fill="#3152c1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1908" text-anchor="middle" fill="white" font-size="11">-73%</text>
+<rect x="855" y="1891" width="91" height="26" fill="#3d5ec7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1908" text-anchor="middle" fill="white" font-size="11">-67%</text>
+<rect x="964" y="1891" width="91" height="26" fill="#5475d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-33</text>
+<rect x="1055" y="1891" width="91" height="26" fill="#98b7f2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-3</text>
+<rect x="1146" y="1891" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1237" y="1891" width="91" height="26" fill="#4263c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-49</text>
+<rect x="1328" y="1891" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1908" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<rect x="16" y="1917" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="1934" text-anchor="start" fill="#222" font-size="11">20 car wash / DG-Q</text>
+<rect x="418" y="1917" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1934" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1917" width="91" height="26" fill="#90afee" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-21%</text>
+<rect x="582" y="1917" width="91" height="26" fill="#5b7bd5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-50%</text>
+<rect x="673" y="1917" width="91" height="26" fill="#6888db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-43%</text>
+<rect x="764" y="1917" width="91" height="26" fill="#3153c1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1934" text-anchor="middle" fill="white" font-size="11">-73%</text>
+<rect x="855" y="1917" width="91" height="26" fill="#3d5ec7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1934" text-anchor="middle" fill="white" font-size="11">-67%</text>
+<rect x="964" y="1917" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-18</text>
+<rect x="1055" y="1917" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1146" y="1917" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-6</text>
+<rect x="1237" y="1917" width="91" height="26" fill="#496acd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-46</text>
+<rect x="1328" y="1917" width="91" height="26" fill="#87a6ea" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1934" text-anchor="middle" fill="#222" font-size="11">-8</text>
+<rect x="16" y="1943" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="1960" text-anchor="start" fill="#222" font-size="11">23 asrs crane / IG-Q</text>
+<rect x="418" y="1943" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1960" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1943" width="91" height="26" fill="#afcdfd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1960" text-anchor="middle" fill="#222" font-size="11">-4%</text>
+<rect x="582" y="1943" width="91" height="26" fill="#395bc5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1960" text-anchor="middle" fill="white" font-size="11">-68%</text>
+<rect x="673" y="1943" width="91" height="26" fill="#7090df" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1960" text-anchor="middle" fill="#222" font-size="11">-38%</text>
+<rect x="764" y="1943" width="91" height="26" fill="#3052c1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1960" text-anchor="middle" fill="white" font-size="11">-73%</text>
+<rect x="855" y="1943" width="91" height="26" fill="#284abd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1960" text-anchor="middle" fill="white" font-size="11">-78%</text>
+<rect x="964" y="1943" width="91" height="26" fill="#b1cffe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1960" text-anchor="middle" fill="#222" font-size="11">-2</text>
+<rect x="1055" y="1943" width="91" height="26" fill="#0e30b1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1960" text-anchor="middle" fill="white" font-size="11">-13</text>
+<rect x="1146" y="1943" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1960" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1237" y="1943" width="91" height="26" fill="#6888db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1960" text-anchor="middle" fill="#222" font-size="11">-33</text>
+<rect x="1328" y="1943" width="91" height="26" fill="#6081d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1960" text-anchor="middle" fill="#222" font-size="11">-14</text>
+<rect x="16" y="1969" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="1986" text-anchor="start" fill="#222" font-size="11">23 asrs crane / DG-G</text>
+<rect x="418" y="1969" width="55" height="26" fill="#3c5dc6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="1986" text-anchor="middle" fill="white" font-size="11">3</text>
+<rect x="491" y="1969" width="91" height="26" fill="#a9c7fa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="1986" text-anchor="middle" fill="#222" font-size="11">-7%</text>
+<rect x="582" y="1969" width="91" height="26" fill="#395bc5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="1986" text-anchor="middle" fill="white" font-size="11">-68%</text>
+<rect x="673" y="1969" width="91" height="26" fill="#7090df" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="1986" text-anchor="middle" fill="#222" font-size="11">-38%</text>
+<rect x="764" y="1969" width="91" height="26" fill="#3052c1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="1986" text-anchor="middle" fill="white" font-size="11">-73%</text>
+<rect x="855" y="1969" width="91" height="26" fill="#284abd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="1986" text-anchor="middle" fill="white" font-size="11">-78%</text>
+<rect x="964" y="1969" width="91" height="26" fill="#abc9fb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="1986" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1055" y="1969" width="91" height="26" fill="#0e30b1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="1986" text-anchor="middle" fill="white" font-size="11">-13</text>
+<rect x="1146" y="1969" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="1986" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1237" y="1969" width="91" height="26" fill="#6888db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="1986" text-anchor="middle" fill="#222" font-size="11">-33</text>
+<rect x="1328" y="1969" width="91" height="26" fill="#6081d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="1986" text-anchor="middle" fill="#222" font-size="11">-14</text>
+<line x1="16" x2="1419" y1="1994" y2="1994" stroke="#222" stroke-width="2"/>
+<rect x="16" y="1995" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="2012" text-anchor="start" fill="#222" font-size="11">09 packaging machine / IG-Q</text>
+<rect x="418" y="1995" width="55" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="2012" text-anchor="middle" fill="white" font-size="11">4</text>
+<rect x="491" y="1995" width="91" height="26" fill="#6f8fde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="2012" text-anchor="middle" fill="#222" font-size="11">-39%</text>
+<rect x="582" y="1995" width="91" height="26" fill="#6686da" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="2012" text-anchor="middle" fill="#222" font-size="11">-44%</text>
+<rect x="673" y="1995" width="91" height="26" fill="#5273d1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="2012" text-anchor="middle" fill="#222" font-size="11">-55%</text>
+<rect x="764" y="1995" width="91" height="26" fill="#3758c4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="2012" text-anchor="middle" fill="white" font-size="11">-70%</text>
+<rect x="855" y="1995" width="91" height="26" fill="#3253c1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="2012" text-anchor="middle" fill="white" font-size="11">-73%</text>
+<rect x="964" y="1995" width="91" height="26" fill="#2d4fbf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="2012" text-anchor="middle" fill="white" font-size="11">-46</text>
+<rect x="1055" y="1995" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="2012" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="1995" width="91" height="26" fill="#2a4bbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="2012" text-anchor="middle" fill="white" font-size="11">-11</text>
+<rect x="1237" y="1995" width="91" height="26" fill="#2d4fbf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="2012" text-anchor="middle" fill="white" font-size="11">-58</text>
+<rect x="1328" y="1995" width="91" height="26" fill="#5474d1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="2012" text-anchor="middle" fill="#222" font-size="11">-16</text>
+<rect x="16" y="2021" width="5" height="26" fill="#109618" stroke="#109618" stroke-width="0.5"/>
+<text x="28" y="2038" text-anchor="start" fill="#222" font-size="11">09 packaging machine / DG-Q</text>
+<rect x="418" y="2021" width="55" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="2038" text-anchor="middle" fill="white" font-size="11">4</text>
+<rect x="491" y="2021" width="91" height="26" fill="#84a3e8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="2038" text-anchor="middle" fill="#222" font-size="11">-27%</text>
+<rect x="582" y="2021" width="91" height="26" fill="#4263c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="2038" text-anchor="middle" fill="#222" font-size="11">-64%</text>
+<rect x="673" y="2021" width="91" height="26" fill="#5172d0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="2038" text-anchor="middle" fill="#222" font-size="11">-56%</text>
+<rect x="764" y="2021" width="91" height="26" fill="#294bbd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="2038" text-anchor="middle" fill="white" font-size="11">-78%</text>
+<rect x="855" y="2021" width="91" height="26" fill="#2b4dbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="2038" text-anchor="middle" fill="white" font-size="11">-76%</text>
+<rect x="964" y="2021" width="91" height="26" fill="#6080d7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="2038" text-anchor="middle" fill="#222" font-size="11">-29</text>
+<rect x="1055" y="2021" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="2038" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="2021" width="91" height="26" fill="#3759c4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="2038" text-anchor="middle" fill="white" font-size="11">-10</text>
+<rect x="1237" y="2021" width="91" height="26" fill="#2b4cbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="2038" text-anchor="middle" fill="white" font-size="11">-59</text>
+<rect x="1328" y="2021" width="91" height="26" fill="#6787db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="2038" text-anchor="middle" fill="#222" font-size="11">-13</text>
+<rect x="16" y="2047" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="2064" text-anchor="start" fill="#222" font-size="11">09 packaging machine / DG-G</text>
+<rect x="418" y="2047" width="55" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="2064" text-anchor="middle" fill="white" font-size="11">4</text>
+<rect x="491" y="2047" width="91" height="26" fill="#5778d3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="2064" text-anchor="middle" fill="#222" font-size="11">-52%</text>
+<rect x="582" y="2047" width="91" height="26" fill="#5475d2" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="2064" text-anchor="middle" fill="#222" font-size="11">-54%</text>
+<rect x="673" y="2047" width="91" height="26" fill="#5172d0" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="2064" text-anchor="middle" fill="#222" font-size="11">-56%</text>
+<rect x="764" y="2047" width="91" height="26" fill="#2648bc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="2064" text-anchor="middle" fill="white" font-size="11">-79%</text>
+<rect x="855" y="2047" width="91" height="26" fill="#2b4dbe" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="2064" text-anchor="middle" fill="white" font-size="11">-76%</text>
+<rect x="964" y="2047" width="91" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="2064" text-anchor="middle" fill="white" font-size="11">-61</text>
+<rect x="1055" y="2047" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="2064" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1146" y="2047" width="91" height="26" fill="#3759c4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="2064" text-anchor="middle" fill="white" font-size="11">-10</text>
+<rect x="1237" y="2047" width="91" height="26" fill="#284abd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="2064" text-anchor="middle" fill="white" font-size="11">-60</text>
+<rect x="1328" y="2047" width="91" height="26" fill="#6787db" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="2064" text-anchor="middle" fill="#222" font-size="11">-13</text>
+<rect x="16" y="2073" width="5" height="26" fill="#3366cc" stroke="#3366cc" stroke-width="0.5"/>
+<text x="28" y="2090" text-anchor="start" fill="#222" font-size="11">20 car wash / IG-Q</text>
+<rect x="418" y="2073" width="55" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="2090" text-anchor="middle" fill="white" font-size="11">4</text>
+<rect x="491" y="2073" width="91" height="26" fill="#7f9fe6" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-30%</text>
+<rect x="582" y="2073" width="91" height="26" fill="#7493e1" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-36%</text>
+<rect x="673" y="2073" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-47%</text>
+<rect x="764" y="2073" width="91" height="26" fill="#2c4ebf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="2090" text-anchor="middle" fill="white" font-size="11">-76%</text>
+<rect x="855" y="2073" width="91" height="26" fill="#4162c9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-64%</text>
+<rect x="964" y="2073" width="91" height="26" fill="#6989dc" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-26</text>
+<rect x="1055" y="2073" width="91" height="26" fill="#8aaaeb" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-4</text>
+<rect x="1146" y="2073" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1237" y="2073" width="91" height="26" fill="#4061c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-50</text>
+<rect x="1328" y="2073" width="91" height="26" fill="#81a0e7" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="2090" text-anchor="middle" fill="#222" font-size="11">-9</text>
+<rect x="16" y="2099" width="5" height="26" fill="#dc3912" stroke="#dc3912" stroke-width="0.5"/>
+<text x="28" y="2116" text-anchor="start" fill="#222" font-size="11">20 car wash / DG-G</text>
+<rect x="418" y="2099" width="55" height="26" fill="#0023aa" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="445.5" y="2116" text-anchor="middle" fill="white" font-size="11">4</text>
+<rect x="491" y="2099" width="91" height="26" fill="#6d8dde" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="536.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-40%</text>
+<rect x="582" y="2099" width="91" height="26" fill="#6383d9" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="627.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-45%</text>
+<rect x="673" y="2099" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="718.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-47%</text>
+<rect x="764" y="2099" width="91" height="26" fill="#2c4ebf" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="809.5" y="2116" text-anchor="middle" fill="white" font-size="11">-76%</text>
+<rect x="855" y="2099" width="91" height="26" fill="#3456c3" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="900.5" y="2116" text-anchor="middle" fill="white" font-size="11">-71%</text>
+<rect x="964" y="2099" width="91" height="26" fill="#4b6ccd" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1009.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-36</text>
+<rect x="1055" y="2099" width="91" height="26" fill="#7d9ce5" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1100.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-5</text>
+<rect x="1146" y="2099" width="91" height="26" fill="#6181d8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1191.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-7</text>
+<rect x="1237" y="2099" width="91" height="26" fill="#4061c8" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1282.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-50</text>
+<rect x="1328" y="2099" width="91" height="26" fill="#7a9ae4" stroke="#e4e4e4" stroke-width="0.5"/>
+<text x="1373.5" y="2116" text-anchor="middle" fill="#222" font-size="11">-10</text>
+<text x="16" y="2151" text-anchor="start" fill="#222" font-size="12">White = zero · blue = reduction · yellow (+1) to red = increase · gray = undefined %</text>
+<text x="16" y="2171" text-anchor="start" fill="#222" font-size="12">Absolute colors are scaled within each metric column; labels show the actual change.</text>
+<text x="16" y="2191" text-anchor="start" fill="#222" font-size="12">* clang-tidy cognitive complexity with macro expansions ignored. Waits exclude triggers, scan yields and fault paths.</text>
+</g>
+</svg>

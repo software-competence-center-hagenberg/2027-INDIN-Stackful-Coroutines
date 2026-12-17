@@ -39,7 +39,7 @@ merges the fresh data, and regenerates wait summaries and figures. It uses the
 retained mapping and manually recorded ordered-wait counts as inputs.
 
 The output is a separate bundle containing `E_metrics/raw_metrics/`,
-`E_metrics/ordered_waits/`, `E_metrics/heatmap/`, command logs, and a
+`E_metrics/ordered_waits/`, `E_metrics/figures/`, command logs, and a
 `manifest.json` with tool versions, source revision when available, and input
 hashes. The manifest reports `complete` only after all steps succeed; failures
 leave a `failed` manifest and logs for diagnosis. Compare the bundle with the

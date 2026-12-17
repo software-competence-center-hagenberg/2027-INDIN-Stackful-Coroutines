@@ -86,7 +86,7 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(macro['coro_macros_ignored'], new['cog_clangtidy_coro_total_nomacro'])
         self.assertEqual(retained.read_bytes(), original)
         self.assertEqual(len([command for command in self.commands if any(arg.endswith('run_metrics.ps1') for arg in command)]), 3)
-        for script in ('plot_comparison.py', 'plot_wait_order_heatmap.py', 'plot_ordered_waits_improvement.ps1', 'plot_paper_figures.py', 'analyze_ordered_waits.ps1'):
+        for script in ('plot_comparison.py', 'plot_wait_order_heatmap.py', 'plot_ordered_waits_improvement.ps1', 'plot_waits_vs_cognitive_change.py', 'analyze_ordered_waits.ps1'):
             self.assertTrue(any(any(arg.endswith(script) for arg in command) for command in self.commands), script)
 
     def test_measurement_failure_stops_before_merge(self):
