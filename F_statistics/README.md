@@ -5,8 +5,7 @@ This folder contains the scripts and results for the statistical analysis of the
 ## Reproduction
 
 Run these commands from the appendix root (the parent of `F_statistics`).
-Python 3.9+ is required. The Wilcoxon scripts require NumPy and SciPy; the
-correlation scripts use only the Python standard library.
+Python 3.9+ is required. The Wilcoxon scripts require NumPy and SciPy; the correlation scripts use only the Python standard library.
 
 ```powershell
 python -m pip install numpy scipy
@@ -15,24 +14,19 @@ python F_statistics/scripts/corr_states_vs_ordered_waits.py
 python F_statistics/scripts/corr_by_group.py
 ```
 
-All analysis scripts are in `scripts/` and print their reports to standard
-output. To save a report, redirect it, for example:
+All analysis scripts are in `scripts/` and print their reports to standard output. To save a report, redirect it, for example:
 
 ```powershell
 python F_statistics/scripts/wilcoxon_analysis_behavioral.py > F_statistics/results/wilcoxon_results_behavioral.txt
 ```
 
-The behavioral analysis is used in the paper. The other three Wilcoxon scripts
-provide alternative task groupings; run them with the same command pattern.
-Reported p-values are unadjusted for multiple testing. The task-category and
-wait-count analyses are exploratory; some groups contain fewer than five cases.
+The behavioral analysis is used in the paper. The other three Wilcoxon scripts provide alternative task groupings; run them with the same command pattern.
+Reported p-values are unadjusted for multiple testing. The task-category and wait-count analyses are exploratory; some groups contain fewer than five cases.
 
 ## Scripts
 
 The four Wilcoxon scripts use six metrics and 25 paired cases per variant.
-They report median differences with quartiles, the Wilcoxon statistic, and both
-two-sided and one-sided (`Delta < 0`) p-values. Negative differences indicate
-lower values for the coroutine implementation.
+They report median differences with quartiles, the Wilcoxon statistic, and both two-sided and one-sided (`Delta < 0`) p-values. Negative differences indicate lower values for the coroutine implementation.
 
 ### `wilcoxon_analysis.py`
 Performs Wilcoxon signed-rank tests for the coroutine vs step-chain comparison.
@@ -72,8 +66,7 @@ Computes correlations between:
 - Number of states in the step (cyclic) variant (`step_custom_states` in `comparison_all.csv`).
 - Number of implemented normal-path ordered waits in the coroutine variant (`ordered_waits_by_implementation.csv`, using the corresponding variant column).
 
-Joins the files by case number and variant. Reports Pearson and Spearman
-correlations per variant and pooled across all variants.
+Joins the files by case number and variant. Reports Pearson and Spearman correlations per variant and pooled across all variants.
 
 - **Result**: Pearson r is 0.776 (IG-Q), 0.824 (DG-Q), and 0.831 (DG-G); pooled r is 0.787. This describes a positive association, not a one-to-one correspondence between states and waits. Wait counts cover normal-path phases; state counts can include other control behavior.
 
@@ -85,9 +78,7 @@ Group-wise correlation analysis:
 - Categories are read from the mapping file using each sample's numeric case prefix, preserving cases 01-25.
 - **Result**: Within-category correlations vary: Pearson r is 0.689 for sequential, 0.231 for interlock, and -0.321 for path. The other six categories have constant columns, so their correlations are undefined. The pooled ANOVA reports F(8,66) = 25.80 with a nominal p-value of approximately 1.54e-17.
 
-Pooled reports reuse each benchmark case across three variants. Treat pooled
-correlations as descriptive and the ANOVA p-value as exploratory; the 75 rows
-are not 75 independent benchmark cases.
+Pooled reports reuse each benchmark case across three variants. Treat pooled correlations as descriptive and the ANOVA p-value as exploratory; the 75 rows are not 75 independent benchmark cases.
 
 ## Results
 
@@ -102,8 +93,7 @@ The `results/` folder contains the output from running these scripts:
 
 ## Data sources
 
-Paths below are relative to this README. All scripts resolve input paths from
-their own location, so input loading does not depend on the working directory.
+Paths below are relative to this README. All scripts resolve input paths from their own location, so input loading does not depend on the working directory.
 
 All scripts read:
 

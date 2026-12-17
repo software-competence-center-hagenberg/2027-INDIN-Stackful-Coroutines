@@ -1,0 +1,26 @@
+# Metrics demo: out-of-source builds and generated measurement inputs.
+/E_metrics/metrics_demo/**/build*/
+/E_metrics/metrics_demo/**/cmake-build*/
+/E_metrics/metrics_demo/**/compile_commands.json
+/E_metrics/metrics_demo/**/__pycache__/
+/E_metrics/metrics_demo/**/*.py[cod]
+
+# Metrics demo: artifacts from an accidental in-source CMake build.
+/E_metrics/metrics_demo/**/CMakeFiles/
+/E_metrics/metrics_demo/**/CMakeCache.txt
+/E_metrics/metrics_demo/**/cmake_install.cmake
+/E_metrics/metrics_demo/**/CTestTestfile.cmake
+/E_metrics/metrics_demo/**/Testing/
+/E_metrics/metrics_demo/**/Makefile
+/E_metrics/metrics_demo/**/*.sln
+/E_metrics/metrics_demo/**/*.vcxproj*
+/E_metrics/metrics_demo/**/*.obj
+/E_metrics/metrics_demo/**/*.o
+/E_metrics/metrics_demo/**/*.a
+/E_metrics/metrics_demo/**/*.lib
+/E_metrics/metrics_demo/**/*.exe
+/E_metrics/metrics_demo/**/*.dll
+/E_metrics/metrics_demo/**/*.so
+/E_metrics/metrics_demo/**/*.pdb
+/E_metrics/metrics_demo/**/*.ilk
+/E_metrics/metrics_demo/**/*.idb
